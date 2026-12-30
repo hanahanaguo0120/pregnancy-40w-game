@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>孕期實戰錄：新手爸媽的 40 週守護戰（動森漫步 RPG）</title>
+  <title>孕期實戰錄：新手爸媽的 40 週守護戰（動森 × 楓之谷 RPG 版）</title>
   <style>
     /* ============================================================
-       動物森友會 × 40 週漫步 RPG 設計系統 (Mobile-first RWD)
+       動物森友會 × 楓之谷 RPG 設計系統 (Cozy Pastel Mobile-first RWD)
        ============================================================ */
     :root {
       --bg-paper: #FFFDF7;
@@ -34,26 +34,19 @@
       --ac-rose-dark: #C15050;
       --ac-rose-soft: #FDEEEE;
 
-      --ac-sky: #72B2DA;
+      --ac-sky: #6BAFE0;
       --ac-sky-soft: #EBF6FC;
 
       --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 14px;
       --shadow-card: 0 8px 24px rgba(84, 62, 43, 0.1), 0 2px 6px rgba(84, 62, 43, 0.05);
-      --shadow-float: 0 14px 34px rgba(62, 46, 33, 0.22);
+      --shadow-float: 0 14px 34px rgba(62, 46, 33, 0.24);
       --font-sans: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", system-ui, -apple-system, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -78,56 +71,117 @@
       color: inherit;
       transition: transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
-
-    button:active:not(:disabled) { transform: scale(0.97); }
-    button:disabled { cursor: not-allowed; opacity: 0.65; }
+    button:active:not(:disabled) { transform: scale(0.96); }
+    button:disabled { cursor: not-allowed; opacity: 0.6; }
 
     .app-shell {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
-      padding: 10px 12px 30px;
+      padding: 10px 12px 32px;
       position: relative;
     }
 
     /* ============================================================
-       頂部三維度儀表板 (HUD)
+       全域道具獲得 / 提示飄浮 Toast
        ============================================================ */
-    .hud-wrapper {
+    .toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: linear-gradient(135deg, #4A3B32, #6B5344);
+      color: #FFFDF7;
+      border: 2.5px solid #F5CE6E;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(58, 42, 31, 0.28);
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+      animation: toastDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes toastDrop {
+      from { opacity: 0; transform: translate(-50%, -14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* ============================================================
+       楓之谷風 RPG 狀態欄 (MapleStory Status HUD + Quick Slots)
+       ============================================================ */
+    .maple-hud {
       position: sticky;
       top: 6px;
       z-index: 40;
-      background: rgba(255, 253, 247, 0.96);
-      backdrop-filter: blur(8px);
-      border: 2.5px solid #E4D5BC;
-      border-radius: var(--radius-lg);
-      padding: 8px 11px;
-      box-shadow: var(--shadow-card);
+      background: linear-gradient(180deg, #FFFDF7 0%, #FBF2E1 100%);
+      border: 3px solid #D9C39E;
+      border-radius: 20px;
+      padding: 9px 11px;
+      box-shadow: 0 6px 18px rgba(84, 62, 43, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.9);
       margin-bottom: 10px;
     }
 
-    .hud-top-row {
+    .maple-hud.damage-flash {
+      animation: hudDamage 0.45s ease;
+    }
+
+    @keyframes hudDamage {
+      0%, 100% { box-shadow: 0 6px 18px rgba(84, 62, 43, 0.12); border-color: #D9C39E; }
+      40% { box-shadow: 0 0 0 5px rgba(228, 118, 118, 0.45); border-color: #E47676; }
+    }
+
+    .maple-top-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
-    .hud-week-pill {
-      display: inline-flex;
+    .maple-char-id {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      background: var(--ac-leaf-soft);
-      border: 1.5px solid #B5DFBD;
-      border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 0.79rem;
-      font-weight: 900;
-      color: #266535;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
-    .hud-actions { display: flex; align-items: center; gap: 6px; }
+    .maple-lv-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(180deg, #FFE082, #F2B53A);
+      color: #5C3908;
+      border: 2px solid #FFFDF6;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      box-shadow: 0 2px 5px rgba(173, 121, 20, 0.25);
+    }
+
+    .maple-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FFF;
+      border: 1.5px solid #DFCEB0;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+
+    .maple-role-pill:hover {
+      background: var(--ac-peach-soft);
+      border-color: var(--ac-peach);
+    }
+
+    .hud-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     .icon-pill-btn {
       display: inline-flex;
@@ -135,22 +189,22 @@
       gap: 4px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       background: #FFF;
       border: 1.5px solid var(--border-soft);
       color: var(--ink-main);
     }
-
     .icon-pill-btn:hover { background: var(--ac-butter-soft); border-color: var(--ac-butter); }
     .icon-pill-btn.handbook-btn { background: var(--ac-peach-soft); border-color: var(--ac-peach); color: #8B4229; }
+    .icon-pill-btn.bag-btn { background: var(--ac-leaf-soft); border-color: var(--ac-leaf); color: #246030; }
 
     .badge-count {
       background: var(--ac-peach-dark);
       color: #FFF;
       border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 0.7rem;
+      padding: 0px 6px;
+      font-size: 0.69rem;
       font-weight: 900;
     }
 
@@ -160,62 +214,186 @@
       50% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(244, 155, 122, 0.28); }
     }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .stat-box {
+    /* 楓之谷經典發光能量條 + 快捷鍵雙欄 */
+    .maple-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 610px) {
+      .maple-body-grid {
+        grid-template-columns: 1.45fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .maple-bars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .m-bar-card {
       background: #FFF;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 4px 8px 6px;
+      border: 1.5px solid #E4D6BE;
+      border-radius: 11px;
+      padding: 4px 7px 5px;
       position: relative;
     }
 
-    .stat-header {
+    .m-bar-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 0.73rem;
-      font-weight: 800;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 900;
       color: var(--ink-sub);
       margin-bottom: 3px;
     }
-    .stat-val { font-size: 0.84rem; font-weight: 900; color: var(--ink-main); font-variant-numeric: tabular-nums; }
-    .stat-bar-track { height: 6px; background: #EFE7D8; border-radius: 999px; overflow: hidden; }
-    .stat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-    .stat-baby .stat-bar-fill { background: linear-gradient(90deg, #82CE94, #4A9C5D); }
-    .stat-mom .stat-bar-fill { background: linear-gradient(90deg, #F6AE92, #E27A56); }
-    .stat-partner .stat-bar-fill { background: linear-gradient(90deg, #8BC5E8, #5293C2); }
+
+    .m-bar-val {
+      font-size: 0.78rem;
+      color: var(--ink-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 楓之谷立體反光血條槽 */
+    .glossy-track {
+      height: 10px;
+      background: #3A322D;
+      border-radius: 999px;
+      padding: 1.5px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    .glossy-fill {
+      height: 100%;
+      border-radius: 999px;
+      position: relative;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glossy-fill::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 1px;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+    }
+
+    .fill-hp { background: linear-gradient(180deg, #FF7B7B, #D94545); }
+    .fill-mp { background: linear-gradient(180deg, #6EC6FF, #3B8ED4); }
+    .fill-sp { background: linear-gradient(180deg, #C792F5, #8D55C4); }
+
+    /* EXP 40 週經驗值細條 */
+    .maple-exp-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #8A5E12;
+      margin-top: 2px;
+    }
+
+    .maple-exp-track {
+      flex: 1;
+      height: 8px;
+      background: #3A322D;
+      border-radius: 999px;
+      padding: 1px;
+      overflow: hidden;
+    }
+
+    .maple-exp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FFE26A, #F4B636, #7ED687);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* 楓之谷底部快捷道具格 (4 Quick Slots) */
+    .quick-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .qslot-btn {
+      background: #FFFDF7;
+      border: 2px solid #DECAA7;
+      border-radius: 11px;
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 -2px 0 #EADBC0;
+    }
+
+    .qslot-btn:hover:not(:disabled) {
+      border-color: var(--ac-leaf);
+      background: var(--ac-leaf-soft);
+      transform: translateY(-1px);
+    }
+
+    .qslot-btn.locked {
+      background: #F4EFE4;
+      border-style: dashed;
+      opacity: 0.55;
+    }
+
+    .qslot-icon { font-size: 1.15rem; line-height: 1.1; }
+    .qslot-name { font-size: 0.64rem; font-weight: 900; color: var(--ink-main); white-space: nowrap; }
+    .qslot-qty {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      background: #4A3B32;
+      color: #FFE082;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 0 5px;
+      border-radius: 999px;
+      border: 1.5px solid #FFF;
+    }
 
     .stat-delta-float {
       position: absolute;
-      top: -10px;
-      right: 8px;
+      top: -12px;
+      right: 6px;
       font-size: 0.76rem;
       font-weight: 900;
       padding: 1px 7px;
       border-radius: 999px;
       pointer-events: none;
-      animation: floatUpFade 1.4s ease forwards;
-      z-index: 15;
+      animation: floatUpFade 1.45s ease forwards;
+      z-index: 20;
     }
     .stat-delta-float.pos { background: var(--ac-leaf); color: #FFF; }
     .stat-delta-float.neg { background: var(--ac-rose); color: #FFF; }
+
     @keyframes floatUpFade {
       0% { opacity: 0; transform: translateY(6px); }
       20% { opacity: 1; transform: translateY(-2px); }
       100% { opacity: 0; transform: translateY(-18px); }
     }
 
-    .week-progress-track { margin-top: 7px; height: 5px; background: #EFE7D8; border-radius: 999px; overflow: hidden; }
-    .week-progress-fill { height: 100%; background: linear-gradient(90deg, var(--ac-leaf), var(--ac-butter), var(--ac-peach)); transition: width 0.45s ease; }
-
     /* ============================================================
-       核心整合舞台：上方動森連續小島 Canvas ＋ 下方 RPG 對話互動台
+       序章微劇場（驗孕棒兩條線動畫 ＋ 雙主角選角）
        ============================================================ */
-    .rpg-game-frame {
+    .stage-card {
       background: #FFF;
-      border: 3px solid #E3D3B7;
+      border: 2.5px solid var(--border-soft);
       border-radius: var(--radius-xl);
-      padding: 10px;
+      padding: 20px 18px;
       box-shadow: var(--shadow-card);
       animation: cardEnter 0.3s ease;
     }
@@ -223,6 +401,97 @@
     @keyframes cardEnter {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .prologue-stage {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF4E4 100%);
+      border: 2.5px solid #E9D9BD;
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .test-stick-svg {
+      width: 260px;
+      max-width: 90%;
+      height: auto;
+      display: block;
+      margin: 8px auto 10px;
+    }
+
+    .second-line-fade {
+      opacity: 0;
+      animation: revealSecondLine 2.4s ease forwards;
+    }
+
+    @keyframes revealSecondLine {
+      0% { opacity: 0; }
+      35% { opacity: 0.15; }
+      100% { opacity: 1; }
+    }
+
+    .role-select-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+
+    @media (min-width: 540px) {
+      .role-select-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .role-pick-card {
+      text-align: left;
+      background: #FFF;
+      border: 2.5px solid #E4D5BC;
+      border-radius: 20px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(84, 62, 43, 0.08);
+    }
+
+    .role-pick-card.mom-card:hover { border-color: var(--ac-peach); background: #FFF8F4; transform: translateY(-2px); }
+    .role-pick-card.dad-card:hover { border-color: var(--ac-sky); background: #F4FAFF; transform: translateY(-2px); }
+
+    .role-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-avatar-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .role-perk-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: var(--ink-sub);
+    }
+
+    /* ============================================================
+       主遊玩框架：動森連續 40 週步道 Canvas ＋ 實景 RPG 對話框
+       ============================================================ */
+    .rpg-game-frame {
+      background: #FFF;
+      border: 3px solid #E3D3B7;
+      border-radius: var(--radius-xl);
+      padding: 10px;
+      box-shadow: var(--shadow-card);
     }
 
     .world-viewport {
@@ -239,35 +508,33 @@
     #ac-trail-canvas {
       display: block;
       width: 100%;
-      aspect-ratio: 760 / 335;
+      aspect-ratio: 760 / 330;
       height: auto;
       cursor: pointer;
     }
 
     .scene-chip-left {
       position: absolute;
-      top: 9px;
-      left: 9px;
+      top: 8px;
+      left: 8px;
       background: rgba(255, 253, 245, 0.92);
       border: 2px solid #E2D1B0;
       border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 0.74rem;
+      padding: 3px 10px;
+      font-size: 0.73rem;
       font-weight: 900;
-      color: var(--ink-main);
       pointer-events: none;
-      box-shadow: 0 3px 8px rgba(74, 59, 50, 0.14);
     }
 
     .scene-chip-right {
       position: absolute;
-      top: 9px;
-      right: 9px;
+      top: 8px;
+      right: 8px;
       background: rgba(255, 248, 225, 0.94);
       border: 2px solid #EBC46A;
       border-radius: 999px;
-      padding: 3px 11px;
-      font-size: 0.74rem;
+      padding: 3px 10px;
+      font-size: 0.73rem;
       font-weight: 900;
       color: #84540A;
       pointer-events: none;
@@ -275,35 +542,24 @@
 
     .scene-alert-banner {
       position: absolute;
-      top: 44px;
+      top: 42px;
       left: 50%;
       transform: translateX(-50%);
       background: linear-gradient(135deg, #E25D5D, #EC8457);
       color: #FFF;
       border: 2.5px solid #FFFDF6;
       border-radius: 999px;
-      padding: 4px 16px;
-      font-size: 0.8rem;
+      padding: 4px 15px;
+      font-size: 0.79rem;
       font-weight: 900;
       box-shadow: 0 5px 14px rgba(193, 80, 80, 0.35);
       white-space: nowrap;
       pointer-events: none;
-      animation: popAlert 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes popAlert {
-      from { opacity: 0; transform: translateX(-50%) scale(0.8); }
-      to { opacity: 1; transform: translateX(-50%) scale(1); }
-    }
+    /* 下方互動區 */
+    .lower-deck { margin-top: 10px; }
 
-    /* ------------------------------------------------------------
-       下方控制與 RPG 對話主控區（散步模式 ↔ RPG 劇情模式無縫切換）
-       ------------------------------------------------------------ */
-    .lower-deck {
-      margin-top: 10px;
-    }
-
-    /* 散步模式列 */
     .walk-bar {
       background: linear-gradient(180deg, #FFFDF7, #FAF2E1);
       border: 2px solid #E6D7BC;
@@ -311,79 +567,29 @@
       padding: 11px 13px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .walk-top-info {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .next-event-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      margin-bottom: 3px;
-    }
+    .walk-top-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .next-event-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; margin-bottom: 3px; }
     .evt-emergency { background: var(--ac-rose-soft); color: var(--ac-rose-dark); border: 1px solid #F3BABA; }
     .evt-checkup { background: var(--ac-sky-soft); color: #2E6894; border: 1px solid #B7D8EE; }
     .evt-daily { background: var(--ac-leaf-soft); color: #296937; border: 1px solid #B3DDBB; }
+    .walk-objective { font-size: 0.93rem; font-weight: 900; }
 
-    .walk-objective {
-      font-size: 0.94rem;
-      font-weight: 900;
-      color: var(--ink-main);
-    }
-
-    .walk-controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .dpad-inline {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dpad-key {
-      width: 44px;
-      height: 38px;
-      border-radius: 12px;
-      background: #FFF;
-      border: 2px solid #DFCEB0;
-      font-size: 1rem;
-      font-weight: 900;
-      color: var(--ink-main);
-      box-shadow: 0 3px 0 #D2BE9B;
-      touch-action: none;
-    }
-
-    .dpad-key:active,
-    .dpad-key.pressed {
-      background: var(--ac-butter-soft);
-      border-color: var(--ac-butter);
-      transform: translateY(1px);
-    }
+    .walk-controls-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .dpad-inline { display: flex; gap: 6px; }
+    .dpad-key { width: 44px; height: 38px; border-radius: 12px; background: #FFF; border: 2px solid #DFCEB0; font-size: 1rem; font-weight: 900; box-shadow: 0 3px 0 #D2BE9B; touch-action: none; }
+    .dpad-key:active, .dpad-key.pressed { background: var(--ac-butter-soft); border-color: var(--ac-butter); transform: translateY(1px); }
 
     .btn-walk-forward {
       flex: 1;
-      min-width: 190px;
-      padding: 10px 16px;
+      min-width: 185px;
+      padding: 10px 15px;
       border-radius: 14px;
       background: linear-gradient(180deg, var(--ac-leaf), var(--ac-leaf-dark));
       color: #FFF;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 900;
       box-shadow: 0 4px 0 #336D3F, 0 5px 12px rgba(69, 142, 84, 0.24);
       display: inline-flex;
@@ -392,47 +598,42 @@
       gap: 6px;
     }
 
-    /* ------------------------------------------------------------
-       動森風 RPG 對話框（全程對話演出核心！）
-       ------------------------------------------------------------ */
+    /* 動森風 RPG 對話框 */
     .ac-rpg-box {
       background: #FFFDF5;
       border: 3px solid #E5D4B3;
       border-radius: 22px;
-      padding: 18px 16px 14px;
+      padding: 18px 15px 14px;
       position: relative;
       box-shadow: 0 6px 18px rgba(84, 62, 43, 0.08);
-      animation: popSpeech 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: popSpeech 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes popSpeech {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes popSpeech { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .ac-speaker-pill {
       position: absolute;
       top: -15px;
-      left: 16px;
+      left: 15px;
       color: #FFF;
       border: 2.5px solid #FFFDF5;
       border-radius: 999px;
-      padding: 2px 14px;
-      font-size: 0.8rem;
+      padding: 2px 13px;
+      font-size: 0.79rem;
       font-weight: 900;
       box-shadow: 0 3px 8px rgba(74, 59, 50, 0.16);
     }
 
     .speaker-mom { background: #EE8C6E; }
-    .speaker-dad { background: #5E9FC9; }
+    .speaker-dad { background: #5B9DC9; }
     .speaker-grandma { background: #A47EBD; }
-    .speaker-doctor { background: #52A666; }
+    .speaker-doctor { background: #4FA363; }
     .speaker-system { background: #D96464; }
 
     .ac-event-badge-right {
       position: absolute;
       top: -13px;
-      right: 16px;
+      right: 15px;
       background: #FFF8E3;
       color: #8E5B12;
       border: 2px solid #E9C66B;
@@ -442,30 +643,19 @@
       font-weight: 900;
     }
 
-    .rpg-dialogue-body {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--ink-main);
-      line-height: 1.65;
-      margin: 2px 0 12px;
-      min-height: 46px;
-    }
-
-    .rpg-dialogue-body strong { color: #C25335; }
-    .rpg-sub-hint {
+    .rpg-dialogue-body { font-size: 0.97rem; font-weight: 800; line-height: 1.64; margin: 2px 0 11px; min-height: 44px; }
+    .pov-thought-box {
+      background: #FFF7E8;
+      border-left: 4px solid var(--ac-butter);
+      border-radius: 10px;
+      padding: 7px 11px;
+      margin: -4px 0 10px;
       font-size: 0.83rem;
-      font-weight: 700;
-      color: var(--ink-sub);
-      margin: -6px 0 10px;
+      font-weight: 800;
+      color: #795620;
     }
 
-    /* RPG 對話選項 */
-    .rpg-choices {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .rpg-choices { display: flex; flex-direction: column; gap: 8px; }
     .rpg-choice-btn {
       width: 100%;
       text-align: left;
@@ -476,19 +666,12 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-weight: 800;
       line-height: 1.48;
       color: var(--ink-main);
-      box-shadow: 0 2px 0 rgba(84, 62, 43, 0.06);
     }
-
-    .rpg-choice-btn:hover:not(:disabled) {
-      border-color: var(--ac-peach);
-      background: #FFF9F5;
-      transform: translateX(3px);
-    }
-
+    .rpg-choice-btn:hover:not(:disabled) { border-color: var(--ac-peach); background: #FFF9F5; transform: translateX(3px); }
     .rpg-choice-btn.is-correct { border-color: var(--ac-leaf); background: var(--ac-leaf-soft); color: #215D2E; }
     .rpg-choice-btn.is-wrong { border-color: var(--ac-rose); background: var(--ac-rose-soft); color: #8E2E2E; }
 
@@ -506,7 +689,6 @@
       flex-shrink: 0;
       margin-top: 1px;
     }
-
     .rpg-choice-btn.is-correct .choice-tag { background: var(--ac-leaf); border-color: var(--ac-leaf); color: #FFF; }
     .rpg-choice-btn.is-wrong .choice-tag { background: var(--ac-rose); border-color: var(--ac-rose); color: #FFF; }
 
@@ -520,104 +702,49 @@
       border-radius: 14px;
       background: linear-gradient(180deg, var(--ac-peach), var(--ac-peach-dark));
       color: #FFF;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 900;
       box-shadow: 0 4px 0 #B35A3D;
       margin-top: 8px;
     }
+    .rpg-next-btn.sage { background: linear-gradient(180deg, var(--ac-leaf), var(--ac-leaf-dark)); box-shadow: 0 4px 0 #336D3F; }
 
-    .rpg-next-btn.sage {
-      background: linear-gradient(180deg, var(--ac-leaf), var(--ac-leaf-dark));
-      box-shadow: 0 4px 0 #336D3F;
-    }
-
-    .feedback-pill {
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin: 10px 0 4px;
-      font-size: 0.88rem;
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--bg-warm);
+      border: 2px solid var(--border-dashed);
+      color: var(--ink-main);
+      font-size: 0.91rem;
       font-weight: 800;
     }
+
+    .feedback-pill { border-radius: 13px; padding: 10px 12px; margin: 9px 0 4px; font-size: 0.88rem; font-weight: 800; }
     .feedback-pill.ok { background: var(--ac-leaf-soft); border: 1.5px solid #9DD6A8; color: #225E2F; }
     .feedback-pill.warn { background: var(--ac-butter-soft); border: 1.5px solid #E8C56C; color: #7C520A; }
     .feedback-pill.bad { background: var(--ac-rose-soft); border: 1.5px solid #E9A6A6; color: #8F2E2E; }
 
-    /* 嵌入式小遊戲元件（留在 RPG 對話框內直接玩！） */
-    .dish-card {
-      background: linear-gradient(180deg, #FFFDF9, #F9F0DD);
-      border: 2px dashed var(--border-dashed);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .dish-emoji { font-size: 2.3rem; flex-shrink: 0; }
-    .dish-title { font-size: 1.02rem; font-weight: 900; }
-    .dish-sub { font-size: 0.8rem; color: var(--ink-sub); font-weight: 700; }
-
+    /* 嵌入式小遊戲 */
+    .dish-card { background: linear-gradient(180deg, #FFFDF9, #F9F0DD); border: 2px dashed var(--border-dashed); border-radius: 15px; padding: 11px 13px; display: flex; align-items: center; gap: 11px; margin-bottom: 9px; }
+    .dish-emoji { font-size: 2.2rem; flex-shrink: 0; }
     .traffic-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .traffic-btn {
-      padding: 10px 6px;
-      border-radius: 13px;
-      font-weight: 900;
-      font-size: 0.84rem;
-      border: 2px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
+    .traffic-btn { padding: 10px 6px; border-radius: 13px; font-weight: 900; font-size: 0.83rem; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .traffic-btn.green { background: var(--ac-leaf-soft); border-color: #9AD4A6; color: #236330; }
     .traffic-btn.yellow { background: var(--ac-butter-soft); border-color: #E7C26B; color: #84570B; }
     .traffic-btn.red { background: var(--ac-rose-soft); border-color: #E7A4A4; color: #9A3333; }
 
-    /* 產檢配對 */
-    .match-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
-    .match-btn {
-      width: 100%;
-      text-align: left;
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: #FFF;
-      border: 2px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
+    .match-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 9px; }
+    .match-btn { width: 100%; text-align: left; padding: 9px 12px; border-radius: 12px; background: #FFF; border: 2px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; font-size: 0.87rem; font-weight: 800; }
     .match-btn.sel { border-color: var(--ac-peach-dark); background: var(--ac-peach-soft); }
     .match-btn.done { border-color: var(--ac-leaf); background: var(--ac-leaf-soft); color: #236230; }
     .week-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .week-slot {
-      padding: 10px 6px;
-      border-radius: 12px;
-      background: var(--bg-warm);
-      border: 2px dashed var(--border-dashed);
-      font-size: 0.86rem;
-      font-weight: 900;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
+    .week-slot { padding: 10px 6px; border-radius: 12px; background: var(--bg-warm); border: 2px dashed var(--border-dashed); font-size: 0.85rem; font-weight: 900; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .week-slot.filled { border-style: solid; border-color: var(--ac-leaf); background: var(--ac-leaf-soft); color: #236230; }
 
-    /* 真假宮縮對照 */
     .monitor-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 560px) { .monitor-grid { grid-template-columns: 1fr 1fr; } }
-    .monitor-card {
-      text-align: left;
-      background: #FFF;
-      border: 2.5px solid var(--border-soft);
-      border-radius: 15px;
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .monitor-card { text-align: left; background: #FFF; border: 2.5px solid var(--border-soft); border-radius: 15px; padding: 11px; display: flex; flex-direction: column; gap: 6px; }
     .monitor-card:hover:not(:disabled) { border-color: var(--ac-sky); background: var(--ac-sky-soft); }
     .monitor-card.is-correct { border-color: var(--ac-leaf); background: var(--ac-leaf-soft); }
     .monitor-card.is-wrong { border-color: var(--ac-rose); background: var(--ac-rose-soft); }
@@ -626,7 +753,6 @@
     .monitor-logs li { display: flex; justify-content: space-between; background: rgba(250, 242, 225, 0.7); padding: 3px 7px; border-radius: 6px; }
     .red-callout { background: var(--ac-rose-soft); border: 2px dashed var(--ac-rose); border-radius: 12px; padding: 9px 11px; font-size: 0.83rem; font-weight: 800; color: #8C2B2B; margin-top: 8px; }
 
-    /* 待產包 10 秒挑戰 */
     .pack-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg-warm); border-radius: 12px; padding: 8px 11px; margin-bottom: 9px; flex-wrap: wrap; }
     .timer-chip { background: #FFF; border: 2px solid var(--ac-peach); color: var(--ac-peach-dark); border-radius: 999px; padding: 2px 11px; font-weight: 900; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
     .timer-chip.urgent { background: var(--ac-rose); border-color: var(--ac-rose-dark); color: #FFF; animation: pulseBadge 0.6s infinite; }
@@ -635,49 +761,23 @@
     .pack-btn.ok { border-color: var(--ac-leaf); background: var(--ac-leaf-soft); color: #225D2E; }
     .pack-btn.bad { border-color: var(--ac-rose); background: var(--ac-rose-soft); color: #962E2E; }
 
-    /* 醫師診療室對話樣式 */
-    .doctor-speech-accent {
-      background: linear-gradient(180deg, #F5FCF7, #E9F7EC);
-      border-color: #9DD6A8;
-    }
+    .doctor-speech-accent { background: linear-gradient(180deg, #F5FCF7, #E9F7EC); border-color: #9DD6A8; }
 
     /* ============================================================
-       開場封面 & 結算診斷書
+       封面 & 結算報告
        ============================================================ */
-    .stage-card {
-      background: #FFF;
-      border: 2.5px solid var(--border-soft);
-      border-radius: var(--radius-xl);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-card);
-      animation: cardEnter 0.3s ease;
-    }
-
     .cover-card { text-align: center; background: linear-gradient(180deg, #FFFFFF 0%, #F3FBF4 55%, #FFF8E9 100%); }
     .cover-badge { display: inline-block; background: var(--ac-leaf-soft); border: 1.5px dashed var(--ac-leaf); color: #296836; font-size: 0.78rem; font-weight: 900; padding: 4px 13px; border-radius: 999px; margin-bottom: 8px; }
-    .cover-art { width: 205px; height: 155px; margin: 0 auto 6px; display: block; }
+    .cover-art { width: 205px; height: 152px; margin: 0 auto 6px; display: block; }
     .cover-title { margin: 0 0 6px; font-size: 1.54rem; line-height: 1.3; font-weight: 900; }
     .cover-title span { color: var(--ac-leaf-dark); }
-    .cover-desc { font-size: 0.91rem; color: var(--ink-sub); max-width: 530px; margin: 0 auto 15px; }
-
+    .cover-desc { font-size: 0.91rem; color: var(--ink-sub); max-width: 540px; margin: 0 auto 14px; }
     .feature-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; text-align: left; }
     .feature-pill { background: #FFF; border: 1.5px solid var(--border-soft); border-radius: 13px; padding: 9px 10px; display: flex; align-items: flex-start; gap: 7px; }
     .feature-pill strong { display: block; font-size: 0.84rem; }
     .feature-pill span { font-size: 0.75rem; color: var(--ink-sub); line-height: 1.38; }
-
     .cover-btn-stack { display: flex; flex-direction: column; gap: 9px; max-width: 370px; margin: 0 auto; }
-    .btn-secondary {
-      width: 100%;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: var(--bg-warm);
-      border: 2px solid var(--border-dashed);
-      color: var(--ink-main);
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
 
-    /* 結算診斷書 */
     .report-hero { text-align: center; background: linear-gradient(180deg, #FFFDF8, #FFF3DF); border: 2.5px dashed var(--ac-butter); border-radius: 18px; padding: 18px 14px; margin-bottom: 15px; }
     .report-rank-badge { display: inline-block; background: linear-gradient(135deg, var(--ac-leaf), var(--ac-butter)); color: #FFF; font-size: 1.12rem; font-weight: 900; padding: 6px 18px; border-radius: 999px; margin: 7px 0; }
     .radar-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 10px 0; }
@@ -689,12 +789,12 @@
     .mini-retry-btn { padding: 4px 10px; border-radius: 999px; background: #FFF; border: 1.5px solid var(--ac-peach); color: var(--ac-peach-dark); font-size: 0.75rem; font-weight: 800; }
 
     /* ============================================================
-       「孕期實戰手冊」抽屜
+       抽屜彈窗（孕期實戰手冊 ＋ 隨身背包）
        ============================================================ */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(58, 42, 31, 0.45);
+      background: rgba(58, 42, 31, 0.48);
       backdrop-filter: blur(3px);
       z-index: 100;
       display: none;
@@ -717,6 +817,7 @@
       flex-direction: column;
       overflow: hidden;
     }
+
     .drawer-header { padding: 12px 15px; background: var(--bg-warm); border-bottom: 1.5px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
     .drawer-title { margin: 0; font-size: 1.02rem; font-weight: 900; }
     .drawer-close-btn { width: 32px; height: 32px; border-radius: 50%; background: #FFF; border: 1.5px solid var(--border-soft); font-size: 1rem; font-weight: 900; }
@@ -733,44 +834,105 @@
     .dex-card { border: 1.5px solid var(--border-soft); border-radius: 13px; padding: 10px 12px; margin-bottom: 8px; background: #F4FBF6; }
     .dex-card.locked { background: #F7F4EE; border-style: dashed; color: var(--ink-muted); }
 
-    @media (max-width: 440px) {
-      .app-shell { padding: 8px 8px 24px; }
+    /* 背包道具卡片 */
+    .bag-item-card {
+      border: 2px solid var(--border-soft);
+      border-radius: 15px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      background: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bag-item-card.locked {
+      background: #F6F3EC;
+      border-style: dashed;
+      opacity: 0.72;
+    }
+
+    .bag-item-left { display: flex; align-items: center; gap: 10px; }
+    .bag-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-warm);
+      border: 1.5px solid #E5D5B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn-use-item {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--ac-leaf), var(--ac-leaf-dark));
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 900;
+      box-shadow: 0 2px 0 #316A3D;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 450px) {
+      .app-shell { padding: 7px 7px 24px; }
       .feature-pills, .pack-grid { grid-template-columns: 1fr; }
-      .cover-title { font-size: 1.34rem; }
+      .cover-title { font-size: 1.32rem; }
+      .m-bar-head { font-size: 0.65rem; }
     }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <div id="toast-slot"></div>
+
   <div class="app-shell">
-    <!-- 頂部三維度動態儀表板 (HUD) -->
-    <header id="hud" class="hud-wrapper hidden" aria-label="孕期狀態儀表板">
-      <div class="hud-top-row">
-        <div class="hud-week-pill" id="hud-week-label">🌱 第 6 週｜第一孕期</div>
+    <!-- 楓之谷經典風頂部 RPG 狀態欄 (HP/MP/SP/EXP + 4格快捷道具 + 雙視角切換) -->
+    <header id="hud" class="maple-hud hidden" aria-label="楓之谷風格孕期狀態列">
+      <div class="maple-top-strip">
+        <div class="maple-char-id">
+          <span class="maple-lv-badge" id="hud-lv-badge">LV.06 週</span>
+          <button type="button" class="maple-role-pill" id="btn-switch-role" title="點擊切換準媽媽／準爸爸視角">
+            🌷 準媽媽視角 · 🔄切換
+          </button>
+        </div>
         <div class="hud-actions">
           <button type="button" class="icon-pill-btn" id="btn-sound-toggle">🔊 音效</button>
+          <button type="button" class="icon-pill-btn bag-btn" id="btn-open-bag">🎒 背包</button>
           <button type="button" class="icon-pill-btn handbook-btn" id="btn-open-handbook">
-            📖 實戰手冊 <span class="badge-count" id="handbook-count">0/10</span>
+            📖 手冊 <span class="badge-count" id="handbook-count">0/10</span>
           </button>
         </div>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-box stat-baby" id="stat-box-baby">
-          <div class="stat-header"><span>🍼 胎兒安全</span><span class="stat-val" id="val-baby">80</span></div>
-          <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-baby" style="width:80%"></div></div>
+      <div class="maple-body-grid">
+        <div class="maple-bars">
+          <div class="m-bar-card" id="stat-box-baby">
+            <div class="m-bar-head"><span>❤️ HP 胎兒</span><span class="m-bar-val" id="val-baby">80</span></div>
+            <div class="glossy-track"><div class="glossy-fill fill-hp" id="bar-baby" style="width:80%"></div></div>
+          </div>
+          <div class="m-bar-card" id="stat-box-mom">
+            <div class="m-bar-head"><span>💙 MP 精力</span><span class="m-bar-val" id="val-mom">80</span></div>
+            <div class="glossy-track"><div class="glossy-fill fill-mp" id="bar-mom" style="width:80%"></div></div>
+          </div>
+          <div class="m-bar-card" id="stat-box-partner">
+            <div class="m-bar-head"><span>💜 SP 默契</span><span class="m-bar-val" id="val-partner">60</span></div>
+            <div class="glossy-track"><div class="glossy-fill fill-sp" id="bar-partner" style="width:60%"></div></div>
+          </div>
+          <div class="maple-exp-row">
+            <span>💛 EXP</span>
+            <div class="maple-exp-track"><div class="maple-exp-fill" id="exp-bar-fill" style="width:0%"></div></div>
+            <span id="exp-pct-label">0%</span>
+          </div>
         </div>
-        <div class="stat-box stat-mom" id="stat-box-mom">
-          <div class="stat-header"><span>🌷 媽媽能量</span><span class="stat-val" id="val-mom">80</span></div>
-          <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-mom" style="width:80%"></div></div>
-        </div>
-        <div class="stat-box stat-partner" id="stat-box-partner">
-          <div class="stat-header"><span>🤝 神隊友默契</span><span class="stat-val" id="val-partner">60</span></div>
-          <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-partner" style="width:60%"></div></div>
-        </div>
-      </div>
 
-      <div class="week-progress-track"><div class="week-progress-fill" id="week-progress-fill" style="width:0%"></div></div>
+        <!-- 楓之谷風格快捷道具欄 -->
+        <div class="quick-slots" id="quick-slots-bar" aria-label="快捷道具欄"></div>
+      </div>
     </header>
 
     <main id="main-stage"></main>
@@ -784,10 +946,25 @@
         <button type="button" class="drawer-close-btn" id="btn-close-handbook" aria-label="關閉">✕</button>
       </div>
       <div class="drawer-tabs">
-        <button type="button" class="drawer-tab-btn active" data-tab="sheets">📋 三大臨床速查表</button>
-        <button type="button" class="drawer-tab-btn" data-tab="dex">👨‍⚕️ 診療室圖鑑 (<span id="dex-tab-count">0/10</span>)</button>
+        <button type="button" class="drawer-tab-btn active" data-htab="sheets">📋 三大臨床速查表</button>
+        <button type="button" class="drawer-tab-btn" data-htab="dex">👨‍⚕️ 診療室圖鑑 (<span id="dex-tab-count">0/10</span>)</button>
       </div>
       <div class="drawer-body" id="handbook-body"></div>
+    </div>
+  </div>
+
+  <!-- 「🎒 隨身背包」抽屜 -->
+  <div id="bag-modal" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 class="drawer-title" id="bag-title">🎒 新手爸媽隨身背包</h3>
+        <button type="button" class="drawer-close-btn" id="btn-close-bag" aria-label="關閉背包">✕</button>
+      </div>
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab-btn active" data-btab="usable">✨ 舒緩與支援道具</button>
+        <button type="button" class="drawer-tab-btn" data-btab="key">🔑 40 週關鍵紀念物</button>
+      </div>
+      <div class="drawer-body" id="bag-body"></div>
     </div>
   </div>
 
@@ -798,7 +975,7 @@
       /* ============================================================
          1. 安全存檔系統 (Google Sites iframe 沙盒保護)
          ============================================================ */
-      const STORAGE_KEY = 'pregnancy_40w_ac_rpg_v3';
+      const STORAGE_KEY = 'pregnancy_40w_maple_ac_v4';
       const memoryFallback = {};
       let usingMemoryOnly = false;
 
@@ -819,7 +996,7 @@
       };
 
       /* ============================================================
-         2. 動森風音效引擎（泡泡語音、提醒驚嘆、通關和弦）
+         2. 音效引擎（泡泡語音、楓之谷升級金光和弦、喝水補魔音效）
          ============================================================ */
       let audioCtx = null;
       let soundEnabled = true;
@@ -833,329 +1010,324 @@
           if (audioCtx.state === 'suspended') audioCtx.resume();
           const now = audioCtx.currentTime;
 
-          if (type === 'talk') {
-            [520, 660, 590].forEach((f, i) => {
+          const playNotes = (list, dur = 0.14, wave = 'sine', vol = 0.065) => {
+            list.forEach(([freq, delay]) => {
               const o = audioCtx.createOscillator();
               const g = audioCtx.createGain();
-              o.type = 'sine';
+              o.type = wave;
               o.connect(g); g.connect(audioCtx.destination);
-              o.frequency.setValueAtTime(f + Math.random() * 40, now + i * 0.048);
-              g.gain.setValueAtTime(0.045, now + i * 0.048);
-              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.048 + 0.045);
-              o.start(now + i * 0.048);
-              o.stop(now + i * 0.048 + 0.05);
+              o.frequency.setValueAtTime(freq, now + delay);
+              g.gain.setValueAtTime(vol, now + delay);
+              g.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+              o.start(now + delay);
+              o.stop(now + delay + dur + 0.01);
             });
-            return;
-          }
-          if (type === 'alert') {
-            [740, 880].forEach((f, i) => {
-              const o = audioCtx.createOscillator();
-              const g = audioCtx.createGain();
-              o.type = 'triangle';
-              o.connect(g); g.connect(audioCtx.destination);
-              o.frequency.setValueAtTime(f, now + i * 0.09);
-              g.gain.setValueAtTime(0.08, now + i * 0.09);
-              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.14);
-              o.start(now + i * 0.09);
-              o.stop(now + i * 0.09 + 0.15);
-            });
-            return;
-          }
-          if (type === 'fanfare') {
-            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-              const o = audioCtx.createOscillator();
-              const g = audioCtx.createGain();
-              o.type = 'sine';
-              o.connect(g); g.connect(audioCtx.destination);
-              o.frequency.setValueAtTime(f, now + i * 0.08);
-              g.gain.setValueAtTime(0.065, now + i * 0.08);
-              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.28);
-              o.start(now + i * 0.08);
-              o.stop(now + i * 0.08 + 0.3);
-            });
-            return;
-          }
-          const o = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          o.connect(g); g.connect(audioCtx.destination);
-          if (type === 'ok') {
-            o.type = 'sine';
-            o.frequency.setValueAtTime(523, now);
-            o.frequency.exponentialRampToValueAtTime(784, now + 0.13);
-            g.gain.setValueAtTime(0.075, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-            o.start(now); o.stop(now + 0.23);
-          } else if (type === 'bad') {
-            o.type = 'triangle';
-            o.frequency.setValueAtTime(280, now);
-            o.frequency.exponentialRampToValueAtTime(185, now + 0.17);
-            g.gain.setValueAtTime(0.075, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-            o.start(now); o.stop(now + 0.23);
-          } else {
-            o.type = 'sine';
-            o.frequency.setValueAtTime(480, now);
-            g.gain.setValueAtTime(0.04, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-            o.start(now); o.stop(now + 0.08);
-          }
+          };
+
+          if (type === 'talk') playNotes([[520 + Math.random() * 40, 0], [650, 0.05], [590, 0.1]], 0.055, 'sine', 0.045);
+          else if (type === 'alert') playNotes([[740, 0], [880, 0.09]], 0.15, 'triangle', 0.08);
+          else if (type === 'heal') playNotes([[587.3, 0], [783.99, 0.07], [987.77, 0.14]], 0.18, 'sine', 0.065);
+          else if (type === 'levelup') playNotes([[523.25, 0], [659.25, 0.07], [783.99, 0.14], [1046.5, 0.22], [1318.5, 0.31]], 0.34, 'triangle', 0.075);
+          else if (type === 'fanfare') playNotes([[523.25, 0], [659.25, 0.08], [783.99, 0.16], [1046.5, 0.24]], 0.28, 'sine', 0.065);
+          else if (type === 'ok') playNotes([[523, 0], [784, 0.09]], 0.18, 'sine', 0.07);
+          else if (type === 'bad') playNotes([[280, 0], [190, 0.1]], 0.18, 'triangle', 0.075);
+          else playNotes([[490, 0]], 0.07, 'sine', 0.04);
         } catch (e) {}
       }
 
+      /* 全域飄浮提示 */
+      let toastTimer = null;
+      function showToast(msg) {
+        const slot = document.getElementById('toast-slot');
+        if (!slot) return;
+        slot.innerHTML = `<div class="toast-banner">${msg}</div>`;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { slot.innerHTML = ''; }, 2900);
+      }
+
       /* ============================================================
-         3. 封面插畫 SVG
+         3. 背包道具資料庫（消耗舒緩道具 ＋ 40 週關鍵紀念物）
+         ============================================================ */
+      const USABLE_ITEMS = [
+        {
+          id: 'cracker',
+          icon: '🍘',
+          short: '蘇打餅',
+          name: '蘇打餅乾＋溫開水',
+          desc: '空腹反胃時吃幾片穩定血糖，舒緩孕吐！',
+          effectLabel: '💙 媽媽精力 +10',
+          delta: { baby: 0, mom: 10, partner: 0 },
+          emote: 'love',
+          actionMsg: '🍘 啃了幾片蘇打餅乾配溫開水，胃裡舒服多了！（MP +10）'
+        },
+        {
+          id: 'massage',
+          icon: '💆',
+          short: '按摩券',
+          name: '神隊友按摩支援券',
+          desc: '呼叫準爸爸走上前幫媽媽熱敷按摩小腿與肩頸！',
+          effectLabel: '💙 MP +15 · 💜 SP +8',
+          delta: { baby: 0, mom: 15, partner: 8 },
+          emote: 'massage',
+          actionMsg: '💆 準爸爸立刻走過來幫媽媽溫柔按摩肩頸與小腿！（MP +15, SP +8）'
+        },
+        {
+          id: 'pillow',
+          icon: '🛏️',
+          short: '孕婦枕',
+          name: '月亮孕婦枕（左側睡）',
+          desc: '第二孕期解鎖！托住孕肚與腰部，左側睡增加胎盤血流。',
+          effectLabel: '❤️ HP +5 · 💙 MP +12',
+          delta: { baby: 5, mom: 12, partner: 0 },
+          emote: 'love',
+          actionMsg: '🛏️ 喬好月亮孕婦枕採左側躺休息，腰痠大幅緩解！（HP +5, MP +12）'
+        },
+        {
+          id: 'milk',
+          icon: '🥛',
+          short: '溫牛奶',
+          name: '暖心溫牛奶（補鈣／喚醒胎動）',
+          desc: '第三孕期解鎖！補鈣防抽筋，也能溫和喚醒寶寶數胎動。',
+          effectLabel: '❤️ HP +8 · 💙 MP +6',
+          delta: { baby: 8, mom: 6, partner: 0 },
+          emote: 'love',
+          actionMsg: '🥛 喝完溫牛奶，寶寶開心地在肚子裡踢了兩下報平安！（HP +8, MP +6）'
+        }
+      ];
+
+      const KEY_ITEMS = [
+        {
+          id: 'teststick',
+          icon: '🧪',
+          name: '兩條線驗孕棒',
+          unlockHint: '序章自動獲得',
+          desc: '一切夢想的起點！那天兩條清晰的紅線，開啟了我們 40 週的守護旅程。'
+        },
+        {
+          id: 'handbook',
+          icon: '📘',
+          name: '孕婦健康手冊＋健保卡',
+          unlockHint: '完成關卡 1-1 獲得',
+          desc: '每次產檢與入院待產最重要的證件，一定要放在待產包最顯眼處！'
+        },
+        {
+          id: 'caliron',
+          icon: '💊',
+          name: '鈣片＆鐵劑（錯開服用組）',
+          unlockHint: '完成關卡 2-1 獲得',
+          desc: '醫師叮嚀：每日鈣建議 1000mg，高劑量鈣與鐵要「錯開時間」吃才不會互相搶吸收通道！'
+        },
+        {
+          id: 'ultrasound',
+          icon: '🖥️',
+          name: '高層次超音波紀念照',
+          unlockHint: '完成關卡 2-2 獲得',
+          desc: '20～24 週細看寶寶小手小腳與器官結構的珍貴影像，爸媽第一次看到寶貝揮手！'
+        },
+        {
+          id: 'hospitalbag',
+          icon: '🧳',
+          name: '整理完畢的待產包',
+          unlockHint: '完成關卡 3-3 獲得',
+          desc: '內含證件手冊、產褥墊、看護墊、免洗內褲與新生兒包巾，隨時準備衝產房！'
+        }
+      ];
+
+      /* ============================================================
+         4. 封面 SVG 與驗孕棒序章 SVG
          ============================================================ */
       const COVER_SVG = `
-        <svg class="cover-art" viewBox="0 0 240 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <ellipse cx="120" cy="148" rx="98" ry="20" fill="#A9DE9B"/>
-          <ellipse cx="120" cy="145" rx="88" ry="15" fill="#BCE8AE"/>
-          <rect x="32" y="96" width="12" height="36" rx="5" fill="#9B6B49"/>
-          <circle cx="38" cy="78" r="24" fill="#F8B6C8"/>
-          <circle cx="26" cy="84" r="15" fill="#FDD0DD"/>
-          <circle cx="50" cy="85" r="15" fill="#E998B0"/>
-          <rect x="166" y="92" width="46" height="38" rx="8" fill="#FFF7E4" stroke="#6E523F" stroke-width="2.5"/>
-          <path d="M158 96L189 66L220 96H158Z" fill="#72B2DA" stroke="#6E523F" stroke-width="2.5" stroke-linejoin="round"/>
-          <rect x="182" y="108" width="14" height="22" rx="6" fill="#A8D8F0" stroke="#6E523F" stroke-width="2"/>
-          <circle cx="189" cy="83" r="6" fill="#FFF"/><rect x="185.5" y="81.5" width="7" height="3" fill="#E46A6A"/><rect x="187.5" y="79.5" width="3" height="7" fill="#E46A6A"/>
-          <ellipse cx="90" cy="142" rx="14" ry="5" fill="rgba(74,59,50,0.14)"/>
-          <rect x="79" y="110" width="22" height="27" rx="11" fill="#72B2DA" stroke="#4A3B32" stroke-width="2.4"/>
-          <circle cx="90" cy="88" r="22" fill="#FDE1CC" stroke="#4A3B32" stroke-width="2.4"/>
-          <path d="M69 84C70 67 82 62 94 64C106 66 112 74 111 84C102 77 81 76 69 84Z" fill="#684B3B"/>
-          <circle cx="83" cy="90" r="2.5" fill="#4A3B32"/><circle cx="97" cy="90" r="2.5" fill="#4A3B32"/>
-          <path d="M87 96C89 99 92 99 94 96" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
-          <ellipse cx="136" cy="142" rx="15" ry="5" fill="rgba(74,59,50,0.14)"/>
-          <rect x="123" y="109" width="26" height="28" rx="13" fill="#F49B7A" stroke="#4A3B32" stroke-width="2.4"/>
-          <circle cx="136" cy="89" r="21" fill="#FDE1CC" stroke="#4A3B32" stroke-width="2.4"/>
-          <path d="M115 92C115 71 127 64 140 66C152 68 158 78 157 98C152 94 149 87 148 83C139 77 125 77 115 92Z" fill="#7D5643"/>
-          <circle cx="130" cy="91" r="2.4" fill="#4A3B32"/><circle cx="142" cy="91" r="2.4" fill="#4A3B32"/>
-          <path d="M133 97C135 100 138 100 140 97" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M112 58C112 53 118 51 121 56C124 51 130 53 130 58C130 64 121 70 121 70C121 70 112 64 112 58Z" fill="#E47676"/>
+        <svg class="cover-art" viewBox="0 0 240 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="120" cy="144" rx="98" ry="20" fill="#A9DE9B"/>
+          <ellipse cx="120" cy="141" rx="88" ry="15" fill="#BCE8AE"/>
+          <rect x="30" y="92" width="12" height="36" rx="5" fill="#9B6B49"/>
+          <circle cx="36" cy="74" r="24" fill="#F8B6C8"/><circle cx="24" cy="80" r="15" fill="#FDD0DD"/><circle cx="48" cy="81" r="15" fill="#E998B0"/>
+          <rect x="166" y="88" width="46" height="38" rx="8" fill="#FFF7E4" stroke="#6E523F" stroke-width="2.5"/>
+          <path d="M158 92L189 62L220 92H158Z" fill="#6BAFE0" stroke="#6E523F" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="182" y="104" width="14" height="22" rx="6" fill="#A8D8F0" stroke="#6E523F" stroke-width="2"/>
+          <circle cx="189" cy="79" r="6" fill="#FFF"/><rect x="185.5" y="77.5" width="7" height="3" fill="#E46A6A"/><rect x="187.5" y="75.5" width="3" height="7" fill="#E46A6A"/>
+          <ellipse cx="90" cy="138" rx="14" ry="5" fill="rgba(74,59,50,0.14)"/>
+          <rect x="79" y="106" width="22" height="27" rx="11" fill="#6BAFE0" stroke="#4A3B32" stroke-width="2.4"/>
+          <circle cx="90" cy="84" r="22" fill="#FDE1CC" stroke="#4A3B32" stroke-width="2.4"/>
+          <path d="M69 80C70 63 82 58 94 60C106 62 112 70 111 80C102 73 81 72 69 80Z" fill="#684B3B"/>
+          <circle cx="83" cy="86" r="2.5" fill="#4A3B32"/><circle cx="97" cy="86" r="2.5" fill="#4A3B32"/>
+          <path d="M87 92C89 95 92 95 94 92" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="136" cy="138" rx="15" ry="5" fill="rgba(74,59,50,0.14)"/>
+          <rect x="123" y="105" width="26" height="28" rx="13" fill="#F49B7A" stroke="#4A3B32" stroke-width="2.4"/>
+          <circle cx="136" cy="85" r="21" fill="#FDE1CC" stroke="#4A3B32" stroke-width="2.4"/>
+          <path d="M115 88C115 67 127 60 140 62C152 64 158 74 157 94C152 90 149 83 148 79C139 73 125 73 115 88Z" fill="#7D5643"/>
+          <circle cx="130" cy="87" r="2.4" fill="#4A3B32"/><circle cx="142" cy="87" r="2.4" fill="#4A3B32"/>
+          <path d="M133 93C135 96 138 96 140 93" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M112 54C112 49 118 47 121 52C124 47 130 49 130 54C130 60 121 66 121 66C121 66 112 60 112 54Z" fill="#E47676"/>
+        </svg>
+      `;
+
+      const TEST_STICK_SVG = `
+        <svg class="test-stick-svg" viewBox="0 0 280 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="慢慢浮現兩條線的驗孕棒">
+          <ellipse cx="140" cy="84" rx="115" ry="9" fill="rgba(166, 130, 96, 0.16)"/>
+          <!-- 驗孕棒本體 -->
+          <rect x="20" y="24" width="240" height="44" rx="22" fill="#FFFFFF" stroke="#D5C4AA" stroke-width="3"/>
+          <!-- 左側粉色握把 -->
+          <path d="M42 24H92V68H42C29.8 68 20 58.2 20 46C20 33.8 29.8 24 42 24Z" fill="#FAD2C4"/>
+          <circle cx="52" cy="46" r="6" fill="#F29B7E" opacity="0.6"/>
+          <circle cx="70" cy="46" r="6" fill="#F29B7E" opacity="0.6"/>
+          <!-- 判讀視窗 -->
+          <rect x="114" y="31" width="84" height="30" rx="10" fill="#FFF9F3" stroke="#E5D3B8" stroke-width="2.5"/>
+          <text x="142" y="26" font-size="9" font-weight="900" fill="#9E8A78" text-anchor="middle">C</text>
+          <text x="170" y="26" font-size="9" font-weight="900" fill="#9E8A78" text-anchor="middle">T</text>
+          <!-- 第一條 C 線 -->
+          <rect x="139" y="35" width="6" height="22" rx="3" fill="#E35D6A"/>
+          <!-- 第二條 T 線（動畫浮現！） -->
+          <rect class="second-line-fade" x="167" y="35" width="6" height="22" rx="3" fill="#E35D6A"/>
+          <!-- 可愛星芒 -->
+          <path class="second-line-fade" d="M214 16L217 10L220 16L226 19L220 22L217 28L214 22L208 19L214 16Z" fill="#F3C357"/>
+          <path class="second-line-fade" d="M100 12L102 7L104 12L109 14L104 16L102 21L100 16L95 14L100 12Z" fill="#F49B7A"/>
         </svg>
       `;
 
       /* ============================================================
-         4. 40 週連續漫步步道 × 10 個全對話式 RPG 事件資料庫
-            （涵蓋定期產檢、突發狀況、日常迷思與四大互動模組！）
+         5. 40 週連續漫步步道 × 10 個雙視角全對話 RPG 事件資料庫
          ============================================================ */
       const WORLD_WIDTH = 2480;
-      const WORLD_HEIGHT = 335;
+      const WORLD_HEIGHT = 330;
 
       const EVENTS = [
         /* ---------------- 第一孕期（0～12 週｜春櫻家園） ---------------- */
         {
-          id: '1-1',
-          chapter: 1,
-          weekNum: 6,
-          weekLabel: '第 6 週 🫐',
-          category: 'daily',
-          categoryLabel: '💬 孕期日常·餐桌實戰',
-          title: '孕早期「餐桌紅綠燈」',
-          trailX: 240,
-          mood: 'spring',
-          prop: 'picnic',
-          npcRole: 'grandma',
+          id: '1-1', chapter: 1, weekNum: 6, weekLabel: '第 6 週 🫐',
+          category: 'daily', categoryLabel: '💬 孕期日常·餐桌實戰', title: '孕早期「餐桌紅綠燈」',
+          trailX: 240, mood: 'spring', prop: 'picnic', npcRole: 'grandma',
+          rewardKeyItem: 'handbook',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：剛驗出懷孕，聞到油煙就有點反胃…好怕吃錯東西傷到剛著床的寶寶，一定要分清楚紅綠燈！',
+            dad: '🤝 準爸爸內心 OS：老婆懷孕第 6 週了，身為神隊友第一關就是顧好她的餐桌！絕不能讓危險食物上桌！'
+          },
           introLines: [
-            { speaker: 'dad', name: '準爸爸', text: '老婆，剛驗出懷孕第 6 週，我跟婆婆幫妳準備了一整桌早午餐！不過網路上說懷孕初期很多東西不能亂吃…' },
-            { speaker: 'mom', name: '準媽媽', text: '對耶，我現在有點反胃又怕吃錯傷到寶寶…那我們來一盤一盤幫餐桌貼上「🟢安心 / 🟡限量 / 🔴禁止」紅綠燈吧！' }
+            { speaker: 'dad', name: '準爸爸', text: '「老婆，剛驗出懷孕第 6 週，我跟婆婆準備了滿滿一桌料理！不過懷孕初期好多飲食地雷…」' },
+            { speaker: 'mom', name: '準媽媽', text: '「對耶，我們一起幫桌上的 6 樣飲食和成藥貼上『🟢安心 / 🟡限量 / 🔴危險』紅綠燈吧！」' }
           ],
           type: 'traffic',
           items: [
-            {
-              emoji: '🥬🍲', name: '深綠色蔬菜＋豬肝湯（適量）',
-              line: '婆婆端上來笑著說：「這碗燙菠菜配適量豬肝湯，給妳補氣血！」',
-              answer: 'green',
-              explain: '富含葉酸，能預防胎兒神經管缺陷（豬肝維生素A高，適量最安全）！'
-            },
-            {
-              emoji: '🍣🍳', name: '生魚片與生蛋黃拌飯',
-              line: '準爸爸猶豫地問：「妳以前最愛吃鮭魚生魚片加生蛋黃拌飯，今天可以吃嗎？」',
-              answer: 'red',
-              explain: '生食藏有李斯特菌、沙門氏菌與寄生蟲感染風險，孕期一定要吃全熟！'
-            },
-            {
-              emoji: '☕🥛', name: '拿鐵咖啡（一天 1 杯中杯）',
-              line: '準媽媽打哈欠說：「上班好想睡覺喔…一天喝 1 杯中杯拿鐵提神可以嗎？」',
-              answer: 'yellow',
-              explain: '屬於限量黃燈！孕期每日咖啡因控制在 200mg 以下（約 1 杯中杯拿鐵）即可。'
-            },
-            {
-              emoji: '💊🤧', name: '藥局買的綜合感冒成藥',
-              line: '準媽媽吸了吸鼻子：「我好像有點流鼻水，直接吞一顆藥局買的綜合感冒藥好嗎？」',
-              answer: 'red',
-              explain: '第一孕期是胎兒器官分化關鍵期，用藥務必經婦產科醫師評估，不可自行吃成藥！'
-            },
-            {
-              emoji: '🍘💧', name: '蘇打餅乾＋溫開水',
-              line: '準爸爸遞出餅乾：「剛起床空腹好想吐吧？先吃幾片蘇打餅乾配溫開水墊墊胃！」',
-              answer: 'green',
-              explain: '空腹最容易讓孕吐惡化，少量多餐吃乾糧能穩定血糖、舒緩反胃！'
-            },
-            {
-              emoji: '🍲🍶', name: '含酒精料理（如全酒燒酒雞）',
-              line: '婆婆端出熱湯：「這鍋全酒燒酒雞煮滾過、酒精早就揮發啦，快喝兩碗補身子！」',
-              answer: 'red',
-              explain: '烹煮無法完全揮發酒精，且酒精會直通胎盤，孕期酒精「沒有安全劑量」！'
-            }
+            { emoji: '🥬🍲', name: '深綠色蔬菜＋豬肝湯（適量）', line: '婆婆笑著端上：「這碗深綠色菠菜配適量豬肝湯，給妳補氣血！」', answer: 'green', explain: '富含葉酸，能預防胎兒神經管缺陷（豬肝維生素A高，適量最安全）！' },
+            { emoji: '🍣🍳', name: '生魚片與生蛋黃拌飯', line: '準爸爸猶豫地問：「妳以前最愛吃鮭魚生魚片加生蛋黃拌飯，今天能吃嗎？」', answer: 'red', explain: '生食有李斯特菌、沙門氏菌與寄生蟲感染風險，孕期一定要吃全熟！' },
+            { emoji: '☕🥛', name: '拿鐵咖啡（一天 1 杯中杯）', line: '準媽媽打哈欠：「早上好想睡…一天喝 1 杯中杯拿鐵提神可以嗎？」', answer: 'yellow', explain: '限量黃燈！每日咖啡因應控制在 200mg 以下（約 1 杯中杯拿鐵）。' },
+            { emoji: '💊🤧', name: '藥局買的綜合感冒成藥', line: '準媽媽吸了吸鼻子：「好像有點流鼻水，直接吃藥局買的綜合感冒藥好嗎？」', answer: 'red', explain: '早期是胎兒器官分化關鍵期，任何用藥須先經婦產科醫師評估！' },
+            { emoji: '🍘💧', name: '蘇打餅乾＋溫開水', line: '準爸爸遞出餅乾：「空腹容易反胃，先吃幾片蘇打餅乾配溫開水墊墊胃！」', answer: 'green', explain: '空腹易讓孕吐惡化，少量多餐吃乾糧可穩定血糖、減輕反胃！' },
+            { emoji: '🍲🍶', name: '含酒精料理（如全酒燒酒雞）', line: '婆婆盛了一碗：「這鍋全酒燒酒雞滾過、酒精早就揮發啦，快喝兩碗！」', answer: 'red', explain: '酒精會通過胎盤且烹煮難完全揮發，孕期酒精「沒有安全劑量」！' }
           ],
           doctorTitle: '孕早期飲食與用藥安全原則',
-          doctorSpeech: '做得很好！懷孕前 12 週是胎兒神經管與器官分化黃金期，記住「補葉酸、避生食、零酒精、咖啡因每日 <200mg、不亂吃成藥」，少量多餐就能安穩度過孕吐期！往前走走看，婆婆好像在客廳找你們喔～'
+          doctorSpeech: '做得太棒了！前 12 週記得「補葉酸、避生食、零酒精、控咖啡因（<200mg/日）、不亂吃成藥」。我順便把【📘 媽媽手冊＋健保卡】發給你們收進背包，往前走看看婆婆在客廳忙什麼吧！'
         },
         {
-          id: '1-2',
-          chapter: 1,
-          weekNum: 8,
-          weekLabel: '第 8 週 🍓',
-          category: 'daily',
-          categoryLabel: '💬 迷思攻防戰 RPG',
-          title: '婆婆的「房間禁忌」',
-          trailX: 480,
-          mood: 'spring',
-          prop: 'house',
-          npcRole: 'grandma',
+          id: '1-2', chapter: 1, weekNum: 8, weekLabel: '第 8 週 🍓',
+          category: 'daily', categoryLabel: '💬 迷思攻防戰 RPG', title: '婆婆的「房間禁忌」',
+          trailX: 480, mood: 'spring', prop: 'house', npcRole: 'grandma',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：我只是開心想剪個毛線做寶寶小襪子…婆婆一喊「胎神」讓我瞬間好緊張，要硬扛還是讓老公出面協調？',
+            dad: '🤝 準爸爸內心 OS：警報響起！我媽喊出「房間不能拿剪刀」了，老婆表情僵掉！神隊友一定要挺身而出當緩衝盾！'
+          },
           introLines: [
-            { speaker: 'mom', name: '準媽媽', text: '（坐在房間地毯上開心地拿剪刀幫未來寶寶剪毛線做小襪子…咔嚓咔嚓）' },
-            { speaker: 'grandma', name: '關心的婆婆', text: '「哎呀！！嚇死我了！懷孕怎麼可以在房間拿剪刀啦！老一輩說會傷到『胎神』，家具也通通不能搬喔，快放下！」', emote: 'alert' }
+            { speaker: 'mom', name: '準媽媽', text: '（開心地坐在房間裡拿剪刀剪毛線，準備幫寶寶做小手套…咔嚓咔嚓）' },
+            { speaker: 'grandma', name: '關心的婆婆', text: '「哎呀！！懷孕怎麼可以在房間拿剪刀啦！老一輩說這樣會傷到『胎神』，家具也都不能搬，快放下！」', emote: 'alert' }
           ],
           type: 'rpg',
-          promptSpeaker: 'dad',
-          promptName: '準爸爸的回應選擇',
-          promptText: '婆婆急得滿頭大汗，媽媽也一臉錯愕不知所措。這時候你們該怎麼回應？',
+          promptSpeaker: 'dad', promptName: '面對長輩禁忌的關鍵抉擇',
+          promptText: '客廳氣氛瞬間凝結！你們決定用什麼方式回應婆婆的好心提醒？',
           options: [
-            {
-              letter: 'A',
-              text: '直接回嘴：「媽，這都什麼年代了，根本沒科學根據，不要再迷信了！」',
-              isBest: false,
-              delta: { baby: 0, mom: -5, partner: -10 },
-              emote: 'storm',
-              replySpeaker: 'grandma',
-              replyName: '受傷的婆婆',
-              replyText: '「我也是擔心金孫好心提醒啊，講一句就被嫌迷信…」客廳瞬間陷入冷戰，媽媽心情也變得好沉重。'
-            },
-            {
-              letter: 'B',
-              text: '準爸爸走上前打圓場：「媽，謝謝您提醒我們要注意安全！其實醫師說只要不搬重物、小心別剪到手，保持好心情最重要，剪刀這類工作交給我來做就好！」',
-              isBest: true,
-              delta: { baby: 5, mom: 10, partner: 15 },
-              emote: 'love',
-              replySpeaker: 'grandma',
-              replyName: '開心的婆婆',
-              replyText: '「哎唷，兒子這麼貼心我就放心啦！那剪毛線交給你，媽媽快去沙發歇著！」完美化解危機！'
-            },
-            {
-              letter: 'C',
-              text: '媽媽默默放下剪刀乖乖照做，從此在房間什麼都不敢碰，每天緊張兮兮怕動到胎神。',
-              isBest: false,
-              delta: { baby: 0, mom: -15, partner: -5 },
-              emote: 'sweat',
-              replySpeaker: 'mom',
-              replyName: '焦慮的準媽媽',
-              replyText: '「好、好吧我都不碰了…」雖然沒吵架，但媽媽每天戰戰兢兢，過度焦慮反而影響睡眠與內分泌。'
-            }
+            { letter: 'A', text: '直接回嘴：「媽，這都什麼年代了，根本沒科學根據！」', isBest: false, delta: { baby: 0, mom: -5, partner: -10 }, emote: 'storm', replySpeaker: 'grandma', replyName: '受傷的婆婆', replyText: '「我也是擔心金孫才提醒啊，怎麼被說成迷信…」氣氛降到冰點，媽媽壓力更大了。' },
+            { letter: 'B', text: '準爸爸微笑跨上前打圓場：「媽，謝謝您提醒我們要小心安全！其實醫師說只要不拿重物、小心別剪到手，保持好心情最重要，剪刀這類工作交給我來就好！」', isBest: true, delta: { baby: 5, mom: 10, partner: 15 }, emote: 'love', replySpeaker: 'grandma', replyName: '放心的婆婆', replyText: '「哎唷，兒子這麼體貼我就放心啦！那剪毛線交給你，媽媽快去休息！」伴侶緩衝滿分！' },
+            { letter: 'C', text: '媽媽乖乖照做，以後在房間什麼都不敢碰，每天緊張兮兮怕動到胎神。', isBest: false, delta: { baby: 0, mom: -15, partner: -5 }, emote: 'sweat', replySpeaker: 'mom', replyName: '焦慮的準媽媽', replyText: '「好吧我都別碰了…」過度焦慮與壓抑反而讓壓力荷爾蒙升高、整晚失眠。' }
           ],
           doctorTitle: '破解「胎神禁忌」與早期流產迷思',
-          doctorSpeech: '準爸爸的神隊友緩衝太關鍵了！早期出血或流產多半源自「胚胎染色體異常」，並不是拿剪刀或釘釘子造成的。生活上只要避免搬重物與過度勞累、保持好心情就非常安全囉！'
+          doctorSpeech: '準爸爸當中間橋樑太加分了！懷孕早期出血或流產多半源自「胚胎染色體異常」，並非拿剪刀或釘釘子造成。避免搬重物與過度勞累、保持心情愉快才是最好的安胎藥！'
         },
         {
-          id: '1-3',
-          chapter: 1,
-          weekNum: 9,
-          weekLabel: '第 9 週 🍋',
-          category: 'emergency',
-          categoryLabel: '⚡ 突發狀況！',
-          title: '衛生紙上的咖啡色分泌物',
-          trailX: 720,
-          mood: 'springAlert',
-          prop: 'clinic',
-          npcRole: 'doctor',
+          id: '1-3', chapter: 1, weekNum: 9, weekLabel: '第 9 週 🍋',
+          category: 'emergency', categoryLabel: '⚡ 突發狀況！', title: '衛生紙上的咖啡色分泌物',
+          trailX: 720, mood: 'springAlert', prop: 'clinic', npcRole: 'doctor',
+          unlockTrimesterItem: { id: 'pillow', qty: 2, label: '🛏️ 月亮孕婦枕 x2' },
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：剛剛上廁所擦到咖啡色分泌物，心跳瞬間漏一拍…先深呼吸，別自己嚇自己，快跟老公討論正確處置！',
+            dad: '🤝 準爸爸內心 OS：老婆臉色發白說擦到咖啡色分泌物！我絕不能跟著慌亂，要冷靜幫她做第一步處理與急診判斷！'
+          },
           introLines: [
-            { speaker: 'mom', name: '準媽媽', text: '「等等…老公先停一下！我剛剛去洗手間，衛生紙上擦到一點點咖啡色的分泌物！不過肚子目前不會痛…」', emote: 'alert' },
-            { speaker: 'dad', name: '準爸爸', text: '「什麼？！別慌別慌，我們先冷靜想清楚第一步該怎麼做！」' }
+            { speaker: 'mom', name: '準媽媽', text: '「老公先停一下…我剛剛去洗手間，衛生紙上擦到少量咖啡色分泌物！不過現在肚子不會痛…」', emote: 'alert' },
+            { speaker: 'dad', name: '準爸爸', text: '「別怕，我扶妳先坐下來！我們一步一步冷靜判斷！」' }
           ],
           type: 'tree',
           steps: [
             {
-              speaker: 'dad',
-              name: '第一步｜現場觀察處置',
-              text: '第 9 週擦到少量咖啡色分泌物，但目前沒有腹痛。此時第一步最應該做什麼？',
+              speaker: 'dad', name: '第一步｜現場觀察處置',
+              text: '第 9 週擦到少量咖啡色分泌物、無腹痛，第一時間該先做什麼？',
               options: [
-                { letter: 'A', text: '「去公園快走運動一下，把舊血排乾淨吧！」', isCorrect: false, delta: { baby: -15, mom: -10, partner: 0 }, reply: '母湯喔！孕早期出血還去快走會增加腹壓與宮縮風險，反而加重出血！' },
-                { letter: 'B', text: '「先停止活動、臥床或坐下休息，觀察血量有沒有變多或轉成鮮紅色！」', isCorrect: true, delta: { baby: 5, mom: 5, partner: 5 }, reply: '冷靜又正確！少量咖啡色多屬氧化後的舊血，先靜臥觀察並提早預約婦產科門診最穩妥。' },
-                { letter: 'C', text: '「先自己吃一顆止痛藥預防肚子痛吧！」', isCorrect: false, delta: { baby: -15, mom: -5, partner: 0 }, reply: '絕對不可自行服藥！止痛藥不只影響胎兒，還可能掩蓋子宮外孕的劇痛警訊！' }
+                { letter: 'A', text: '立刻去快走運動，促進循環把舊血排乾淨。', isCorrect: false, delta: { baby: -15, mom: -10, partner: 0 }, reply: '危險！孕早期出血時劇烈走動會增加腹壓與宮縮風險！' },
+                { letter: 'B', text: '停止活動、臥床或坐下休息，觀察血量是否變多或轉為鮮紅。', isCorrect: true, delta: { baby: 5, mom: 5, partner: 5 }, reply: '正確！少量咖啡色多屬氧化陳舊血跡，先靜臥觀察並提早預約婦產科門診！' },
+                { letter: 'C', text: '先自己吃一顆止痛藥預防肚子痛。', isCorrect: false, delta: { baby: -15, mom: -5, partner: 0 }, reply: '不可自行服藥！止痛藥不只影響胚胎，還可能掩蓋子宮外孕警訊！' }
               ]
             },
             {
-              speaker: 'doctor',
-              name: '第二步｜林醫師急診分流提醒',
-              text: '「休息觀察期間很棒！那我考考你們：如果等一下出現哪一種狀況，必須『立刻衝急診』而不能等隔天門診？」',
+              speaker: 'doctor', name: '第二步｜林醫師急診紅燈考驗',
+              text: '「休息觀察期間很棒！那若出現以下哪種情況，必須『立刻衝急診』而非等隔天門診？」',
               options: [
-                { letter: 'A', text: '「單側下腹劇烈疼痛、出血轉為大量鮮紅色、或伴隨嚴重頭暈與發冷汗！」', isCorrect: true, delta: { baby: 10, mom: 5, partner: 5 }, reply: '完全正確！這是子宮外孕破裂或先兆性流產的最高警訊，務必立刻急診！' },
-                { letter: 'B', text: '「分泌物變少了，只是有點想睡覺、胃口差。」', isCorrect: false, delta: { baby: -10, mom: -5, partner: 0 }, reply: '嗜睡是正常早孕反應喔！真正要衝急診的是「單側劇痛、大量鮮紅出血、頭暈冷汗」。' },
-                { letter: 'C', text: '「完全沒再出血，但突然超想吃酸梅。」', isCorrect: false, delta: { baby: -10, mom: 0, partner: 0 }, reply: '想吃酸梅只是口味改變啦！紅燈警訊是「單側劇痛＋大量鮮血＋頭暈冒冷汗」。' }
+                { letter: 'A', text: '單側下腹劇烈疼痛、出血轉為大量鮮紅色、伴隨嚴重頭暈或發冷汗。', isCorrect: true, delta: { baby: 10, mom: 5, partner: 5 }, reply: '完全正確！這是子宮外孕破裂或先兆性流產的最高警訊，立刻衝急診！' },
+                { letter: 'B', text: '分泌物逐漸變少，只是有點想睡覺、胃口差。', isCorrect: false, delta: { baby: -10, mom: -5, partner: 0 }, reply: '嗜睡屬正常早孕反應；真正急診警訊是「單側劇痛、大量鮮紅出血、頭暈冷汗」。' },
+                { letter: 'C', text: '完全沒再出血，但突然很想吃酸梅。', isCorrect: false, delta: { baby: -10, mom: 0, partner: 0 }, reply: '請牢記紅燈警訊：單側下腹劇痛、大量鮮血、頭暈冒冷汗！' }
               ]
             }
           ],
           doctorTitle: '孕早期出血分級與急診紅燈',
-          doctorSpeech: '恭喜安然度過第一孕期！記好分流原則：微量咖啡色先停止活動休息並約門診；若出現「單側下腹劇痛、大量鮮紅出血、頭暈冷汗」立刻直衝急診！前方的木橋開通了，我們邁向暖夏第二孕期吧！'
+          doctorSpeech: '太好了！你們順利闖過第一孕期，即將升級邁入第二孕期！我送你們【🛏️ 月亮孕婦枕 x2】收進快捷道具欄，腰痠隨時點來用喔！往前跨過木橋進入暖夏小島吧！'
         },
 
         /* ---------------- 第二孕期（13～28 週｜暖夏晴空與夕陽） ---------------- */
         {
-          id: '2-1',
-          chapter: 2,
-          weekNum: 22,
-          weekLabel: '第 22 週 🥭',
-          category: 'emergency',
-          categoryLabel: '⚡ 深夜突發狀況！',
-          title: '半夜小腿抽筋＋營養補充',
-          trailX: 980,
-          mood: 'night',
-          prop: 'house',
-          npcRole: 'doctor',
+          id: '2-1', chapter: 2, weekNum: 22, weekLabel: '第 22 週 🥭',
+          category: 'emergency', categoryLabel: '⚡ 深夜突發狀況！', title: '半夜小腿抽筋＋營養補充',
+          trailX: 980, mood: 'night', prop: 'house', npcRole: 'doctor',
+          rewardKeyItem: 'caliron',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：凌晨三點小腿突然痛到抽筋醒來！動彈不得快叫老公幫忙拉筋！',
+            dad: '🤝 準爸爸內心 OS：老婆半夜痛到大叫！這是神隊友最帥氣的救援時刻，絕對不能拉錯方向！'
+          },
           introLines: [
-            { speaker: 'mom', name: '準媽媽（凌晨 3:00）', text: '「啊——！！老公快醒醒！我右邊小腿突然抽筋硬得像石頭，好痛動不了！！」', emote: 'alert' },
-            { speaker: 'dad', name: '準爸爸（秒彈起床）', text: '「我來了！別怕，我馬上幫妳伸展小腿——等一下，腳板應該往哪個方向壓才對？！」' }
+            { speaker: 'mom', name: '準媽媽（凌晨 3:00）', text: '「啊——！！老公快起來！我小腿突然劇烈抽筋痛醒，硬得像石頭動不了！！」', emote: 'alert' },
+            { speaker: 'dad', name: '準爸爸（秒跳下床）', text: '「我來了！別怕，我立刻幫妳拉伸舒緩——應該往哪個方向勾才對？！」' }
           ],
           type: 'tree',
           steps: [
             {
-              speaker: 'dad',
-              name: '第一步｜半夜床邊急救動作',
-              text: '準爸爸雙手扶住媽媽抽筋的小腿，該怎麼幫忙拉伸才能立刻舒緩？',
+              speaker: 'dad', name: '第一步｜半夜急救拉伸動作',
+              text: '準爸爸扶住媽媽抽筋的小腿，怎麼拉伸最正確？',
               options: [
-                { letter: 'A', text: '把腳尖用力往下壓繃直腳背，再大力搥打小腿肚。', isCorrect: false, delta: { baby: 0, mom: -12, partner: -5 }, reply: '哎唷更痛了！繃直腳背會讓小腿肌收縮得更緊，千萬別反向拉！' },
-                { letter: 'B', text: '讓腿伸直，溫柔把腳板往「身體方向勾起」，舒緩後再熱敷按摩。', isCorrect: true, delta: { baby: 0, mom: 10, partner: 10 }, reply: '「呼…鬆開了！謝謝老公！」往身體勾起腳板能反向拉長痙攣肌群，搭配熱敷超有效！' },
-                { letter: 'C', text: '去冰箱拿冰塊直接冰敷抽筋處，請媽媽忍一下。', isCorrect: false, delta: { baby: 0, mom: -10, partner: -8 }, reply: '冰敷會讓肌肉血管收縮更緊繃喔！抽筋時要靠勾腳板伸展＋溫熱敷。' }
+                { letter: 'A', text: '把腳尖用力往下壓繃直腳背，再大力搥打小腿肚。', isCorrect: false, delta: { baby: 0, mom: -12, partner: -5 }, reply: '更痛了！繃直腳背會讓小腿肌收縮更緊，千萬別反向拉！' },
+                { letter: 'B', text: '腿伸直，將腳板輕輕往「身體方向勾起」，舒緩後再熱敷按摩。', isCorrect: true, delta: { baby: 0, mom: 10, partner: 10 }, reply: '「呼…鬆開了！神隊友救命！」往身體勾起腳板能立即反向拉長痙攣肌群！' },
+                { letter: 'C', text: '拿冰塊直接敷在小腿上，叫媽媽忍耐一下。', isCorrect: false, delta: { baby: 0, mom: -10, partner: -8 }, reply: '冰敷會讓肌肉血管收縮更緊喔！應溫和伸展＋熱敷保暖。' }
               ]
             },
             {
-              speaker: 'dad',
-              name: '第二步｜隔天早上的營養補充對話',
-              text: '（天亮了☀️）準爸爸拿著營養罐問：「昨晚嚇死我了！我今天想同時買『高劑量鈣片』跟『鐵劑』幫妳補，怎麼吃吸收最好？」',
+              speaker: 'dad', name: '第二步｜隔天早上的營養補充對話',
+              text: '（隔天早晨☀️）準爸爸問：「我今天想同時買『高劑量鈣片』跟『鐵劑』來補身體，怎麼吃最對？」',
               options: [
-                { letter: 'A', text: '「早餐後高劑量鈣片跟鐵劑一把吞，最省事！」', isCorrect: false, delta: { baby: -5, mom: -5, partner: 0 }, reply: '鈣和鐵在腸道會互相競爭吸收通道，一起吞會浪費掉大半營養喔！' },
-                { letter: 'B', text: '「鈣跟鐵要『錯開時間』吃（例如鐵飯後、鈣睡前），每日鈣建議約 1000mg！」', isCorrect: true, delta: { baby: 5, mom: 8, partner: 5 }, reply: '滿分概念！鈣鐵錯開至少 2 小時，睡前補鈣還能放鬆神經、減少夜間抽筋！' },
-                { letter: 'C', text: '「一天吃 3000mg 超高劑量鈣片，鐵質生完再說！」', isCorrect: false, delta: { baby: -5, mom: -8, partner: 0 }, reply: '過量補鈣易便祕或結石（約 1000mg/日即可），且中後期鐵質對胎兒造血也很重要！' }
+                { letter: 'A', text: '早餐後把高劑量鈣片和鐵劑一把吞，最省事。', isCorrect: false, delta: { baby: -5, mom: -5, partner: 0 }, reply: '兩者會在腸道競爭吸收通道，同時吃會大幅降低吸收率喔！' },
+                { letter: 'B', text: '鈣與鐵「錯開時間」補充（如鈣睡前吃、鐵飯後吃），每日鈣建議約 1000mg。', isCorrect: true, delta: { baby: 5, mom: 8, partner: 5 }, reply: '太專業了！錯開 2 小時以上吸收最棒，睡前補鈣還能減少半夜抽筋！' },
+                { letter: 'C', text: '一天吃 3000mg 超高劑量鈣片，鐵質等生完再補。', isCorrect: false, delta: { baby: -5, mom: -8, partner: 0 }, reply: '過量補鈣易便祕或結石（每日約 1000mg 即可），中後期鐵質也很重要！' }
               ]
             }
           ],
-          doctorTitle: '小腿抽筋急救與鈣鐵錯開原則',
-          doctorSpeech: '記住床邊神隊友口訣：「腿伸直、勾腳板、再熱敷」！日常每日建議補鈣約 1000mg，和高劑量鐵劑務必「錯開時間」補充。接著往前走，差不多到了第二孕期定期產檢的日子囉！'
+          doctorTitle: '抽筋急救口訣與鈣鐵黃金吃法',
+          doctorSpeech: '神隊友滿分！「腿伸直、勾腳板、再熱敷」，加上【💊 鈣片＆鐵劑錯開服用組】已經收進你們的背包囉！往前走就到診所，準備迎接第二孕期定期產檢大魔王！'
         },
         {
-          id: '2-2',
-          chapter: 2,
-          weekNum: 24,
-          weekLabel: '第 24 週 🌽',
-          category: 'checkup',
-          categoryLabel: '📅 定期產檢·大魔王關',
-          title: '產檢行事曆配對挑戰',
-          trailX: 1230,
-          mood: 'summer',
-          prop: 'clinic',
-          npcRole: 'doctor',
+          id: '2-2', chapter: 2, weekNum: 24, weekLabel: '第 24 週 🌽',
+          category: 'checkup', categoryLabel: '📅 定期產檢·大魔王關', title: '產檢行事曆配對挑戰',
+          trailX: 1230, mood: 'summer', prop: 'clinic', npcRole: 'doctor',
+          rewardKeyItem: 'ultrasound',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：終於要看高層次超音波跟喝傳說中的 75g 糖水了！先把檢查週數全部記牢！',
+            dad: '🤝 準爸爸內心 OS：陪產檢不只是開車接送，我也要把每一項產檢週數和空腹規定記清楚，幫老婆排好假！'
+          },
           introLines: [
-            { speaker: 'doctor', name: '婦產科林醫師', text: '「早安新手爸媽！歡迎來到第二孕期定期產檢！這一階段有三個超關鍵的產檢項目，你們知道各要在哪個週數做嗎？」' },
-            { speaker: 'mom', name: '準媽媽', text: '「聽說喝 75g 糖水是大魔王耶…快幫林醫師把這三項檢查配對到正確的週數吧！」' }
+            { speaker: 'doctor', name: '婦產科林醫師', text: '「早安新手爸媽！第二孕期有三大重要產檢，快幫我把檢查項目配對到正確的黃金週數區間！」' }
           ],
           type: 'match',
           pairs: [
@@ -1165,236 +1337,179 @@
           ],
           weekSlots: ['16～18 週', '20～24 週', '24～28 週'],
           doctorTitle: '第二孕期產檢時間表與糖水攻略',
-          doctorSpeech: '全部配對正確！特別叮嚀：24～28 週「喝 75g 糖水」前須空腹 8 小時，且前三日「正常飲食即可」，千萬別前一天刻意節食或暴喝手搖飲，否則會讓檢驗失準喔！'
+          doctorSpeech: '全對！這張【🖥️ 高層次超音波紀念照】送給你們收進背包！提醒喝 75g 糖水前需空腹 8 小時，前三日「正常飲食即可」，千萬別前一天刻意節食或暴飲含糖飲料喔！'
         },
         {
-          id: '2-3',
-          chapter: 2,
-          weekNum: 26,
-          weekLabel: '第 26 週 🥬',
-          category: 'daily',
-          categoryLabel: '💬 夕陽 RPG 對話考驗',
-          title: '伴侶的情緒雷區',
-          trailX: 1480,
-          mood: 'sunset',
-          prop: 'bench',
-          npcRole: 'momSad',
+          id: '2-3', chapter: 2, weekNum: 26, weekLabel: '第 26 週 🥬',
+          category: 'daily', categoryLabel: '💬 夕陽 RPG 情緒考驗', title: '伴侶的情緒雷區',
+          trailX: 1480, mood: 'sunset', prop: 'bench', npcRole: 'momSad',
+          unlockTrimesterItem: { id: 'milk', qty: 2, label: '🥛 暖心溫牛奶 x2' },
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：肚子變重腰好痠、臉跟手臂都圓了一圈，好怕自己變得沒魅力…真希望另一半能聽見我的委屈。',
+            dad: '🤝 準爸爸內心 OS：夕陽下老婆嘆氣眼眶紅紅的！千萬別講出「大家不都這樣」的直男雷句，快用同理加行動接住她！'
+          },
           introLines: [
-            { speaker: 'mom', name: '準媽媽（坐在夕陽河畔長椅）', text: '「唉…最近腰好痠背好痛，晚上翻來覆去都睡不好…剛剛看照片覺得自己腫了一圈，變得好醜喔…」', emote: 'sweat' },
-            { speaker: 'dad', name: '準爸爸（心頭一緊）', text: '（老婆眼眶紅紅的！我現在講的每一句話都超級關鍵，一定要好好接住她的情緒…）' }
+            { speaker: 'mom', name: '準媽媽（夕陽河畔長椅）', text: '「唉…最近腰痠背痛、體重一直往上飆，剛剛照鏡子覺得自己好醜喔…」', emote: 'sweat' },
+            { speaker: 'dad', name: '準爸爸', text: '（看著辛苦的老婆，這句回應決定今天是甜蜜升溫還是冷戰開打…）' }
           ],
           type: 'rpg',
-          promptSpeaker: 'dad',
-          promptName: '準爸爸的回應選擇',
-          promptText: '望著夕陽下嘆氣的老婆，準爸爸要怎麼說、怎麼做？',
+          promptSpeaker: 'dad', promptName: '伴侶情緒的關鍵回應',
+          promptText: '面對低落嘆氣的準媽媽，該怎麼回應最能接住彼此？',
           options: [
-            {
-              letter: 'A',
-              text: '「孕婦本來就會變胖啊，不要想太多，每個媽媽都是這樣過來的。」',
-              isBest: false,
-              delta: { baby: 0, mom: -15, partner: -10 },
-              emote: 'storm',
-              replySpeaker: 'mom',
-              replyName: '委屈的準媽媽',
-              replyText: '「原來在你眼裡我的辛苦就只是『大家都這樣』喔…」把情緒講成理所當然，反而讓媽媽更孤單了。'
-            },
-            {
-              letter: 'B',
-              text: '「我看妳最近腰真的很痠，承受兩個人的重量太辛苦了！今天起睡覺我幫妳把孕婦枕喬好、睡前幫妳按小腿，辛苦妳了！」',
-              isBest: true,
-              delta: { baby: 5, mom: 15, partner: 20 },
-              emote: 'love',
-              replySpeaker: 'mom',
-              replyName: '破涕為笑的準媽媽',
-              replyText: '「嗚嗚…謝謝你懂我的辛苦，有你在身邊真的覺得好安心！」情緒同理＋具體行動，神隊友滿分！'
-            },
-            {
-              letter: 'C',
-              text: '「那我們明天去買一台體重機天天量，胖超過標準就晚餐少吃一點！」',
-              isBest: false,
-              delta: { baby: -5, mom: -10, partner: -8 },
-              emote: 'sweat',
-              replySpeaker: 'mom',
-              replyName: '更焦慮的準媽媽',
-              replyText: '「連你都嫌我胖了嗎…」孕期體重應依 BMI 穩定增加，盲目節食會讓母嬰營養不足！'
-            }
+            { letter: 'A', text: '「孕婦本來就會變胖啊，不要想太多，大家都這樣過來的。」', isBest: false, delta: { baby: 0, mom: -15, partner: -10 }, emote: 'storm', replySpeaker: 'mom', replyName: '委屈的準媽媽', replyText: '「在你眼裡我的辛苦就只是大家都這樣嗎…」否定情緒讓兩人的距離瞬間拉遠。' },
+            { letter: 'B', text: '「我看妳最近腰真的很痠，今天開始睡覺我幫妳把孕婦枕喬好、睡前幫妳按一下小腿，辛苦妳了！」', isBest: true, delta: { baby: 5, mom: 15, partner: 20 }, emote: 'love', replySpeaker: 'mom', replyName: '破涕為笑的準媽媽', replyText: '「謝謝你懂我…有你這麼貼心，腰痠好像都好一半了！」具體行動＋情緒同理滿分！' },
+            { letter: 'C', text: '「那我們去買一台體重機天天量，胖超過就少吃一點。」', isBest: false, delta: { baby: -5, mom: -10, partner: -8 }, emote: 'sweat', replySpeaker: 'mom', replyName: '焦慮的準媽媽', replyText: '「連你也嫌我胖嗎…」孕期體重應依 BMI 穩定增加而非盲目節食！' }
           ],
-          doctorTitle: '中後期身心照護：營養與左側睡姿',
-          doctorSpeech: '暖心的陪伴是最好的安胎藥！第二孕期起可以補充「鐵質與 DHA」，睡覺時建議多採「左側睡姿」搭配孕婦枕，能幫助下腔靜脈回流、增加子宮胎盤血流！往前過橋就進入金秋第三孕期囉！'
+          doctorTitle: '中後期營養、左側睡姿與伴侶同理',
+          doctorSpeech: '很暖心的互動！第二孕期起可補充「鐵質與 DHA」，並多採「左側睡姿」增加子宮胎盤血流。送上【🥛 暖心溫牛奶 x2】收進快捷欄，跨過前方木橋就要升級進入金秋第三孕期囉！'
         },
 
         /* ---------------- 第三孕期（29～40 週｜金秋衝刺與待產醫院） ---------------- */
         {
-          id: '3-1',
-          chapter: 3,
-          weekNum: 33,
-          weekLabel: '第 33 週 🍍',
-          category: 'emergency',
-          categoryLabel: '⚡ 突發狀況！',
-          title: '寶寶突然安靜下來了！',
-          trailX: 1740,
-          mood: 'autumn',
-          prop: 'house',
-          npcRole: 'doctor',
+          id: '3-1', chapter: 3, weekNum: 33, weekLabel: '第 33 週 🍍',
+          category: 'emergency', categoryLabel: '⚡ 突發狀況！', title: '寶寶突然安靜下來了！',
+          trailX: 1740, mood: 'autumn', prop: 'house', npcRole: 'doctor',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：從中午到傍晚都沒感覺到寶寶踢我…心臟砰砰跳，快用正確方法喚醒並數胎動！',
+            dad: '🤝 準爸爸內心 OS：老婆突然緊張地說半天沒胎動！我要馬上準備溫飲、幫她計時專心數胎動，必要時立刻開車送醫院！'
+          },
           introLines: [
-            { speaker: 'mom', name: '準媽媽（摸著大大的孕肚）', text: '「老公…奇怪耶，我剛剛回想一下，從中午吃完飯到現在傍晚了，好像都沒感覺到寶寶踢我…」', emote: 'alert' },
-            { speaker: 'dad', name: '準爸爸', text: '「真的嗎？！先別慌，我們趕快做正確的喚醒與胎動確認！」' }
+            { speaker: 'mom', name: '準媽媽（輕撫大大的孕肚）', text: '「老公…我突然發現從中午到現在晚上，我都沒有感覺到明顯胎動耶…」', emote: 'alert' },
+            { speaker: 'dad', name: '準爸爸', text: '「先別慌！我們立刻做正確的喚醒測試與胎動監測！」' }
           ],
           type: 'tree',
           steps: [
             {
-              speaker: 'dad',
-              name: '第一步｜溫和喚醒測試',
-              text: '33 週半天沒感覺到明顯胎動，第一步應該怎麼喚醒並觀察寶寶？',
+              speaker: 'dad', name: '第一步｜溫和喚醒測試',
+              text: '33 週發現半天沒胎動，第一步該做什麼喚醒測試？',
               options: [
-                { letter: 'A', text: '「用力拍拍肚皮、左右搖晃肚子把睡著的寶寶叫醒！」', isCorrect: false, delta: { baby: -15, mom: -5, partner: 0 }, reply: '切忌用力拍打或搖晃肚皮！這可能刺激宮縮，非常危險！' },
-                { letter: 'B', text: '「先吃點溫熱點心或喝杯溫牛奶，左側躺安靜專心數胎動！」', isCorrect: true, delta: { baby: 8, mom: 5, partner: 5 }, reply: '標準滿分動作！補點溫飲血糖上升有助喚醒寶寶，左側躺更能增加胎盤血流！' },
-                { letter: 'C', text: '「後期空間小本來就不愛動，直接睡覺明天再看吧！」', isCorrect: false, delta: { baby: -20, mom: 0, partner: 0 }, reply: '危險迷思！後期空間小幅度會變小，但胎動頻率不該驟減，絕不能放著睡覺！' }
+                { letter: 'A', text: '用力拍打肚皮、左右搖晃肚子把寶寶搖醒。', isCorrect: false, delta: { baby: -15, mom: -5, partner: 0 }, reply: '切忌用力拍打或搖晃肚皮，可能刺激子宮收縮造成危險！' },
+                { letter: 'B', text: '吃點溫熱點心或喝杯溫牛奶，左側躺安靜專心數胎動。', isCorrect: true, delta: { baby: 8, mom: 5, partner: 5 }, reply: '正確！溫飲提升血糖能溫和喚醒寶寶，左側躺更能順暢胎盤血流！' },
+                { letter: 'C', text: '後期空間小本來就不愛動，直接睡覺明天再看。', isCorrect: false, delta: { baby: -20, mom: 0, partner: 0 }, reply: '危險迷思！胎動頻率不該明顯減少，絕不可放著不管！' }
               ]
             },
             {
-              speaker: 'doctor',
-              name: '第二步｜林醫師電話連線確認',
-              text: '「（電話那頭）如果喝完溫飲、左側躺專心數胎動，出現以下哪個結果就要立刻來醫院裝胎心音監測器？」',
+              speaker: 'doctor', name: '第二步｜林醫師胎動紅燈標準',
+              text: '「數了多久仍不符合標準，就必須立刻去醫院裝胎心音監測器？」',
               options: [
-                { letter: 'A', text: '「2 小時內胎動少於 10 次（或比平常減少一半以上）！」', isCorrect: true, delta: { baby: 10, mom: 5, partner: 5 }, reply: '非常正確！2 小時不足 10 次請別猶豫，馬上來產房測胎心音最安全！' },
-                { letter: 'B', text: '「等到滿 24 小時完全沒動再掛明天的門診。」', isCorrect: false, delta: { baby: -25, mom: -5, partner: 0 }, reply: '絕對不能等 24 小時！2 小時內少於 10 次就必須立刻就醫！' },
-                { letter: 'C', text: '「每 10 分鐘就踢個 3 下，超有節奏。」', isCorrect: false, delta: { baby: -5, mom: 0, partner: 0 }, reply: '這代表寶寶活力滿滿啦！紅燈標準是「2 小時內少於 10 次」。' }
+                { letter: 'A', text: '2 小時內胎動少於 10 次（或感覺胎動比平常減少一半以上）。', isCorrect: true, delta: { baby: 10, mom: 5, partner: 5 }, reply: '完全正確！一旦不達標請立刻赴院裝胎心音監測器！' },
+                { letter: 'B', text: '等滿 24 小時完全沒動再掛門診就好。', isCorrect: false, delta: { baby: -25, mom: -5, partner: 0 }, reply: '太晚了！2 小時內少於 10 次就必須立刻就醫！' },
+                { letter: 'C', text: '每 10 分鐘動 3 次、很有規律。', isCorrect: false, delta: { baby: -5, mom: 0, partner: 0 }, reply: '那是寶寶活力滿滿喔！就醫標準是「2 小時內少於 10 次」。' }
               ]
             }
           ],
           doctorTitle: '孕晚期數胎動黃金標準',
-          doctorSpeech: '好在剛剛喝完溫牛奶寶寶又活蹦亂跳地踢回來了！記得 28 週後每天養成數胎動習慣：進食後左側躺，2 小時內至少 10 次胎動；一旦不足或驟減一半，立刻來醫院測胎心音！'
+          doctorSpeech: '呼，喝完溫牛奶寶寶又有力地踢了兩腳！記得 28 週後養成每天飯後左側躺數胎動的習慣：2 小時內少於 10 次或減少一半以上，立刻就醫測胎心音！'
         },
         {
-          id: '3-2',
-          chapter: 3,
-          weekNum: 37,
-          weekLabel: '第 37 週 🍈',
-          category: 'emergency',
-          categoryLabel: '⚡ 產兆實戰模擬！',
-          title: '真陣痛 vs. 假性宮縮判讀器',
-          trailX: 1980,
-          mood: 'autumn',
-          prop: 'clinic',
-          npcRole: 'doctor',
+          id: '3-2', chapter: 3, weekNum: 37, weekLabel: '第 37 週 🍈',
+          category: 'emergency', categoryLabel: '⚡ 產兆實戰模擬！', title: '真陣痛 vs. 假性宮縮判讀器',
+          trailX: 1980, mood: 'autumn', prop: 'clinic', npcRole: 'doctor',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：肚子一陣陣發緊，這到底是假性宮縮還是寶寶真的要出來了？快跟老公核對計時紀錄！',
+            dad: '🤝 準爸爸內心 OS：我拿著手機幫老婆記下每次宮縮時間跟秒數！讓我冷靜判讀哪一組是該衝醫院的真陣痛！'
+          },
           introLines: [
-            { speaker: 'mom', name: '準媽媽（停下腳步深呼吸）', text: '「唔…老公，晚上 9 點開始我肚子一陣一陣發緊耶！這樣算要生了嗎？會不會被醫院退貨啊？」', emote: 'alert' },
-            { speaker: 'dad', name: '準爸爸（打開宮縮計時器）', text: '「別急，我們一起看這兩組模擬宮縮紀錄表，直接點擊選出『現在必須出發去醫院的真陣痛紀錄』！」' }
+            { speaker: 'mom', name: '準媽媽（停下腳步深呼吸）', text: '「唔…晚上 9 點起肚子一陣陣發緊耶！我們快看宮縮紀錄，哪一組才是現在要出發去醫院的真陣痛？」', emote: 'alert' }
           ],
           type: 'contraction',
           records: [
             {
               id: 'A', title: '紀錄 A', badge: '紀錄組 #1', isTrueLabor: false,
               waveSvg: `<svg viewBox="0 0 240 48" width="100%" height="48"><line x1="0" y1="38" x2="240" y2="38" stroke="#475D70" stroke-width="1" stroke-dasharray="3 3"/><path d="M0 38 L22 38 Q30 20 38 38 L108 38 Q115 26 122 38 L198 38 Q204 29 210 38 L240 38" fill="none" stroke="#F4CE74" stroke-width="2.4"/></svg>`,
-              logs: [
-                { time: '21:00', detail: '硬一下（無規律）' },
-                { time: '21:25', detail: '硬一下（間隔 25 分）' },
-                { time: '22:10', detail: '硬一下（間隔 45 分）' }
-              ],
+              logs: [{ time: '21:00', detail: '硬一下（不規律）' }, { time: '21:25', detail: '硬一下（間隔 25 分）' }, { time: '22:10', detail: '硬一下（間隔 45 分）' }],
               note: '💧 喝水躺下休息後就不硬了。'
             },
             {
               id: 'B', title: '紀錄 B', badge: '紀錄組 #2', isTrueLabor: true,
               waveSvg: `<svg viewBox="0 0 240 48" width="100%" height="48"><line x1="0" y1="38" x2="240" y2="38" stroke="#475D70" stroke-width="1" stroke-dasharray="3 3"/><path d="M0 38 L14 38 Q26 12 38 38 L66 38 Q78 8 90 38 L118 38 Q130 6 142 38 L170 38 Q182 4 194 38 L240 38" fill="none" stroke="#FF8A80" stroke-width="2.6"/></svg>`,
-              logs: [
-                { time: '21:00', detail: '持續 40 秒（★★☆）' },
-                { time: '21:05', detail: '持續 40 秒（間隔 5 分）' },
-                { time: '21:10', detail: '持續 42 秒（間隔 5 分）' },
-                { time: '21:15', detail: '持續 45 秒（越來越痛）' }
-              ],
+              logs: [{ time: '21:00', detail: '持續 40 秒（★★☆）' }, { time: '21:05', detail: '持續 40 秒（間隔 5 分）' }, { time: '21:10', detail: '持續 42 秒（間隔 5 分）' }, { time: '21:15', detail: '持續 45 秒（越來越痛）' }],
               note: '⚡ 換姿勢休息無法緩解、越來越痛！'
             }
           ],
-          redWarning: '🚨 紅燈加碼提醒：若肚子「持續像木板一樣硬＋劇痛＋出血」，須高度懷疑「胎盤早期剝離」，請立刻衝急診！',
+          redWarning: '🚨 紅燈加碼提醒：若肚子「持續像木板一樣硬＋劇痛＋出血」，須高度懷疑「胎盤早期剝離」，立刻急診！',
           doctorTitle: '真假宮縮辨別與入院黃金時機',
-          doctorSpeech: '判讀精準！紀錄 B 這種規律、持續 40 秒以上且越痛越密、休息不緩解的就是「真陣痛」。記住入院時機：初產婦每 5 分鐘一次、經產婦每 10 分鐘一次規律陣痛就可以出發！快去玄關收待產包吧！'
+          doctorSpeech: '判讀精準！紀錄 B 這種規律且漸強、休息不緩解的就是「真陣痛」。初產婦每 5 分鐘一次、經產婦每 10 分鐘一次規律陣痛就可以入院！快去玄關把待產包收好吧！'
         },
         {
-          id: '3-3',
-          chapter: 3,
-          weekNum: 38,
-          weekLabel: '第 38 週 🎃',
-          category: 'daily',
-          categoryLabel: '🎒 臨產實戰模擬！',
-          title: '待產包 10 秒收納挑戰',
-          trailX: 2180,
-          mood: 'autumn',
-          prop: 'suitcase',
-          npcRole: 'dad',
+          id: '3-3', chapter: 3, weekNum: 38, weekLabel: '第 38 週 🎃',
+          category: 'daily', categoryLabel: '🎒 臨產實戰模擬！', title: '待產包 10 秒收納挑戰',
+          trailX: 2180, mood: 'autumn', prop: 'suitcase', npcRole: 'dad',
+          rewardKeyItem: 'hospitalbag',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：38 週隨時會生，我要跟老公一起把真正的必備品挑出來，不要帶一堆佔空間的雜物！',
+            dad: '🤝 準爸爸內心 OS：進產房時一定是我拿東西！我得親手把 5 大必備品裝進待產包，才知道每樣放在哪裡！'
+          },
           introLines: [
-            { speaker: 'dad', name: '準爸爸（站在玄關行李箱旁）', text: '「老婆！已經 38 週隨時可能發動，可是玄關堆了 8 樣東西，妳快指揮我在 10 秒內挑出 5 樣真正必備的待產包物品！」' }
+            { speaker: 'dad', name: '準爸爸（玄關待產包前）', text: '「已經 38 週囉！玄關擺了 8 樣物品，快一起在 10 秒內挑出 5 個真正的待產包必備品！」' }
           ],
           type: 'pack',
-          timeLimit: 10,
-          requiredCount: 5,
+          timeLimit: 10, requiredCount: 5,
           items: [
             { id: 'docs', icon: '📘🪪', name: '媽媽手冊＋雙方身分證＋健保卡', required: true, reason: '入院手續最重要必帶！' },
             { id: 'pads', icon: '🩹', name: '產褥墊／夜用型衛生棉', required: true, reason: '產後惡露必備高吸收力產褥墊。' },
-            { id: 'beauty', icon: '💄✨', name: '全身美白保養禮盒', required: false, reason: '醫院待產非必備，先放家裡！' },
-            { id: 'sheet', icon: '🛏️', name: '看護墊（墊床防破水或惡露）', required: true, reason: '墊在病床上防破水沾濕，必備！' },
-            { id: 'corset', icon: '⏳', name: '緊身塑身衣', required: false, reason: '產後剛生完傷口不適，不適合立刻穿！' },
-            { id: 'undies', icon: '🩲', name: '免洗內褲（多件）', required: true, reason: '惡露期頻繁更換最省事。' },
-            { id: 'dryer', icon: '💇‍♀️', name: '吹風機與大堆化妝品', required: false, reason: '待產包越輕便越好，先簡化吧！' },
+            { id: 'beauty', icon: '💄✨', name: '全身美白保養禮盒', required: false, reason: '醫院待產非必備，留在家裡吧！' },
+            { id: 'sheet', icon: '🛏️', name: '看護墊（墊床防破水或惡露）', required: true, reason: '墊在病床上防破水或惡露，必備！' },
+            { id: 'corset', icon: '⏳', name: '緊身塑身衣', required: false, reason: '剛生完傷口不適，不適合立刻穿！' },
+            { id: 'undies', icon: '🩲', name: '免洗內褲（多件）', required: true, reason: '惡露期頻繁更換最方便。' },
+            { id: 'dryer', icon: '💇‍♀️', name: '吹風機與大堆化妝品', required: false, reason: '多數醫院或家中可先簡化！' },
             { id: 'swaddle', icon: '👶🧣', name: '新生兒包巾與紗布衣（出院用）', required: true, reason: '寶寶出院回家保暖穿戴必備！' }
           ],
           doctorTitle: '36 週前備妥待產包心法',
-          doctorSpeech: '打包神速！待產包記得在 36 週前就放玄關，夫妻一起核對證件、看護墊、產褥墊、免洗內褲和寶寶衣物的位置。最後一段路就是醫院大門了，準備迎接最終考驗吧！'
+          doctorSpeech: '打包俐落！【🧳 整理完畢的待產包】已經收進關鍵道具欄囉！前面就是最後一站醫院大門，準備好迎接終極產兆實戰吧！'
         },
         {
-          id: '3-4',
-          chapter: 3,
-          weekNum: 38.5,
-          weekLabel: '第 38 週半 🍉',
-          category: 'emergency',
-          categoryLabel: '🚨 終極 BOSS 產兆突發！',
-          title: '三大產兆緊急處置！',
-          trailX: 2360,
-          mood: 'dawnAlert',
-          prop: 'clinic',
-          npcRole: 'doctor',
+          id: '3-4', chapter: 3, weekNum: 38.5, weekLabel: '第 38 週半 🍉',
+          category: 'emergency', categoryLabel: '🚨 終極 BOSS 產兆突發！', title: '三大產兆緊急處置！',
+          trailX: 2360, mood: 'dawnAlert', prop: 'clinic', npcRole: 'doctor',
+          povThought: {
+            mom: '🌷 準媽媽內心 OS：突然一股溫熱液體不受控制流出來！深呼吸，我不是孤單一人，靠 40 週的知識跟神隊友一起安全到醫院！',
+            dad: '🤝 準爸爸內心 OS：關鍵時刻到了！我立刻拿衛生棉、請老婆平躺、拎起玄關打包好的待產包，冷靜護送她直衝急診產房！'
+          },
           introLines: [
-            { speaker: 'mom', name: '準媽媽（清晨剛起床）', text: '「老公！！等一下！！我剛站起來突然有一股溫熱、清澈的液體『不受控制流出來』！不是尿尿，墊了衛生棉馬上就濕透了！！」', emote: 'alert' },
-            { speaker: 'dad', name: '準爸爸（深呼吸穩住全場）', text: '「別緊張，我背好待產包了！讓我用 40 週學到的全部知識，做出 100% 正確的緊急處置！」' }
+            { speaker: 'mom', name: '準媽媽（38 週半清晨）', text: '「老公！！剛起床突然有一股溫熱液體『不受控制地流出來』！不是尿尿，墊了衛生棉馬上就濕透了！！」', emote: 'alert' },
+            { speaker: 'dad', name: '準爸爸（拎起待產包）', text: '「別怕，我都在！讓我們用 40 週學到的全部實戰知識，做出 100% 正確的緊急處置！」' }
           ],
           type: 'tree',
           steps: [
             {
-              speaker: 'dad',
-              name: 'BOSS 步驟 1｜產兆精準辨識',
+              speaker: 'dad', name: 'BOSS 步驟 1｜產兆辨識',
               text: '溫熱液體不受控制湧出、墊衛生棉瞬間濕透，這屬於哪一種產兆？',
               options: [
-                { letter: 'A', text: '「只是後期漏尿啦，換條褲子在家等陣痛就好。」', isCorrect: false, delta: { baby: -20, mom: -10, partner: 0 }, reply: '大誤判！不受控持續湧出的溫熱水狀液體高度懷疑是破水，拖延恐造成子宮內感染！' },
-                { letter: 'B', text: '「這是『高位／低位破水』，屬於最高優先級的產兆！」', isCorrect: true, delta: { baby: 10, mom: 5, partner: 5 }, reply: '精準判斷！破水代表胎兒失去無菌保護，無論是否陣痛都必須立刻就醫！' },
-                { letter: 'C', text: '「這是落紅，通常還要等三天才會生。」', isCorrect: false, delta: { baby: -18, mom: -5, partner: 0 }, reply: '落紅是黏稠帶血絲分泌物；溫熱清澈水狀湧出是最高優先級的「破水」！' }
+                { letter: 'A', text: '只是懷孕後期漏尿，換褲子在家慢慢等陣痛就好。', isCorrect: false, delta: { baby: -20, mom: -10, partner: 0 }, reply: '警訊誤判！持續不受控湧出的溫熱液體高度懷疑是破水，拖延恐引發感染！' },
+                { letter: 'B', text: '這是「高位／低位破水」，屬於最高優先級的產兆！', isCorrect: true, delta: { baby: 10, mom: 5, partner: 5 }, reply: '精準判斷！羊膜破裂後胎兒失去無菌屏障，無論是否陣痛都應立刻就醫！' },
+                { letter: 'C', text: '這是落紅，通常還要等 3 天才會生。', isCorrect: false, delta: { baby: -18, mom: -5, partner: 0 }, reply: '落紅是黏稠帶血絲分泌物；溫熱清澈水狀湧出是最高優先級的「破水」！' }
               ]
             },
             {
-              speaker: 'dad',
-              name: 'BOSS 步驟 2｜黃金急救處置流程',
-              text: '確定疑似破水後，接下來哪一組連續處置動作 100% 正確？',
+              speaker: 'dad', name: 'BOSS 步驟 2｜黃金急救處置流程',
+              text: '確定疑似破水後，哪一組連續處置流程 100% 正確？',
               options: [
-                { letter: 'A', text: '「先去浴室洗頭洗澡 → 吃飽早餐 → 散步去醫院！」', isCorrect: false, delta: { baby: -20, mom: -10, partner: -5 }, reply: '千萬不可洗澡！破水後洗澡會讓細菌逆行進入子宮引發嚴重感染！' },
-                { letter: 'B', text: '「立刻墊衛生棉 → 減少站立走動（平躺／側臥墊高臀部） → 不洗澡 → 帶齊證件直衝醫院！」', isCorrect: true, delta: { baby: 15, mom: 10, partner: 15 }, reply: '「太棒了！我們馬上抵達醫院產房，準備迎接寶貝誕生囉！！」🎉👶' },
-                { letter: 'C', text: '「用衛生紙塞住防羊水流光，等到 5 分鐘陣痛一次再出門。」', isCorrect: false, delta: { baby: -20, mom: -10, partner: 0 }, reply: '嚴禁塞入任何異物，請墊乾淨衛生棉並立即就醫！' }
+                { letter: 'A', text: '先去浴室洗澡洗頭 → 慢慢吃早餐 → 散步去醫院。', isCorrect: false, delta: { baby: -20, mom: -10, partner: -5 }, reply: '千萬不可洗澡！破水後洗澡會讓細菌逆行進入子宮引發嚴重感染！' },
+                { letter: 'B', text: '立刻墊衛生棉 → 減少站立走動（平躺／側臥墊高臀部） → 不洗澡 → 帶齊證件直衝醫院！', isCorrect: true, delta: { baby: 15, mom: 10, partner: 15 }, reply: '完美通關！恭喜你們安全抵達醫院產房，迎接健康寶寶誕生！！🎉👶' },
+                { letter: 'C', text: '用衛生紙塞住防羊水流光，等到 5 分鐘陣痛一次再出門。', isCorrect: false, delta: { baby: -20, mom: -10, partner: 0 }, reply: '嚴禁塞入任何異物，請墊乾淨衛生棉並立即就醫！' }
               ]
             }
           ],
           doctorTitle: '三大產兆總結與子癲前症紅燈',
-          doctorSpeech: '恭喜新手爸媽平安通關 40 週守護戰！最後總整理三大產兆：①「破水」最高優先立刻就醫防感染；②「規律陣痛」每 5～10 分鐘一次就醫；③「落紅」微量先觀察、大量鮮紅即刻急診。並牢記「子癲前症紅燈」：血壓高、嚴重頭痛、視力模糊、上腹痛！現在來領取你們的專屬通關診斷書吧！'
+          doctorSpeech: '恭喜 LV.40 週畢業！三大產兆總複習：①「破水」（最高優先，墊衛生棉、平躺減少走動、不洗澡立即就醫）；②「規律陣痛」（每 5～10 分鐘一次就醫）；③「落紅」（微量先觀察，大量鮮紅立即急診）。並牢記「子癲前症紅燈」：血壓高、嚴重頭痛、視力模糊、上腹痛！快領取通關診斷書吧！'
         }
       ];
 
       /* ============================================================
-         5. 遊戲狀態管理
+         6. 遊戲狀態管理（含雙視角、背包庫存與 LEVEL UP 紀錄）
          ============================================================ */
       const DEFAULT_STATE = () => ({
-        screen: 'cover', // 'cover' | 'play' | 'report'
-        eventIndex: 0,   // 下一個待觸發的事件索引 (0..9)
+        screen: 'cover', // 'cover' | 'prologue' | 'play' | 'report'
+        role: 'mom',     // 'mom' | 'dad'
+        eventIndex: 0,
         playerX: 90,
         stats: { baby: 80, mom: 80, partner: 60 },
         unlockedDex: [],
         mistakes: {},
+        inventory: { cracker: 2, massage: 2, pillow: 0, milk: 0 },
+        keyItems: ['teststick'],
+        lastLevelChapter: 1,
         completed: false
       });
 
@@ -1402,16 +1517,22 @@
       let activeTimerId = null;
       let activeRafId = null;
       let activeKeyCleanup = null;
+      // 場上動畫事件回呼（讓道具與 LEVEL UP 直接在 Canvas 上發光演出！）
+      let canvasEffectHook = null;
 
       function clampStat(v) { return Math.max(0, Math.min(100, Math.round(v))); }
 
       function saveProgress() {
         SafeStorage.set(STORAGE_KEY, JSON.stringify({
+          role: state.role,
           eventIndex: state.eventIndex,
           playerX: Math.round(state.playerX),
           stats: state.stats,
           unlockedDex: state.unlockedDex,
           mistakes: state.mistakes,
+          inventory: state.inventory,
+          keyItems: state.keyItems,
+          lastLevelChapter: state.lastLevelChapter,
           completed: state.completed
         }));
       }
@@ -1430,26 +1551,33 @@
         if (activeTimerId !== null) { clearInterval(activeTimerId); activeTimerId = null; }
         if (activeRafId !== null) { cancelAnimationFrame(activeRafId); activeRafId = null; }
         if (activeKeyCleanup) { activeKeyCleanup(); activeKeyCleanup = null; }
+        canvasEffectHook = null;
       }
 
       function recordMistake(evt, note) {
         if (!state.mistakes[evt.id]) {
           state.mistakes[evt.id] = { stageId: evt.id, title: evt.title, week: evt.weekLabel, notes: [] };
         }
-        if (note && !state.mistakes[evt.id].notes.includes(note)) {
-          state.mistakes[evt.id].notes.push(note);
-        }
+        if (note && !state.mistakes[evt.id].notes.includes(note)) state.mistakes[evt.id].notes.push(note);
       }
 
-      function unlockDex(evtId) {
-        if (!state.unlockedDex.includes(evtId)) {
-          state.unlockedDex.push(evtId);
+      function grantKeyItem(keyId) {
+        if (!keyId || state.keyItems.includes(keyId)) return;
+        state.keyItems.push(keyId);
+        const info = KEY_ITEMS.find((k) => k.id === keyId);
+        if (info) showToast(`🔑 獲得關鍵道具：【${info.icon} ${info.name}】已收入背包！`);
+      }
+
+      function unlockDex(evt) {
+        if (!state.unlockedDex.includes(evt.id)) {
+          state.unlockedDex.push(evt.id);
           const btn = document.getElementById('btn-open-handbook');
-          if (btn) {
-            btn.classList.remove('pulse-ring');
-            void btn.offsetWidth;
-            btn.classList.add('pulse-ring');
-          }
+          if (btn) { btn.classList.remove('pulse-ring'); void btn.offsetWidth; btn.classList.add('pulse-ring'); }
+        }
+        if (evt.rewardKeyItem) grantKeyItem(evt.rewardKeyItem);
+        if (evt.unlockTrimesterItem && !state.inventory[evt.unlockTrimesterItem.id]) {
+          state.inventory[evt.unlockTrimesterItem.id] = evt.unlockTrimesterItem.qty;
+          showToast(`🎒 背包解鎖：【${evt.unlockTrimesterItem.label}】已加入快捷欄！`);
         }
         updateHUD();
         saveProgress();
@@ -1457,13 +1585,19 @@
 
       function applyDelta(delta) {
         if (!delta) return;
+        let tookDamage = false;
         ['baby', 'mom', 'partner'].forEach((k) => {
           const d = delta[k] || 0;
           if (d !== 0) {
+            if (d < 0 && (k === 'baby' || k === 'mom')) tookDamage = true;
             state.stats[k] = clampStat(state.stats[k] + d);
             spawnStatFloat(k, d);
           }
         });
+        if (tookDamage) {
+          const hud = document.getElementById('hud');
+          if (hud) { hud.classList.remove('damage-flash'); void hud.offsetWidth; hud.classList.add('damage-flash'); }
+        }
         updateHUD();
         saveProgress();
       }
@@ -1478,8 +1612,79 @@
         setTimeout(() => el.remove(), 1450);
       }
 
+      /* 使用背包／快捷欄消耗道具 */
+      function useBagItem(itemId) {
+        const item = USABLE_ITEMS.find((x) => x.id === itemId);
+        if (!item) return;
+        const qty = state.inventory[itemId] || 0;
+        if (qty <= 0) {
+          showToast(`🎒 【${item.name}】尚未解鎖或已用完囉！`);
+          return;
+        }
+        state.inventory[itemId] = qty - 1;
+        playTone('heal');
+        applyDelta(item.delta);
+        showToast(item.actionMsg);
+        if (canvasEffectHook) canvasEffectHook('useItem', item);
+        renderQuickSlots();
+        if (bagModal.classList.contains('open')) renderBagBody();
+      }
+
       /* ============================================================
-         6. 動森風 Canvas 繪製函式（連續四季滾動小島＋孕肚成長 Q 版角色！）
+         7. 楓之谷風 HUD & 快捷道具欄渲染
+         ============================================================ */
+      const hudEl = document.getElementById('hud');
+      const mainEl = document.getElementById('main-stage');
+
+      function renderQuickSlots() {
+        const bar = document.getElementById('quick-slots-bar');
+        if (!bar) return;
+        bar.innerHTML = USABLE_ITEMS.map((it) => {
+          const qty = state.inventory[it.id] || 0;
+          const isLocked = qty <= 0;
+          return `
+            <button type="button" class="qslot-btn ${isLocked ? 'locked' : ''}" data-qid="${it.id}" title="${it.name}（${it.effectLabel}）">
+              <span class="qslot-icon">${it.icon}</span>
+              <span class="qslot-name">${it.short}</span>
+              <span class="qslot-qty">${qty > 0 ? 'x' + qty : '🔒'}</span>
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('.qslot-btn').forEach((b) => {
+          b.addEventListener('click', () => useBagItem(b.getAttribute('data-qid')));
+        });
+      }
+
+      function updateHUD() {
+        const show = state.screen === 'play' || state.screen === 'report';
+        hudEl.classList.toggle('hidden', !show);
+        if (!show) return;
+
+        const curEvt = EVENTS[Math.min(state.eventIndex, EVENTS.length - 1)];
+        const lvText = state.screen === 'report' ? 'LV.40 週 🎉' : `LV.${curEvt.weekNum < 10 ? '0' : ''}${curEvt.weekNum} 週`;
+        document.getElementById('hud-lv-badge').textContent = lvText;
+
+        const roleBtn = document.getElementById('btn-switch-role');
+        roleBtn.textContent = state.role === 'mom' ? '🌷 準媽媽視角 · 🔄切換' : '🤝 準爸爸視角 · 🔄切換';
+
+        ['baby', 'mom', 'partner'].forEach((k) => {
+          document.getElementById(`val-${k}`).textContent = state.stats[k];
+          document.getElementById(`bar-${k}`).style.width = `${state.stats[k]}%`;
+        });
+
+        const pct = state.screen === 'report' ? 100 : Math.round((state.unlockedDex.length / EVENTS.length) * 100);
+        document.getElementById('exp-bar-fill').style.width = `${pct}%`;
+        document.getElementById('exp-pct-label').textContent = `${pct}%`;
+
+        const dexStr = `${state.unlockedDex.length}/${EVENTS.length}`;
+        document.getElementById('handbook-count').textContent = dexStr;
+        document.getElementById('dex-tab-count').textContent = dexStr;
+        renderQuickSlots();
+      }
+
+      /* ============================================================
+         8. 動森風 Canvas 繪製函式（含楓之谷 LEVEL UP 金光柱！）
          ============================================================ */
       function roundRectPath(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -1492,13 +1697,9 @@
       }
 
       function getZoneTheme(x) {
-        if (x < 850) {
-          return { grassA: '#9EE08E', grassB: '#8FD47F', treeMain: '#F8B6C8', treeLight: '#FDD0DD', treeDark: '#E594AC', fruit: '#FFF5F8', petal: '#FFC4D6' };
-        }
-        if (x < 1610) {
-          return { grassA: '#8EDB85', grassB: '#7FCF77', treeMain: '#5EBD71', treeLight: '#7AD38A', treeDark: '#47A05A', fruit: '#F6A456', petal: '#FFE17D' };
-        }
-        return { grassA: '#CAD97D', grassB: '#BCCB6E', treeMain: '#EB975B', treeLight: '#F7B77B', treeDark: '#D27942', fruit: '#E35B5B', petal: '#F4A36C' };
+        if (x < 850) return { treeMain: '#F8B6C8', treeLight: '#FDD0DD', treeDark: '#E594AC', fruit: '#FFF5F8', petal: '#FFC4D6' };
+        if (x < 1610) return { treeMain: '#5EBD71', treeLight: '#7AD38A', treeDark: '#47A05A', fruit: '#F6A456', petal: '#FFE17D' };
+        return { treeMain: '#EB975B', treeLight: '#F7B77B', treeDark: '#D27942', fruit: '#E35B5B', petal: '#F4A36C' };
       }
 
       function drawTree(ctx, x, y, t) {
@@ -1515,9 +1716,7 @@
         ctx.fillStyle = th.treeLight;
         ctx.beginPath(); ctx.arc(x - 12 + sway, y - 25, 17, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = th.fruit;
-        [[-7, -36], [9, -30], [-1, -22]].forEach(([dx, dy]) => {
-          ctx.beginPath(); ctx.arc(x + dx + sway, y + dy, 3.8, 0, Math.PI * 2); ctx.fill();
-        });
+        [[-7, -36], [9, -30], [-1, -22]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(x + dx + sway, y + dy, 3.8, 0, Math.PI * 2); ctx.fill(); });
       }
 
       function drawFlower(ctx, x, y, color, t) {
@@ -1534,11 +1733,9 @@
       }
 
       function drawProp(ctx, x, y, prop) {
-        ctx.save();
-        ctx.translate(x, y);
+        ctx.save(); ctx.translate(x, y);
         ctx.fillStyle = 'rgba(74, 59, 50, 0.16)';
         ctx.beginPath(); ctx.ellipse(0, 12, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
-
         if (prop === 'picnic') {
           ctx.fillStyle = '#FFF7EA'; roundRectPath(ctx, -30, -14, 60, 28, 8); ctx.fill();
           ctx.strokeStyle = '#F29B7E'; ctx.lineWidth = 2.8; ctx.stroke();
@@ -1559,7 +1756,7 @@
           ctx.fillStyle = isClinic ? '#FFFFFF' : '#FFF6E3';
           roundRectPath(ctx, -28, -26, 56, 36, 8); ctx.fill();
           ctx.strokeStyle = '#6B4F3D'; ctx.lineWidth = 2.4; ctx.stroke();
-          ctx.fillStyle = isClinic ? '#72B2DA' : '#F29472';
+          ctx.fillStyle = isClinic ? '#6BAFE0' : '#F29472';
           ctx.beginPath(); ctx.moveTo(-36, -22); ctx.lineTo(0, -50); ctx.lineTo(36, -22); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = isClinic ? '#A8D8F0' : '#B57E57';
           roundRectPath(ctx, -9, -8, 18, 18, 6); ctx.fill(); ctx.stroke();
@@ -1571,35 +1768,32 @@
         ctx.restore();
       }
 
-      /* 繪製二頭身 Q 版動森角色（準媽媽肚子隨孕期 trimester 1→2→3 圓潤長大！） */
       function drawChibi(ctx, x, y, opts) {
-        const { role, walkPhase = 0, facing = 1, emote = null, t = 0, trimester = 1 } = opts;
+        const { role, walkPhase = 0, facing = 1, emote = null, t = 0, trimester = 1, isLeader = false } = opts;
         const moving = walkPhase > 0;
         const bounce = moving ? Math.abs(Math.sin(walkPhase)) * 5.2 : Math.sin(t * 0.004 + x * 0.04) * 1.3;
         const tilt = moving ? Math.sin(walkPhase) * 0.09 : 0;
 
-        ctx.save();
-        ctx.translate(x, y);
-
-        // 地面影
+        ctx.save(); ctx.translate(x, y);
+        // 主角腳底微光標記
+        if (isLeader) {
+          ctx.strokeStyle = 'rgba(255, 224, 102, 0.85)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.ellipse(0, 13, 17, 7, 0, 0, Math.PI * 2); ctx.stroke();
+        }
         ctx.fillStyle = 'rgba(74, 59, 50, 0.22)';
         ctx.beginPath(); ctx.ellipse(0, 13, 14, 5.5, 0, 0, Math.PI * 2); ctx.fill();
 
         ctx.translate(0, -bounce);
         ctx.rotate(tilt);
 
-        // 小腳丫
         const fL = moving ? Math.sin(walkPhase) * 3 : 0;
         const fR = moving ? -Math.sin(walkPhase) * 3 : 0;
         ctx.fillStyle = '#735340';
-        ctx.beginPath();
-        ctx.ellipse(-5, 9 + fL * 0.4, 4.4, 2.8, 0, 0, Math.PI * 2);
-        ctx.ellipse(5, 9 + fR * 0.4, 4.4, 2.8, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-5, 9 + fL * 0.4, 4.4, 2.8, 0, 0, Math.PI * 2); ctx.ellipse(5, 9 + fR * 0.4, 4.4, 2.8, 0, 0, Math.PI * 2); ctx.fill();
 
-        // 身體
         let bodyCol = '#F49B7A';
-        if (role === 'dad') bodyCol = '#72B2DA';
+        if (role === 'dad') bodyCol = '#6BAFE0';
         else if (role === 'grandma') bodyCol = '#B493C9';
         else if (role === 'doctor') bodyCol = '#FFFFFF';
         else if (role === 'momSad') bodyCol = '#F4A28A';
@@ -1608,27 +1802,20 @@
         roundRectPath(ctx, -12, -11, 24, 21, 10); ctx.fill();
         ctx.strokeStyle = '#4A3B32'; ctx.lineWidth = 2.2; ctx.stroke();
 
-        // 準媽媽可愛圓圓孕肚（隨第1/2/3孕期變圓！）
         if (role === 'mom' || role === 'momSad') {
           const bumpR = trimester === 1 ? 5.5 : trimester === 2 ? 7.8 : 9.8;
           ctx.fillStyle = '#FFDCD0';
-          ctx.beginPath();
-          ctx.arc(facing * (trimester === 1 ? 1 : 3.5), 1.5, bumpR, 0, Math.PI * 2);
-          ctx.fill();
-          if (trimester >= 2) {
-            ctx.strokeStyle = '#D9866A'; ctx.lineWidth = 1.4; ctx.stroke();
-          }
+          ctx.beginPath(); ctx.arc(facing * (trimester === 1 ? 1 : 3.5), 1.5, bumpR, 0, Math.PI * 2); ctx.fill();
+          if (trimester >= 2) { ctx.strokeStyle = '#D9866A'; ctx.lineWidth = 1.4; ctx.stroke(); }
         } else if (role === 'doctor') {
           ctx.strokeStyle = '#5394B8'; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(0, -7, 6, 0, Math.PI); ctx.stroke();
         }
 
-        // 大圓頭
         ctx.fillStyle = '#FDE1CC';
         ctx.beginPath(); ctx.arc(0, -24, 17, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#4A3B32'; ctx.lineWidth = 2.2; ctx.stroke();
 
-        // 髮型
         if (role === 'mom' || role === 'momSad') {
           ctx.fillStyle = '#7A5440';
           ctx.beginPath(); ctx.arc(0, -28, 17.5, Math.PI * 0.92, Math.PI * 2.08); ctx.fill();
@@ -1648,7 +1835,6 @@
           ctx.strokeStyle = '#5A7B8C'; ctx.lineWidth = 1.4; ctx.stroke();
         }
 
-        // 五官
         const es = facing * 2.2;
         ctx.fillStyle = '#4A3B32';
         ctx.beginPath(); ctx.arc(-5.5 + es, -22, 2.2, 0, Math.PI * 2); ctx.arc(5.5 + es, -22, 2.2, 0, Math.PI * 2); ctx.fill();
@@ -1668,7 +1854,6 @@
         }
         ctx.stroke();
 
-        // 頭頂動森表情動畫
         if (emote) {
           const fy = -52 + Math.sin(t * 0.008) * 3;
           ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
@@ -1676,83 +1861,51 @@
           else if (emote === 'storm') ctx.fillText('⚡☁️', 0, fy);
           else if (emote === 'sweat') ctx.fillText('💧😰', 0, fy);
           else if (emote === 'alert') {
-            ctx.fillStyle = '#FFE066';
-            ctx.beginPath(); ctx.arc(0, fy - 4, 12, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#FFE066'; ctx.beginPath(); ctx.arc(0, fy - 4, 12, 0, Math.PI * 2); ctx.fill();
             ctx.strokeStyle = '#FFF'; ctx.lineWidth = 2.5; ctx.stroke();
-            ctx.fillStyle = '#8F4D00'; ctx.font = '900 15px sans-serif';
-            ctx.fillText('!', 0, fy + 1);
+            ctx.fillStyle = '#8F4D00'; ctx.font = '900 15px sans-serif'; ctx.fillText('!', 0, fy + 1);
           }
         }
         ctx.restore();
       }
 
       /* ============================================================
-         7. HUD 更新與總路由
+         9. 總路由與開場封面 / 驗孕棒序章選角
          ============================================================ */
-      const hudEl = document.getElementById('hud');
-      const mainEl = document.getElementById('main-stage');
-
-      function updateHUD() {
-        const show = state.screen !== 'cover';
-        hudEl.classList.toggle('hidden', !show);
-        if (!show) return;
-
-        const curEvt = EVENTS[Math.min(state.eventIndex, EVENTS.length - 1)];
-        const weekEl = document.getElementById('hud-week-label');
-        if (state.screen === 'report') {
-          weekEl.textContent = '🎉 第 40 週｜寶寶平安報到！';
-        } else {
-          const triName = curEvt.chapter === 1 ? '🌸第一孕期' : curEvt.chapter === 2 ? '🌻第二孕期' : '🍁第三孕期';
-          weekEl.textContent = `${triName} · ${curEvt.weekLabel}（${state.unlockedDex.length}/10）`;
-        }
-
-        ['baby', 'mom', 'partner'].forEach((k) => {
-          document.getElementById(`val-${k}`).textContent = state.stats[k];
-          document.getElementById(`bar-${k}`).style.width = `${state.stats[k]}%`;
-        });
-
-        const pct = state.screen === 'report' ? 100 : Math.round((state.unlockedDex.length / EVENTS.length) * 100);
-        document.getElementById('week-progress-fill').style.width = `${pct}%`;
-
-        const dexStr = `${state.unlockedDex.length}/${EVENTS.length}`;
-        document.getElementById('handbook-count').textContent = dexStr;
-        document.getElementById('dex-tab-count').textContent = dexStr;
-      }
-
       function render() {
         cleanupLoops();
         updateHUD();
         if (state.screen === 'cover') renderCover();
+        else if (state.screen === 'prologue') renderPrologue();
         else if (state.screen === 'play') renderPlayWorld();
         else if (state.screen === 'report') renderReport();
       }
 
-      /* ---------------- 畫面 A：開場封面 ---------------- */
       function renderCover() {
         const saved = loadSavedProgress();
         const hasResume = saved && (saved.eventIndex > 0 || saved.unlockedDex.length > 0 || saved.completed);
 
         mainEl.innerHTML = `
           <section class="stage-card cover-card">
-            <div class="cover-badge">🌿 動物森友會漫步 RPG × 婦產科實戰指南</div>
+            <div class="cover-badge">🌿 動森漫步 × 🍁 楓之谷狀態列 × 🩺 婦產科實戰</div>
             ${COVER_SVG}
             <h1 class="cover-title">孕期實戰錄<br><span>新手爸媽的 40 週守護之旅</span></h1>
             <p class="cover-desc">
-              操控準媽媽與準爸爸沿著 40 週四季小島步道往前漫步！每走進一個新週數，都會真實遇到<strong>定期產檢</strong>、<strong>深夜突發狀況</strong>與<strong>家庭對話考驗</strong>，在場景內直接用 RPG 對話推進人生大冒險！
+              從驗孕棒浮現兩條線的那一刻起跑！可自由選擇<strong>準媽媽／準爸爸雙視角</strong>、善用<strong>隨身背包道具</strong>維持 HP／MP，在 40 週四季小島上迎接定期產檢與突發狀況！
             </p>
             <div class="feature-pills">
-              <div class="feature-pill"><span>👣</span><div><strong>漫步推進 40 週</strong><span>走動跨過春夏秋三季，孕肚隨週數長大</span></div></div>
-              <div class="feature-pill"><span>⚡</span><div><strong>路上突發事件＋產檢</strong><span>半夜抽筋、胎動變少、破水實景觸發</span></div></div>
-              <div class="feature-pill"><span>💬</span><div><strong>全程 RPG 角色對話</strong><span>準爸媽、婆婆與林醫師全程現場互動</span></div></div>
-              <div class="feature-pill"><span>🩺</span><div><strong>四大實戰小遊戲</strong><span>餐桌紅綠燈、產檢配對、宮縮＆待產包</span></div></div>
+              <div class="feature-pill"><span>🧪</span><div><strong>驗孕棒兩條線序章</strong><span>沉浸式劇情開場＋紀念道具入袋</span></div></div>
+              <div class="feature-pill"><span>👫</span><div><strong>準爸媽雙視角切換</strong><span>體驗不同內心 OS，懷孕是兩個人的事</span></div></div>
+              <div class="feature-pill"><span>🍁</span><div><strong>楓之谷風 RPG 狀態列</strong><span>HP/MP/SP/EXP 血條＋跨期 LEVEL UP 金光</span></div></div>
+              <div class="feature-pill"><span>🎒</span><div><strong>隨身背包＆快捷道具</strong><span>蘇打餅、按摩券、孕婦枕即點即用補能量</span></div></div>
             </div>
             <div class="cover-btn-stack">
-              ${hasResume ? `<button type="button" class="rpg-next-btn sage" id="btn-resume">🏝️ 繼續上次的旅程（已解鎖 ${saved.unlockedDex.length}/10）</button>` : ''}
-              <button type="button" class="rpg-next-btn" id="btn-start-new">🚀 ${hasResume ? '重新開啟 40 週新旅程' : '出發！開始 40 週守護之旅'}</button>
+              ${hasResume ? `<button type="button" class="rpg-next-btn sage" id="btn-resume">🏝️ 繼續上次的旅程（LV.${EVENTS[Math.min(saved.eventIndex, 9)].weekNum} 週）</button>` : ''}
+              <button type="button" class="rpg-next-btn" id="btn-start-new">🧪 ${hasResume ? '重看驗孕棒序章、開啟新冒險' : '翻開序章：開始 40 週守護之旅'}</button>
               <button type="button" class="btn-secondary" id="btn-cover-handbook">📖 先翻閱《孕期實戰手冊》速查表</button>
             </div>
             <p style="margin-top:10px;font-size:0.74rem;color:var(--ink-muted);">
-              ${usingMemoryOnly ? '沙盒預覽模式（進度暫存於本次分頁）' : '進度與診療室圖鑑自動安全存檔，手機與電腦皆可順暢遊玩'}
+              ${usingMemoryOnly ? '沙盒預覽模式（進度暫存於本次分頁）' : '進度、背包與圖鑑自動安全存檔'}
             </p>
           </section>
         `;
@@ -1767,30 +1920,136 @@
           });
         }
         document.getElementById('btn-start-new').addEventListener('click', () => {
-          playTone('fanfare');
+          playTone('talk');
           SafeStorage.remove(STORAGE_KEY);
           state = DEFAULT_STATE();
-          state.screen = 'play';
-          saveProgress();
+          state.screen = 'prologue';
           render();
         });
-        document.getElementById('btn-cover-handbook').addEventListener('click', () => {
-          playTone('click');
-          openHandbook('sheets');
-        });
+        document.getElementById('btn-cover-handbook').addEventListener('click', () => { playTone('click'); openHandbook('sheets'); });
+      }
+
+      /* ---------------- 畫面 B：驗孕棒兩條線序章 ＋ 雙主角視角選擇 ---------------- */
+      function renderPrologue() {
+        let step = 0;
+
+        const steps = [
+          {
+            speaker: 'mom', name: '準媽媽（清晨的家中）',
+            text: '「生理期好像晚了一週…剛剛鼓起勇氣拿驗孕棒測了一下，心臟跳得超快……等一下，第二條線是不是慢慢浮出來了？！」',
+            btn: '仔細看驗孕棒… 👀'
+          },
+          {
+            speaker: 'mom', name: '準媽媽（眼眶泛淚）',
+            text: '「真、真的是清晰的兩條線！！（轉身大喊）老公——！！你快過來看看這個！！」',
+            btn: '準爸爸衝過來！ 🏃‍♂️'
+          },
+          {
+            speaker: 'dad', name: '準爸爸（先呆住 3 秒再跳起來）',
+            text: '「兩條線……我們要當爸媽了嗎？！太好了！！別怕，懷孕不是妳一個人的事，接下來這 40 週的每一關，我都陪妳並肩闖關！」',
+            btn: '✨ 收下紀念驗孕棒，選擇主角視角！'
+          }
+        ];
+
+        function drawStep() {
+          if (step < steps.length) {
+            const s = steps[step];
+            playTone(step === 2 ? 'fanfare' : 'talk');
+            mainEl.innerHTML = `
+              <section class="stage-card">
+                <div class="prologue-stage">
+                  <div style="font-size:0.78rem;font-weight:900;color:var(--ac-peach-dark);letter-spacing:0.06em;">PROLOGUE · 第 0 週的奇蹟</div>
+                  ${TEST_STICK_SVG}
+                  <div style="font-size:0.84rem;font-weight:800;color:var(--ink-sub);">
+                    ${step === 0 ? '⏳ 驗孕棒判讀中……第二條線正在慢慢顯現…' : '💖 清晰的兩條紅線！新生命報到囉！'}
+                  </div>
+                </div>
+                <div class="ac-rpg-box">
+                  <span class="ac-speaker-pill speaker-${s.speaker}">${s.name}</span>
+                  <div class="rpg-dialogue-body">${s.text}</div>
+                  <button type="button" class="rpg-next-btn" id="btn-pro-next">${s.btn}</button>
+                </div>
+              </section>
+            `;
+            document.getElementById('btn-pro-next').addEventListener('click', () => {
+              step += 1;
+              if (step === steps.length) {
+                showToast('🔑 獲得關鍵紀念物：【🧪 兩條線驗孕棒】已收入隨身背包！');
+              }
+              drawStep();
+            });
+          } else {
+            // 雙主角視角選擇畫面
+            playTone('fanfare');
+            mainEl.innerHTML = `
+              <section class="stage-card">
+                <div style="text-align:center;margin-bottom:8px;">
+                  <span class="cover-badge">👫 懷孕是兩個人的共同冒險</span>
+                  <h2 style="margin:4px 0 6px;font-size:1.3rem;font-weight:900;">選擇你的第一輪主角視角</h2>
+                  <p style="margin:0;font-size:0.88rem;color:var(--ink-sub);">（遊玩途中隨時都能點擊上方「🔄 切換視角」體驗另一半的心聲喔！）</p>
+                </div>
+                <div class="role-select-grid">
+                  <button type="button" class="role-pick-card mom-card" id="pick-mom">
+                    <div class="role-card-head">
+                      <div class="role-avatar-badge" style="background:var(--ac-peach-soft);border:2px solid var(--ac-peach);">🌷</div>
+                      <div>
+                        <strong style="font-size:1.05rem;display:block;">扮演「準媽媽」視角</strong>
+                        <span style="font-size:0.78rem;color:var(--ac-peach-dark);font-weight:800;">身體覺察 × 溫柔求助</span>
+                      </div>
+                    </div>
+                    <ul class="role-perk-list">
+                      <li>親自感受反胃、抽筋、腰痠與胎動變化</li>
+                      <li>練習辨識紅燈警訊，不硬撐、善用道具與隊友支援</li>
+                      <li>領路走在小島最前方，孕肚隨 40 週慢慢圓潤長大</li>
+                    </ul>
+                    <div class="rpg-next-btn" style="margin-top:auto;">以準媽媽視角出發 ▶</div>
+                  </button>
+
+                  <button type="button" class="role-pick-card dad-card" id="pick-dad">
+                    <div class="role-card-head">
+                      <div class="role-avatar-badge" style="background:var(--ac-sky-soft);border:2px solid var(--ac-sky);">🤝</div>
+                      <div>
+                        <strong style="font-size:1.05rem;display:block;">扮演「準爸爸（神隊友）」</strong>
+                        <span style="font-size:0.78rem;color:#3472A0;font-weight:800;">情緒接球 × 護航實戰</span>
+                      </div>
+                    </div>
+                    <ul class="role-perk-list">
+                      <li>學習讀懂伴侶身體與情緒訊號、避開直男雷區</li>
+                      <li>主動當長輩禁忌緩衝盾、半夜跳起急救抽筋</li>
+                      <li>走在前頭探路護航、整理待產包與冷靜送醫</li>
+                    </ul>
+                    <div class="rpg-next-btn sage" style="margin-top:auto;">以神隊友視角出發 ▶</div>
+                  </button>
+                </div>
+              </section>
+            `;
+
+            const startAs = (chosenRole) => {
+              playTone('levelup');
+              state.role = chosenRole;
+              state.screen = 'play';
+              saveProgress();
+              showToast(`✨ 冒險開始！已裝載【🍘 蘇打餅 x2】【💆 按摩券 x2】至快捷欄！`);
+              render();
+            };
+            document.getElementById('pick-mom').addEventListener('click', () => startAs('mom'));
+            document.getElementById('pick-dad').addEventListener('click', () => startAs('dad'));
+          }
+        }
+        drawStep();
       }
 
       /* ============================================================
-         8. 核心整合遊戲畫面：連續 40 週動森漫步步道 ＋ 實景 RPG 對話引擎
+         10. 核心整合舞台：40 週連續漫步步道 ＋ 雙視角 RPG 對話引擎
          ============================================================ */
       function renderPlayWorld(immediateEventIdx = null, isReplayFromReport = false) {
         mainEl.innerHTML = `
           <section class="rpg-game-frame">
             <div class="world-viewport">
-              <canvas id="ac-trail-canvas" width="760" height="335"></canvas>
-              <div class="scene-chip-left" id="scene-season-chip">🌸 春櫻家園 · 懷孕 6 週</div>
-              <div class="scene-chip-right" id="scene-dist-chip">📍 往前走觸發事件</div>
-              <div class="scene-alert-banner hidden" id="scene-alert-banner">⚡ 突發狀況發生！</div>
+              <canvas id="ac-trail-canvas" width="760" height="330"></canvas>
+              <div class="scene-chip-left" id="scene-season-chip">🌸 春櫻家園 · 第 6 週</div>
+              <div class="scene-chip-right" id="scene-dist-chip">📍 往前散步推進劇情</div>
+              <div class="scene-alert-banner hidden" id="scene-alert-banner">⚡ 突發狀況！</div>
             </div>
             <div class="lower-deck" id="lower-deck"></div>
           </section>
@@ -1803,57 +2062,80 @@
         const distChip = document.getElementById('scene-dist-chip');
         const alertBanner = document.getElementById('scene-alert-banner');
 
-        // 玩家與場景動態演出狀態
-        const mom = { x: state.playerX || 90, y: 238, facing: 1, walkPhase: 0, emote: null };
-        const dad = { x: Math.max(40, mom.x - 42), y: 244, facing: 1, walkPhase: 0, emote: null, customTargetX: null };
-        const npcEmotes = {}; // eventId -> emote
-        let activeMood = null; // null | 'night' | 'sunset' | 'springAlert' | 'dawnAlert'
-        let mode = 'walk'; // 'walk' | 'event'
+        // 場上雙角色（依據 state.role 決定誰在前領路、誰在後同行！）
+        const leaderXInit = state.playerX || 90;
+        const mom = { x: state.role === 'mom' ? leaderXInit : Math.max(45, leaderXInit - 44), y: 236, facing: 1, walkPhase: 0, emote: null };
+        const dad = { x: state.role === 'dad' ? leaderXInit : Math.max(45, leaderXInit - 44), y: 242, facing: 1, walkPhase: 0, emote: null, customTargetX: null };
+        const npcEmotes = {};
+
+        let activeMood = null;
+        let mode = 'walk';
         let currentEvt = null;
         let autoWalkTargetX = null;
         let clickRipple = null;
+        let levelUpFx = null; // { text, startTime }
+        const floatTexts = []; // 楓之谷風格場上飄字 { x, y, text, color, alpha }
         const keys = { left: false, right: false };
         const dust = [];
 
-        // 預先擺放沿途裝飾（果樹、花朵、季節木橋）
+        function getLeader() { return state.role === 'mom' ? mom : dad; }
+        function getFollower() { return state.role === 'mom' ? dad : mom; }
+
+        // 綁定場上特效回呼（道具回魔 / 按摩走位 / 升級金光！）
+        canvasEffectHook = (action, payload) => {
+          if (action === 'useItem') {
+            mom.emote = 'love';
+            dad.emote = 'love';
+            if (payload.emote === 'massage') {
+              dad.customTargetX = mom.x - 22;
+              setTimeout(() => { dad.customTargetX = null; }, 2200);
+            }
+            floatTexts.push({ x: mom.x, y: mom.y - 54, text: payload.effectLabel, color: '#2F9E44', alpha: 1 });
+            setTimeout(() => { if (mode === 'walk') { mom.emote = null; dad.emote = null; } }, 1800);
+          } else if (action === 'levelup') {
+            levelUpFx = { text: payload, startTime: performance.now() };
+            playTone('levelup');
+          } else if (action === 'roleSwitched') {
+            const lead = getLeader();
+            floatTexts.push({ x: lead.x, y: lead.y - 54, text: state.role === 'mom' ? '🌷 切換準媽媽' : '🤝 切換準爸爸', color: '#D87754', alpha: 1 });
+            if (mode === 'walk') showWalkBar();
+          }
+        };
+
+        // 沿途裝飾
         const trees = [];
         for (let tx = 75; tx < WORLD_WIDTH - 40; tx += 155) {
-          trees.push({ x: tx, y: 98 + (tx % 3) * 12 });
-          if (tx % 310 !== 0) trees.push({ x: tx + 68, y: 312 });
+          trees.push({ x: tx, y: 96 + (tx % 3) * 11 });
+          if (tx % 310 !== 0) trees.push({ x: tx + 68, y: 308 });
         }
         const flowers = [];
         const flColors = ['#FF9EB5', '#FFE066', '#FFFDF7', '#9AD4FF'];
         for (let fx = 110; fx < WORLD_WIDTH - 60; fx += 92) {
-          flowers.push({ x: fx, y: 175 + ((fx * 7) % 18), c: flColors[fx % flColors.length] });
-          flowers.push({ x: fx + 35, y: 292 + ((fx * 3) % 14), c: flColors[(fx + 1) % flColors.length] });
+          flowers.push({ x: fx, y: 173 + ((fx * 7) % 16), c: flColors[fx % flColors.length] });
+          flowers.push({ x: fx + 35, y: 288 + ((fx * 3) % 14), c: flColors[(fx + 1) % flColors.length] });
         }
-        const petals = Array.from({ length: 18 }, () => ({
-          x: Math.random() * 760,
-          y: Math.random() * WORLD_HEIGHT,
-          vx: 0.3 + Math.random() * 0.4,
-          vy: 0.22 + Math.random() * 0.32,
-          size: 3 + Math.random() * 2.5,
-          rot: Math.random() * 6
+        const petals = Array.from({ length: 16 }, () => ({
+          x: Math.random() * 760, y: Math.random() * WORLD_HEIGHT,
+          vx: 0.3 + Math.random() * 0.35, vy: 0.22 + Math.random() * 0.3,
+          size: 3 + Math.random() * 2.5, rot: Math.random() * 6
         }));
 
-        function getActiveTargetEvent() {
-          return EVENTS[Math.min(state.eventIndex, EVENTS.length - 1)];
-        }
+        function getActiveTargetEvent() { return EVENTS[Math.min(state.eventIndex, EVENTS.length - 1)]; }
 
-        function updateSeasonChips() {
+        function updateSceneChips() {
           const evt = currentEvt || getActiveTargetEvent();
-          const zoneName = evt.chapter === 1 ? '🌸 春櫻家園' : evt.chapter === 2 ? '🌻 暖夏診所＆河畔' : '🍁 金秋待產小鎮';
+          const zoneName = evt.chapter === 1 ? '🌸 春櫻家園' : evt.chapter === 2 ? '🌻 暖夏診所河畔' : '🍁 金秋待產小鎮';
           seasonChip.textContent = `${zoneName} · ${evt.weekLabel}`;
           if (mode === 'walk') {
             const nxt = getActiveTargetEvent();
-            const remain = Math.max(0, Math.round((nxt.trailX - mom.x) / 4));
-            distChip.textContent = state.completed ? '🎉 已完成 40 週旅程' : `📍 前方 ${remain} 步：${nxt.categoryLabel.split('·')[0]}`;
+            const lead = getLeader();
+            const remain = Math.max(0, Math.round((nxt.trailX - lead.x) / 4));
+            distChip.textContent = state.completed ? '🎉 LV.40 週畢業散步中' : `📍 前方 ${remain} 步：${nxt.categoryLabel.split('·')[0]}`;
           } else if (currentEvt) {
-            distChip.textContent = `${currentEvt.categoryLabel}`;
+            distChip.textContent = currentEvt.categoryLabel;
           }
         }
 
-        /* ---------------- 散步模式下方操作列 ---------------- */
         function showWalkBar() {
           mode = 'walk';
           currentEvt = null;
@@ -1862,27 +2144,28 @@
           dad.emote = null;
           dad.customTargetX = null;
           alertBanner.classList.add('hidden');
-          updateSeasonChips();
+          updateSceneChips();
 
           const nxt = getActiveTargetEvent();
           const tagCls = nxt.category === 'emergency' ? 'evt-emergency' : nxt.category === 'checkup' ? 'evt-checkup' : 'evt-daily';
+          const leadLabel = state.role === 'mom' ? '🌷 準媽媽領路中' : '🤝 準爸爸護航中';
 
           lowerDeck.innerHTML = `
             <div class="walk-bar">
               <div class="walk-top-info">
                 <div>
                   <span class="next-event-tag ${tagCls}">${nxt.categoryLabel}（${nxt.weekLabel}）</span>
-                  <div class="walk-objective">👣 往前散步，即將遇到：【${nxt.title}】</div>
+                  <div class="walk-objective">${leadLabel}｜前進觸發：【${nxt.title}】</div>
                 </div>
                 ${state.completed ? `<button type="button" class="icon-pill-btn handbook-btn" id="btn-to-report">🏆 看通關診斷書</button>` : ''}
               </div>
               <div class="walk-controls-row">
                 <div class="dpad-inline">
-                  <button type="button" class="dpad-key" id="key-left" aria-label="往左走">◀</button>
-                  <button type="button" class="dpad-key" id="key-right" aria-label="往右走">▶</button>
+                  <button type="button" class="dpad-key" id="key-left" aria-label="往左">◀</button>
+                  <button type="button" class="dpad-key" id="key-right" aria-label="往右">▶</button>
                 </div>
                 <button type="button" class="btn-walk-forward" id="btn-auto-next">
-                  👟 牽手往前散步（自動推進到 ${nxt.weekLabel}）
+                  👟 往前散步（自動推進到 ${nxt.weekLabel}）
                 </button>
               </div>
             </div>
@@ -1894,43 +2177,51 @@
           const bindHold = (el, dir) => {
             const onDown = (e) => { e.preventDefault(); autoWalkTargetX = null; keys[dir] = true; el.classList.add('pressed'); };
             const onUp = () => { keys[dir] = false; el.classList.remove('pressed'); };
-            el.addEventListener('pointerdown', onDown);
-            el.addEventListener('pointerup', onUp);
-            el.addEventListener('pointerleave', onUp);
-            el.addEventListener('pointercancel', onUp);
+            el.addEventListener('pointerdown', onDown); el.addEventListener('pointerup', onUp);
+            el.addEventListener('pointerleave', onUp); el.addEventListener('pointercancel', onUp);
           };
           bindHold(document.getElementById('key-left'), 'left');
           bindHold(document.getElementById('key-right'), 'right');
 
           document.getElementById('btn-auto-next').addEventListener('click', () => {
             playTone('click');
-            if (state.completed) {
-              state.screen = 'report';
-              render();
-              return;
-            }
+            if (state.completed) { state.screen = 'report'; render(); return; }
             autoWalkTargetX = nxt.trailX - 40;
           });
         }
 
-        /* ---------------- 觸發實景 RPG 劇情事件！ ---------------- */
+        function renderDialogueCard({ speaker, speakerName, badge, htmlText, povNote = '', extraHtml = '', isDoctor = false }) {
+          lowerDeck.innerHTML = `
+            <div class="ac-rpg-box ${isDoctor ? 'doctor-speech-accent' : ''}">
+              <span class="ac-speaker-pill speaker-${speaker || 'mom'}">${speakerName}</span>
+              ${badge ? `<span class="ac-event-badge-right">${badge}</span>` : ''}
+              <div class="rpg-dialogue-body">${htmlText}</div>
+              ${povNote ? `<div class="pov-thought-box">${povNote}</div>` : ''}
+              <div id="rpg-interactive-slot">${extraHtml}</div>
+            </div>
+          `;
+        }
+
         function triggerEvent(evt) {
           mode = 'event';
           currentEvt = evt;
           autoWalkTargetX = null;
-          keys.left = false;
-          keys.right = false;
-          mom.x = evt.trailX - 46;
-          mom.facing = 1;
-          mom.walkPhase = 0;
-          dad.x = evt.trailX - 96;
-          dad.facing = 1;
-          dad.walkPhase = 0;
-          state.playerX = mom.x;
+          keys.left = false; keys.right = false;
+          mom.x = evt.trailX - 46; mom.facing = 1; mom.walkPhase = 0;
+          dad.x = evt.trailX - 96; dad.facing = 1; dad.walkPhase = 0;
+          state.playerX = evt.trailX - 46;
           saveProgress();
 
+          // 跨入新孕期時觸發楓之谷經典 LEVEL UP 金光！
+          if (evt.chapter > state.lastLevelChapter) {
+            state.lastLevelChapter = evt.chapter;
+            saveProgress();
+            const triLabel = evt.chapter === 2 ? 'LEVEL UP! 邁入第二孕期 🌻' : 'LEVEL UP! 邁入第三孕期 🍁';
+            if (canvasEffectHook) canvasEffectHook('levelup', triLabel);
+          }
+
           activeMood = evt.mood;
-          updateSeasonChips();
+          updateSceneChips();
 
           if (evt.category === 'emergency') {
             playTone('alert');
@@ -1941,53 +2232,34 @@
             alertBanner.classList.add('hidden');
           }
 
-          // 依序播放開場 RPG 角色對話（含打字機感）
           let lineIdx = 0;
-
-          function playIntroLine() {
+          function playIntro() {
             const line = evt.introLines[lineIdx];
             playTone('talk');
             mom.emote = line.speaker === 'mom' && line.emote ? line.emote : null;
             dad.emote = line.speaker === 'dad' && line.emote ? line.emote : null;
             npcEmotes[evt.id] = (line.speaker === 'grandma' || line.speaker === 'doctor') && line.emote ? line.emote : null;
 
-            const isLastIntro = lineIdx === evt.introLines.length - 1;
+            const isLast = lineIdx === evt.introLines.length - 1;
             renderDialogueCard({
               speaker: line.speaker,
               speakerName: line.name,
               badge: `${evt.weekLabel} · ${evt.title}`,
               htmlText: line.text,
-              extraHtml: `<button type="button" class="rpg-next-btn" id="btn-intro-next">${isLastIntro ? '進入實戰互動 ▶' : '繼續對話 ▼'}</button>`
+              povNote: isLast && evt.povThought ? evt.povThought[state.role] : '',
+              extraHtml: `<button type="button" class="rpg-next-btn" id="btn-intro-next">${isLast ? '進入實戰互動 ▶' : '繼續對話 ▼'}</button>`
             });
 
             document.getElementById('btn-intro-next').addEventListener('click', () => {
               playTone('click');
-              if (!isLastIntro) {
-                lineIdx += 1;
-                playIntroLine();
-              } else {
-                startEventGameplay(evt);
-              }
+              if (!isLast) { lineIdx += 1; playIntro(); }
+              else startGameplay(evt);
             });
           }
-
-          playIntroLine();
+          playIntro();
         }
 
-        function renderDialogueCard({ speaker, speakerName, badge, htmlText, extraHtml = '', isDoctor = false }) {
-          const spCls = `speaker-${speaker || 'mom'}`;
-          lowerDeck.innerHTML = `
-            <div class="ac-rpg-box ${isDoctor ? 'doctor-speech-accent' : ''}">
-              <span class="ac-speaker-pill ${spCls}">${speakerName}</span>
-              ${badge ? `<span class="ac-event-badge-right">${badge}</span>` : ''}
-              <div class="rpg-dialogue-body">${htmlText}</div>
-              <div id="rpg-interactive-slot">${extraHtml}</div>
-            </div>
-          `;
-        }
-
-        /* ---------------- 分派四大實戰互動模組（全在 RPG 對話框內完成！） ---------------- */
-        function startEventGameplay(evt) {
+        function startGameplay(evt) {
           if (evt.type === 'traffic') runTrafficRpg(evt);
           else if (evt.type === 'rpg') runDialogueChoiceRpg(evt);
           else if (evt.type === 'tree') runDecisionTreeRpg(evt);
@@ -1996,24 +2268,19 @@
           else if (evt.type === 'pack') runPackRpg(evt);
         }
 
-        /* 1. 餐桌紅綠燈（對話式逐盤端菜） */
+        /* 1. 餐桌紅綠燈 */
         function runTrafficRpg(evt) {
           let idx = 0;
-          let rightCount = 0;
-
           function showDish() {
             const item = evt.items[idx];
             playTone('talk');
             renderDialogueCard({
               speaker: idx % 2 === 0 ? 'grandma' : 'dad',
-              speakerName: `餐桌實戰（第 ${idx + 1}/${evt.items.length} 道）`,
+              speakerName: `餐桌實戰（${idx + 1}/${evt.items.length}）`,
               badge: evt.weekLabel,
               htmlText: item.line,
               extraHtml: `
-                <div class="dish-card">
-                  <span class="dish-emoji">${item.emoji}</span>
-                  <div><div class="dish-title">${item.name}</div><div class="dish-sub">請點擊燈號決定能不能吃／做：</div></div>
-                </div>
+                <div class="dish-card"><span class="dish-emoji">${item.emoji}</span><div><div style="font-weight:900;">${item.name}</div><div style="font-size:0.78rem;color:var(--ink-sub);font-weight:700;">選擇紅綠燈分類：</div></div></div>
                 <div class="traffic-btns">
                   <button type="button" class="traffic-btn green" data-c="green"><span>🟢</span><span>安心綠燈</span></button>
                   <button type="button" class="traffic-btn yellow" data-c="yellow"><span>🟡</span><span>限量黃燈</span></button>
@@ -2022,41 +2289,24 @@
                 <div id="dish-fb"></div>
               `
             });
-
             let locked = false;
             lowerDeck.querySelectorAll('.traffic-btn').forEach((btn) => {
               btn.addEventListener('click', () => {
                 if (locked) return;
                 locked = true;
-                const picked = btn.getAttribute('data-c');
-                const ok = picked === item.answer;
+                const ok = btn.getAttribute('data-c') === item.answer;
                 lowerDeck.querySelectorAll('.traffic-btn').forEach((b) => (b.disabled = true));
                 const labels = { green: '🟢安心綠燈', yellow: '🟡限量黃燈', red: '🔴危險紅燈' };
-
-                if (ok) {
-                  rightCount += 1;
-                  mom.emote = 'love';
-                  playTone('ok');
-                  applyDelta({ baby: 2, mom: 2, partner: 1 });
-                } else {
-                  mom.emote = 'sweat';
-                  playTone('bad');
-                  applyDelta({ baby: item.answer === 'red' ? -8 : -4, mom: -3, partner: 0 });
-                  recordMistake(evt, `「${item.name}」應為 ${labels[item.answer]}：${item.explain}`);
-                }
-
-                const fb = document.getElementById('dish-fb');
-                fb.innerHTML = `
-                  <div class="feedback-pill ${ok ? 'ok' : 'bad'}">
-                    ${ok ? '✅ 答對了！' : `❌ 正解是【${labels[item.answer]}】！`}${item.explain}
-                  </div>
-                  <button type="button" class="rpg-next-btn" id="btn-dish-next">${idx < evt.items.length - 1 ? '端出下一道 ➡️' : '聽林醫師總結 👨‍⚕️'}</button>
+                if (ok) { mom.emote = 'love'; playTone('ok'); applyDelta({ baby: 2, mom: 2, partner: 1 }); }
+                else { mom.emote = 'sweat'; playTone('bad'); applyDelta({ baby: item.answer === 'red' ? -8 : -4, mom: -3, partner: 0 }); recordMistake(evt, `「${item.name}」應為 ${labels[item.answer]}：${item.explain}`); }
+                document.getElementById('dish-fb').innerHTML = `
+                  <div class="feedback-pill ${ok ? 'ok' : 'bad'}">${ok ? '✅ 答對了！' : `❌ 正解是【${labels[item.answer]}】！`}${item.explain}</div>
+                  <button type="button" class="rpg-next-btn" id="btn-dish-next">${idx < evt.items.length - 1 ? '下一道菜 ➡️' : '聽林醫師總結 👨‍⚕️'}</button>
                 `;
                 document.getElementById('btn-dish-next').addEventListener('click', () => {
-                  playTone('click');
-                  mom.emote = null;
+                  playTone('click'); mom.emote = null;
                   if (idx < evt.items.length - 1) { idx += 1; showDish(); }
-                  else finishWithDoctorDialogue(evt);
+                  else finishWithDoctor(evt);
                 });
               });
             });
@@ -2064,127 +2314,84 @@
           showDish();
         }
 
-        /* 2. 迷思攻防戰 RPG 對話分支（觸發角色走位＋表情動畫！） */
+        /* 2. 迷思攻防戰 RPG 對話分支 */
         function runDialogueChoiceRpg(evt) {
-          const optsHtml = evt.options.map((o, i) => `
-            <button type="button" class="rpg-choice-btn" data-i="${i}">
-              <span class="choice-tag">${o.letter}</span><span>${o.text}</span>
-            </button>
-          `).join('');
-
+          const optsHtml = evt.options.map((o, i) => `<button type="button" class="rpg-choice-btn" data-i="${i}"><span class="choice-tag">${o.letter}</span><span>${o.text}</span></button>`).join('');
           renderDialogueCard({
-            speaker: evt.promptSpeaker,
-            speakerName: evt.promptName,
+            speaker: state.role,
+            speakerName: state.role === 'mom' ? '🌷 準媽媽的決定' : '🤝 準爸爸的決定',
             badge: evt.weekLabel,
             htmlText: evt.promptText,
+            povNote: evt.povThought[state.role],
             extraHtml: `<div class="rpg-choices">${optsHtml}</div>`
           });
-
           let locked = false;
           lowerDeck.querySelectorAll('.rpg-choice-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (locked) return;
               locked = true;
               const chosen = evt.options[Number(btn.getAttribute('data-i'))];
-
-              // 現場角色即時走位＋表情動畫演出！
               if (chosen.isBest) {
-                dad.customTargetX = evt.trailX - 10; // 準爸爸帥氣走上前緩衝／擁抱！
-                mom.emote = 'love';
-                dad.emote = 'love';
-                npcEmotes[evt.id] = 'love';
+                dad.customTargetX = evt.trailX - 10;
+                mom.emote = 'love'; dad.emote = 'love'; npcEmotes[evt.id] = 'love';
                 playTone('ok');
               } else {
-                mom.emote = chosen.emote;
-                dad.emote = chosen.emote;
-                npcEmotes[evt.id] = chosen.emote;
+                mom.emote = chosen.emote; dad.emote = chosen.emote; npcEmotes[evt.id] = chosen.emote;
                 playTone('bad');
                 const best = evt.options.find((o) => o.isBest);
                 recordMistake(evt, `建議回應（選項 ${best.letter}）：以同理與伴侶分工化解衝突，避免硬碰硬或過度焦慮。`);
               }
               applyDelta(chosen.delta);
-
-              const deltaStr = ['baby', 'mom', 'partner']
-                .filter((k) => chosen.delta[k] !== 0)
-                .map((k) => `${{ baby: '🍼胎兒', mom: '🌷媽媽', partner: '🤝默契' }[k]} ${chosen.delta[k] > 0 ? '+' : ''}${chosen.delta[k]}`)
-                .join(' ｜ ');
-
+              const dStr = ['baby', 'mom', 'partner'].filter((k) => chosen.delta[k] !== 0)
+                .map((k) => `${{ baby: '❤️HP', mom: '💙MP', partner: '💜SP' }[k]} ${chosen.delta[k] > 0 ? '+' : ''}${chosen.delta[k]}`).join(' ｜ ');
               renderDialogueCard({
-                speaker: chosen.replySpeaker,
-                speakerName: chosen.replyName,
-                badge: chosen.isBest ? '🌟 完美化解' : '💬 互動回饋',
+                speaker: chosen.replySpeaker, speakerName: chosen.replyName,
+                badge: chosen.isBest ? '🌟 完美化解' : '💬 互動結果',
                 htmlText: chosen.replyText,
-                extraHtml: `
-                  ${deltaStr ? `<div class="feedback-pill ${chosen.isBest ? 'ok' : 'warn'}">📊 數值變動：${deltaStr}</div>` : ''}
-                  <button type="button" class="rpg-next-btn sage" id="btn-to-doc">聽林醫師診療室解析 👨‍⚕️</button>
-                `
+                extraHtml: `${dStr ? `<div class="feedback-pill ${chosen.isBest ? 'ok' : 'warn'}">📊 數值變動：${dStr}</div>` : ''}<button type="button" class="rpg-next-btn sage" id="btn-to-doc">聽林醫師診療室解析 👨‍⚕️</button>`
               });
-              document.getElementById('btn-to-doc').addEventListener('click', () => finishWithDoctorDialogue(evt));
+              document.getElementById('btn-to-doc').addEventListener('click', () => finishWithDoctor(evt));
             });
           });
         }
 
-        /* 3. 臨床決策樹（兩步驟實景 RPG 緊急對話！） */
+        /* 3. 臨床決策樹 */
         function runDecisionTreeRpg(evt) {
           let stepIdx = 0;
-
           function showStep() {
             const st = evt.steps[stepIdx];
             playTone('talk');
-            // 2-1 第二步天亮切換成晴朗早晨
             if (evt.id === '2-1' && stepIdx === 1) activeMood = 'summer';
-
-            const optsHtml = st.options.map((o, i) => `
-              <button type="button" class="rpg-choice-btn" data-i="${i}">
-                <span class="choice-tag">${o.letter}</span><span>${o.text}</span>
-              </button>
-            `).join('');
-
+            const optsHtml = st.options.map((o, i) => `<button type="button" class="rpg-choice-btn" data-i="${i}"><span class="choice-tag">${o.letter}</span><span>${o.text}</span></button>`).join('');
             renderDialogueCard({
-              speaker: st.speaker,
-              speakerName: st.name,
-              badge: `決策 ${stepIdx + 1}/${evt.steps.length}`,
+              speaker: st.speaker, speakerName: st.name,
+              badge: `步驟 ${stepIdx + 1}/${evt.steps.length}`,
               htmlText: st.text,
               extraHtml: `<div class="rpg-choices">${optsHtml}</div><div id="tree-fb"></div>`
             });
-
             let locked = false;
             lowerDeck.querySelectorAll('.rpg-choice-btn').forEach((btn) => {
               btn.addEventListener('click', () => {
                 if (locked) return;
                 locked = true;
-                const chosen = st.options[Number(btn.getAttribute('data-i'))];
-
-                lowerDeck.querySelectorAll('.rpg-choice-btn').forEach((b, idx) => {
+                const pickedIdx = Number(btn.getAttribute('data-i'));
+                const chosen = st.options[pickedIdx];
+                lowerDeck.querySelectorAll('.rpg-choice-btn').forEach((b, i) => {
                   b.disabled = true;
-                  if (st.options[idx].isCorrect) b.classList.add('is-correct');
-                  else if (idx === Number(btn.getAttribute('data-i'))) b.classList.add('is-wrong');
+                  if (st.options[i].isCorrect) b.classList.add('is-correct');
+                  else if (i === pickedIdx) b.classList.add('is-wrong');
                 });
-
                 applyDelta(chosen.delta);
-                if (chosen.isCorrect) {
-                  playTone('ok');
-                  mom.emote = 'love';
-                  dad.emote = 'love';
-                  dad.customTargetX = mom.x - 24;
-                } else {
-                  playTone('bad');
-                  mom.emote = 'sweat';
-                  const right = st.options.find((o) => o.isCorrect);
-                  recordMistake(evt, `${st.name}：正確處置為「${right.text}」`);
-                }
-
-                const fb = document.getElementById('tree-fb');
-                fb.innerHTML = `
+                if (chosen.isCorrect) { playTone('ok'); mom.emote = 'love'; dad.emote = 'love'; dad.customTargetX = mom.x - 24; }
+                else { playTone('bad'); mom.emote = 'sweat'; const right = st.options.find((o) => o.isCorrect); recordMistake(evt, `${st.name}：正確處置為「${right.text}」`); }
+                document.getElementById('tree-fb').innerHTML = `
                   <div class="feedback-pill ${chosen.isCorrect ? 'ok' : 'bad'}">${chosen.isCorrect ? '✅ ' : '⚠️ '}${chosen.reply}</div>
                   <button type="button" class="rpg-next-btn" id="btn-step-go">${stepIdx < evt.steps.length - 1 ? '繼續下一步對話 ➡️' : '聽林醫師診療室解析 👨‍⚕️'}</button>
                 `;
                 document.getElementById('btn-step-go').addEventListener('click', () => {
-                  playTone('click');
-                  mom.emote = null;
-                  dad.emote = null;
+                  playTone('click'); mom.emote = null; dad.emote = null;
                   if (stepIdx < evt.steps.length - 1) { stepIdx += 1; showStep(); }
-                  else finishWithDoctorDialogue(evt);
+                  else finishWithDoctor(evt);
                 });
               });
             });
@@ -2192,11 +2399,10 @@
           showStep();
         }
 
-        /* 4. 定期產檢行事曆配對（診所現場互動） */
+        /* 4. 產檢行事曆配對 */
         function runCheckupMatchRpg(evt) {
           let selId = evt.pairs[0].id;
           const matched = {};
-
           function drawMatch(fbHtml = '') {
             const done = Object.keys(matched).length === evt.pairs.length;
             const listHtml = evt.pairs.map((p) => {
@@ -2208,48 +2414,32 @@
               const m = matched[wk];
               return `<button type="button" class="week-slot ${m ? 'filled' : ''}" data-wk="${wk}" ${m ? 'disabled' : ''}><span>📅 ${wk}</span><span style="font-size:0.72rem;">${m ? m.name : '點此配對'}</span></button>`;
             }).join('');
-
             renderDialogueCard({
-              speaker: 'doctor',
-              speakerName: '林醫師的產檢日曆',
-              badge: evt.weekLabel,
+              speaker: 'doctor', speakerName: '林醫師的產檢日曆', badge: evt.weekLabel,
               htmlText: '請先點選一項「產檢項目」，再點選對應的「最佳檢查週數」貼上日曆！',
               extraHtml: `<div class="match-list">${listHtml}</div><div class="week-grid">${slotsHtml}</div>${fbHtml}`
             });
-
-            if (done) {
-              mom.emote = 'love';
-              setTimeout(() => finishWithDoctorDialogue(evt), 750);
-              return;
-            }
-
-            lowerDeck.querySelectorAll('.match-btn:not(:disabled)').forEach((b) => {
-              b.addEventListener('click', () => { playTone('click'); selId = b.getAttribute('data-pid'); drawMatch(); });
-            });
-            lowerDeck.querySelectorAll('.week-slot:not(:disabled)').forEach((s) => {
-              s.addEventListener('click', () => {
-                const wk = s.getAttribute('data-wk');
-                const pair = evt.pairs.find((p) => p.id === selId);
-                if (pair.week === wk) {
-                  playTone('ok');
-                  matched[wk] = pair;
-                  applyDelta({ baby: 4, mom: 2, partner: 4 });
-                  const nxt = evt.pairs.find((p) => !Object.values(matched).some((m) => m.id === p.id));
-                  selId = nxt ? nxt.id : null;
-                  drawMatch(`<div class="feedback-pill ok">✅ 配對成功！【${pair.name}】就在 <strong>${wk}</strong>！</div>`);
-                } else {
-                  playTone('bad');
-                  applyDelta({ baby: -4, mom: -2, partner: 0 });
-                  recordMistake(evt, `${pair.name} 的檢查週數為「${pair.week}」。`);
-                  drawMatch(`<div class="feedback-pill bad">❌ 週數不太對喔，再幫林醫師看看【${pair.name}】要哪幾週做？</div>`);
-                }
-              });
-            });
+            if (done) { mom.emote = 'love'; setTimeout(() => finishWithDoctor(evt), 700); return; }
+            lowerDeck.querySelectorAll('.match-btn:not(:disabled)').forEach((b) => b.addEventListener('click', () => { playTone('click'); selId = b.getAttribute('data-pid'); drawMatch(); }));
+            lowerDeck.querySelectorAll('.week-slot:not(:disabled)').forEach((s) => s.addEventListener('click', () => {
+              const wk = s.getAttribute('data-wk');
+              const pair = evt.pairs.find((p) => p.id === selId);
+              if (pair.week === wk) {
+                playTone('ok'); matched[wk] = pair; applyDelta({ baby: 4, mom: 2, partner: 4 });
+                const nxt = evt.pairs.find((p) => !Object.values(matched).some((m) => m.id === p.id));
+                selId = nxt ? nxt.id : null;
+                drawMatch(`<div class="feedback-pill ok">✅ 配對成功！【${pair.name}】就在 <strong>${wk}</strong>！</div>`);
+              } else {
+                playTone('bad'); applyDelta({ baby: -4, mom: -2, partner: 0 });
+                recordMistake(evt, `${pair.name} 的檢查週數為「${pair.week}」。`);
+                drawMatch(`<div class="feedback-pill bad">❌ 週數不太對喔，再看看【${pair.name}】要哪幾週做？</div>`);
+              }
+            }));
           }
           drawMatch();
         }
 
-        /* 5. 真假宮縮判讀器（實景波形模擬） */
+        /* 5. 真假宮縮判讀 */
         function runContractionRpg(evt) {
           const cards = evt.records.map((r) => `
             <button type="button" class="monitor-card" data-rid="${r.id}">
@@ -2259,15 +2449,11 @@
               <div style="font-size:0.78rem;font-weight:800;color:var(--ink-sub);">${r.note}</div>
             </button>
           `).join('');
-
           renderDialogueCard({
-            speaker: 'dad',
-            speakerName: '準爸爸的宮縮計時器',
-            badge: evt.weekLabel,
-            htmlText: '快點擊選出「現在必須出發去醫院的真陣痛紀錄」！',
+            speaker: 'dad', speakerName: '宮縮計時監測器', badge: evt.weekLabel,
+            htmlText: '請點擊選出「現在必須出發去醫院的真陣痛紀錄」！',
             extraHtml: `<div class="monitor-grid">${cards}</div><div id="con-fb"></div>`
           });
-
           let locked = false;
           lowerDeck.querySelectorAll('.monitor-card').forEach((card) => {
             card.addEventListener('click', () => {
@@ -2275,29 +2461,20 @@
               locked = true;
               const rid = card.getAttribute('data-rid');
               const rec = evt.records.find((r) => r.id === rid);
-
               lowerDeck.querySelectorAll('.monitor-card').forEach((b) => {
                 b.disabled = true;
                 const rObj = evt.records.find((x) => x.id === b.getAttribute('data-rid'));
                 if (rObj.isTrueLabor) b.classList.add('is-correct');
                 else if (b.getAttribute('data-rid') === rid) b.classList.add('is-wrong');
               });
-
-              if (rec.isTrueLabor) {
-                playTone('ok'); mom.emote = 'love'; applyDelta({ baby: 10, mom: 5, partner: 10 });
-              } else {
-                playTone('bad'); mom.emote = 'sweat'; applyDelta({ baby: -10, mom: -5, partner: 0 });
-                recordMistake(evt, '真陣痛為紀錄 B（每 5 分鐘規律、持續 40 秒且越來越痛，換姿勢休息不緩解）。');
-              }
-
+              if (rec.isTrueLabor) { playTone('ok'); mom.emote = 'love'; applyDelta({ baby: 10, mom: 5, partner: 10 }); }
+              else { playTone('bad'); mom.emote = 'sweat'; applyDelta({ baby: -10, mom: -5, partner: 0 }); recordMistake(evt, '真陣痛為紀錄 B（每 5 分鐘規律、持續 40 秒且越來越痛，換姿勢休息不緩解）。'); }
               document.getElementById('con-fb').innerHTML = `
-                <div class="feedback-pill ${rec.isTrueLabor ? 'ok' : 'bad'}">
-                  ${rec.isTrueLabor ? '✅ 判讀正確！【紀錄 B】是每 5 分鐘規律漸強的真陣痛！' : '❌ 紀錄 A 休息後緩解屬假性宮縮，【紀錄 B】才是真陣痛喔！'}
-                </div>
+                <div class="feedback-pill ${rec.isTrueLabor ? 'ok' : 'bad'}">${rec.isTrueLabor ? '✅ 判讀正確！【紀錄 B】是每 5 分鐘規律漸強的真陣痛！' : '❌ 紀錄 A 休息後緩解屬假性宮縮，【紀錄 B】才是真陣痛喔！'}</div>
                 <div class="red-callout">${evt.redWarning}</div>
                 <button type="button" class="rpg-next-btn sage" id="btn-con-doc">聽林醫師診療室解析 👨‍⚕️</button>
               `;
-              document.getElementById('btn-con-doc').addEventListener('click', () => finishWithDoctorDialogue(evt));
+              document.getElementById('btn-con-doc').addEventListener('click', () => finishWithDoctor(evt));
             });
           });
         }
@@ -2308,7 +2485,6 @@
           let started = false;
           let finished = false;
           const okSet = new Set();
-
           function kickTimer() {
             if (started || finished) return;
             started = true;
@@ -2316,34 +2492,20 @@
               if (finished) { clearInterval(activeTimerId); activeTimerId = null; return; }
               left -= 1;
               const chip = document.getElementById('pack-timer-chip');
-              if (chip) {
-                chip.textContent = `⏱️ ${Math.max(0, left)} 秒`;
-                if (left <= 3) chip.classList.add('urgent');
-              }
+              if (chip) { chip.textContent = `⏱️ ${Math.max(0, left)} 秒`; if (left <= 3) chip.classList.add('urgent'); }
               if (left <= 0) {
                 clearInterval(activeTimerId); activeTimerId = null;
                 const fb = document.getElementById('pack-fb');
-                if (fb && !finished) fb.innerHTML = `<div class="feedback-pill warn">⏰ 10 秒到了！別慌，繼續把剩下的必備品收齊完成練習！</div>`;
+                if (fb && !finished) fb.innerHTML = `<div class="feedback-pill warn">⏰ 10 秒時間到！請繼續把剩下的必備品收齊完成練習！</div>`;
               }
             }, 1000);
           }
-
-          const grid = evt.items.map((it) => `<button type="button" class="pack-btn" data-id="${it.id}"><span style="font-size:1.4rem;">${it.icon}</span><span>${it.name}</span></button>`).join('');
+          const grid = evt.items.map((it) => `<button type="button" class="pack-btn" data-id="${it.id}"><span style="font-size:1.38rem;">${it.icon}</span><span>${it.name}</span></button>`).join('');
           renderDialogueCard({
-            speaker: 'dad',
-            speakerName: '玄關待產包 10 秒收納戰',
-            badge: evt.weekLabel,
-            htmlText: '點選任何物品即開始倒數！挑出 <strong>5 個必備品</strong>，別把無用雜物塞進去喔！',
-            extraHtml: `
-              <div class="pack-bar">
-                <span>🎒 已裝袋：<strong id="pack-cnt" style="color:var(--ac-leaf-dark);">0 / 5</strong></span>
-                <span class="timer-chip" id="pack-timer-chip">⏱️ 10 秒</span>
-              </div>
-              <div class="pack-grid">${grid}</div>
-              <div id="pack-fb"></div>
-            `
+            speaker: 'dad', speakerName: '待產包 10 秒收納戰', badge: evt.weekLabel,
+            htmlText: '點選任一物品開始倒數！挑出 <strong>5 個必備品</strong>裝袋，剔除無用雜物！',
+            extraHtml: `<div class="pack-bar"><span>🎒 已裝袋：<strong id="pack-cnt" style="color:var(--ac-leaf-dark);">0 / 5</strong></span><span class="timer-chip" id="pack-timer-chip">⏱️ 10 秒</span></div><div class="pack-grid">${grid}</div><div id="pack-fb"></div>`
           });
-
           lowerDeck.querySelectorAll('.pack-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               if (finished) return;
@@ -2351,9 +2513,7 @@
               const item = evt.items.find((x) => x.id === btn.getAttribute('data-id'));
               const fb = document.getElementById('pack-fb');
               if (item.required) {
-                okSet.add(item.id);
-                btn.classList.add('ok'); btn.disabled = true;
-                playTone('ok');
+                okSet.add(item.id); btn.classList.add('ok'); btn.disabled = true; playTone('ok');
                 document.getElementById('pack-cnt').textContent = `${okSet.size} / ${evt.requiredCount}`;
                 fb.innerHTML = `<div class="feedback-pill ok">✅ 裝袋！【${item.name}】— ${item.reason}</div>`;
                 if (okSet.size === evt.requiredCount) {
@@ -2362,85 +2522,66 @@
                   lowerDeck.querySelectorAll('.pack-btn').forEach((b) => (b.disabled = true));
                   mom.emote = 'love'; dad.emote = 'love';
                   applyDelta({ baby: 5, mom: left > 0 ? 8 : 4, partner: left > 0 ? 12 : 6 });
-                  fb.innerHTML = `
-                    <div class="feedback-pill ok">🎉 打包完成！${left > 0 ? `超神速還剩 ${left} 秒！` : '5 大核心必備品全數入袋！'}</div>
-                    <button type="button" class="rpg-next-btn sage" id="btn-pack-doc">聽林醫師診療室解析 👨‍⚕️</button>
-                  `;
-                  document.getElementById('btn-pack-doc').addEventListener('click', () => finishWithDoctorDialogue(evt));
+                  fb.innerHTML = `<div class="feedback-pill ok">🎉 打包完成！${left > 0 ? `超神速還剩 ${left} 秒！` : '5 大必備品全數入袋！'}</div><button type="button" class="rpg-next-btn sage" id="btn-pack-doc">聽林醫師診療室解析 👨‍⚕️</button>`;
+                  document.getElementById('btn-pack-doc').addEventListener('click', () => finishWithDoctor(evt));
                 }
               } else {
-                btn.classList.add('bad'); btn.disabled = true;
-                playTone('bad');
+                btn.classList.add('bad'); btn.disabled = true; playTone('bad');
                 applyDelta({ baby: 0, mom: -3, partner: -2 });
                 recordMistake(evt, `「${item.name}」非待產必備品：${item.reason}`);
-                fb.innerHTML = `<div class="feedback-pill bad">❌ 這個先留家裡！【${item.name}】— ${item.reason}</div>`;
+                fb.innerHTML = `<div class="feedback-pill bad">❌ 先留家裡！【${item.name}】— ${item.reason}</div>`;
               }
             });
           });
         }
 
-        /* ---------------- 每次事件必出：👨‍⚕️ 婦產科醫師診療室對話 ---------------- */
-        function finishWithDoctorDialogue(evt) {
-          unlockDex(evt.id);
+        /* 醫師診療室收尾 */
+        function finishWithDoctor(evt) {
+          unlockDex(evt);
           playTone('fanfare');
           const isLast = EVENTS.findIndex((e) => e.id === evt.id) === EVENTS.length - 1;
           const btnLabel = isReplayFromReport
             ? '📋 回到結算診斷書'
             : isLast
-              ? '🏆 迎接寶寶誕生！查看 40 週通關診斷書'
+              ? '🏆 LV.40 畢業！查看通關診斷書'
               : '👣 收進手冊！繼續往前走推進下一週 ➡️';
 
           renderDialogueCard({
-            speaker: 'doctor',
-            speakerName: `👨‍⚕️ 婦產科林醫師｜${evt.doctorTitle}`,
-            badge: '✨ 已收錄手冊',
-            htmlText: evt.doctorSpeech,
-            isDoctor: true,
+            speaker: 'doctor', speakerName: `👨‍⚕️ 婦產科林醫師｜${evt.doctorTitle}`,
+            badge: '✨ 已收錄手冊', htmlText: evt.doctorSpeech, isDoctor: true,
             extraHtml: `<button type="button" class="rpg-next-btn sage" id="btn-finish-evt">${btnLabel}</button>`
           });
 
           document.getElementById('btn-finish-evt').addEventListener('click', () => {
             playTone('click');
-            if (isReplayFromReport) {
-              state.screen = 'report';
-              render();
-              return;
-            }
+            if (isReplayFromReport) { state.screen = 'report'; render(); return; }
             const idx = EVENTS.findIndex((e) => e.id === evt.id);
             if (idx === state.eventIndex) {
-              if (state.eventIndex < EVENTS.length - 1) {
-                state.eventIndex += 1;
-              } else {
-                state.completed = true;
-                saveProgress();
-                state.screen = 'report';
-                render();
-                return;
-              }
+              if (state.eventIndex < EVENTS.length - 1) state.eventIndex += 1;
+              else { state.completed = true; saveProgress(); state.screen = 'report'; render(); return; }
             }
             saveProgress();
             updateHUD();
             showWalkBar();
-            // 完成後輕輕往前走一小步，營造繼續踏上旅程的推進感！
             const nxt = getActiveTargetEvent();
-            autoWalkTargetX = Math.min(mom.x + 85, nxt.trailX - 65);
+            autoWalkTargetX = Math.min(getLeader().x + 85, nxt.trailX - 65);
           });
         }
 
-        /* ---------------- Canvas 點擊走路 & 鍵盤控制 ---------------- */
+        /* 點擊走路 & 鍵盤控制 */
         canvas.addEventListener('pointerdown', (e) => {
           if (mode !== 'walk') return;
           const rect = canvas.getBoundingClientRect();
           const viewX = ((e.clientX - rect.left) / rect.width) * 760;
-          const camX = Math.max(0, Math.min(WORLD_WIDTH - 760, mom.x - 280));
+          const camX = Math.max(0, Math.min(WORLD_WIDTH - 760, getLeader().x - 270));
           const worldClickX = Math.max(50, Math.min(WORLD_WIDTH - 50, camX + viewX));
           autoWalkTargetX = worldClickX;
-          clickRipple = { x: worldClickX, y: 242, r: 4, alpha: 1 };
+          clickRipple = { x: worldClickX, y: 240, r: 4, alpha: 1 };
           playTone('click');
         });
 
         const onKeyDown = (e) => {
-          if (mode !== 'walk' || handbookModal.classList.contains('open')) return;
+          if (mode !== 'walk' || handbookModal.classList.contains('open') || bagModal.classList.contains('open')) return;
           const k = e.key.toLowerCase();
           if (k === 'arrowleft' || k === 'a') { keys.left = true; autoWalkTargetX = null; e.preventDefault(); }
           else if (k === 'arrowright' || k === 'd') { keys.right = true; autoWalkTargetX = null; e.preventDefault(); }
@@ -2452,186 +2593,187 @@
         };
         window.addEventListener('keydown', onKeyDown);
         window.addEventListener('keyup', onKeyUp);
-        activeKeyCleanup = () => {
-          window.removeEventListener('keydown', onKeyDown);
-          window.removeEventListener('keyup', onKeyUp);
-        };
+        activeKeyCleanup = () => { window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp); };
 
-        /* ---------------- 60fps 動森連續步道渲染引擎 ---------------- */
+        /* ---------------- 60fps 連續步道渲染引擎 ---------------- */
         function tick(t) {
-          // 1. 散步移動與自動推進觸發！
+          const leader = getLeader();
+          const follower = getFollower();
+
           if (mode === 'walk') {
             let moveDir = 0;
             if (keys.left) moveDir -= 1;
             if (keys.right) moveDir += 1;
             if (moveDir === 0 && autoWalkTargetX !== null) {
-              const diff = autoWalkTargetX - mom.x;
+              const diff = autoWalkTargetX - leader.x;
               if (Math.abs(diff) > 5) moveDir = diff > 0 ? 1 : -1;
               else autoWalkTargetX = null;
             }
-
             if (moveDir !== 0) {
               const nxt = getActiveTargetEvent();
-              const maxAllowedX = state.completed ? WORLD_WIDTH - 60 : nxt.trailX - 38;
-              mom.x = Math.max(55, Math.min(maxAllowedX, mom.x + moveDir * 3.4));
-              mom.facing = moveDir > 0 ? 1 : -1;
-              mom.walkPhase += 0.28;
-              state.playerX = mom.x;
-              if (Math.random() < 0.28) dust.push({ x: mom.x, y: mom.y + 11, r: 3 + Math.random() * 2, alpha: 0.72 });
+              const maxX = state.completed ? WORLD_WIDTH - 60 : nxt.trailX - 38;
+              leader.x = Math.max(55, Math.min(maxX, leader.x + moveDir * 3.4));
+              leader.facing = moveDir > 0 ? 1 : -1;
+              leader.walkPhase += 0.28;
+              state.playerX = leader.x;
+              if (Math.random() < 0.26) dust.push({ x: leader.x, y: leader.y + 11, r: 3 + Math.random() * 2, alpha: 0.72 });
 
-              // 走到下一個事件點範圍 → 自動無縫觸發該週數的產檢／突發事件！！
-              if (!state.completed && Math.abs(mom.x - (nxt.trailX - 42)) <= 12) {
+              if (!state.completed && Math.abs(leader.x - (nxt.trailX - 42)) <= 12) {
                 triggerEvent(nxt);
               }
             } else {
-              mom.walkPhase = 0;
+              leader.walkPhase = 0;
             }
-            updateSeasonChips();
+            updateSceneChips();
           }
 
-          // 準爸爸跟隨或演出走位
-          const desiredDadX = dad.customTargetX !== null ? dad.customTargetX : mom.x - mom.facing * 44;
-          const dDiff = desiredDadX - dad.x;
-          if (Math.abs(dDiff) > 3) {
-            dad.x += dDiff * 0.14;
-            dad.facing = dDiff > 0 ? 1 : -1;
-            dad.walkPhase += 0.26;
+          // 跟隨者邏輯（或爸爸專屬演出走位）
+          if (dad.customTargetX !== null) {
+            const dDiff = dad.customTargetX - dad.x;
+            if (Math.abs(dDiff) > 3) { dad.x += dDiff * 0.14; dad.facing = dDiff > 0 ? 1 : -1; dad.walkPhase += 0.26; }
+            else { dad.walkPhase = 0; dad.facing = 1; }
           } else {
-            dad.walkPhase = 0;
-            if (mode === 'event') dad.facing = 1;
+            const desiredFollowX = leader.x - leader.facing * 44;
+            const fDiff = desiredFollowX - follower.x;
+            if (Math.abs(fDiff) > 3) { follower.x += fDiff * 0.14; follower.facing = fDiff > 0 ? 1 : -1; follower.walkPhase += 0.26; }
+            else { follower.walkPhase = 0; if (mode === 'event') follower.facing = 1; }
           }
 
-          // 鏡頭平滑跟隨
-          const camX = Math.max(0, Math.min(WORLD_WIDTH - 760, mom.x - 270));
+          const camX = Math.max(0, Math.min(WORLD_WIDTH - 760, leader.x - 270));
           const curChapter = currentEvt ? currentEvt.chapter : getActiveTargetEvent().chapter;
 
-          // 2. 繪製背景草地（隨走動位置從春櫻→暖夏→金秋漸變！）
           ctx.save();
           ctx.translate(-camX, 0);
 
-          // 三段季節草地
-          const zones = [
+          // 三段季節草皮
+          [
             { x0: 0, x1: 850, a: '#9EE08E', b: '#8FD47F' },
             { x0: 850, x1: 1610, a: '#8EDB85', b: '#7FCF77' },
             { x0: 1610, x1: WORLD_WIDTH, a: '#CAD97D', b: '#BCCB6E' }
-          ];
-          zones.forEach((z) => {
-            ctx.fillStyle = z.a;
-            ctx.fillRect(z.x0, 0, z.x1 - z.x0, WORLD_HEIGHT);
+          ].forEach((z) => {
+            ctx.fillStyle = z.a; ctx.fillRect(z.x0, 0, z.x1 - z.x0, WORLD_HEIGHT);
             ctx.fillStyle = z.b;
             const step = 36;
-            const startX = Math.floor(Math.max(z.x0, camX - step) / step) * step;
-            const endX = Math.min(z.x1, camX + 760 + step);
+            const sx = Math.floor(Math.max(z.x0, camX - step) / step) * step;
+            const ex = Math.min(z.x1, camX + 760 + step);
             for (let y = 0; y < WORLD_HEIGHT + step; y += step) {
-              for (let x = startX; x < endX; x += step) {
+              for (let x = sx; x < ex; x += step) {
                 const off = ((y / step) % 2) * 18;
-                ctx.beginPath();
-                ctx.moveTo(x + off, y + 6);
-                ctx.lineTo(x + off + 10, y + 19);
-                ctx.lineTo(x + off - 10, y + 19);
-                ctx.closePath();
-                ctx.fill();
+                ctx.beginPath(); ctx.moveTo(x + off, y + 6); ctx.lineTo(x + off + 10, y + 19); ctx.lineTo(x + off - 10, y + 19); ctx.closePath(); ctx.fill();
               }
             }
           });
 
-          // 兩條可愛季節小溪與木橋（分隔第一、二、三孕期！）
+          // 季節小溪與木橋
           [850, 1610].forEach((rx) => {
-            ctx.fillStyle = '#84D2EB';
-            ctx.fillRect(rx - 22, 0, 44, WORLD_HEIGHT);
+            ctx.fillStyle = '#84D2EB'; ctx.fillRect(rx - 22, 0, 44, WORLD_HEIGHT);
             ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2;
             const wy = (t * 0.02) % 30;
             ctx.beginPath(); ctx.moveTo(rx - 6, 40 + wy); ctx.lineTo(rx - 6, 65 + wy); ctx.moveTo(rx + 8, 120 + wy); ctx.lineTo(rx + 8, 150 + wy); ctx.stroke();
-            // 動森木橋
-            ctx.fillStyle = '#C98F5D';
-            roundRectPath(ctx, rx - 32, 208, 64, 62, 6); ctx.fill();
+            ctx.fillStyle = '#C98F5D'; roundRectPath(ctx, rx - 32, 206, 64, 62, 6); ctx.fill();
             ctx.strokeStyle = '#825534'; ctx.lineWidth = 2.5; ctx.stroke();
-            for (let bx = rx - 22; bx <= rx + 22; bx += 11) {
-              ctx.beginPath(); ctx.moveTo(bx, 208); ctx.lineTo(bx, 270); ctx.stroke();
-            }
+            for (let bx = rx - 22; bx <= rx + 22; bx += 11) { ctx.beginPath(); ctx.moveTo(bx, 206); ctx.lineTo(bx, 268); ctx.stroke(); }
           });
 
-          // 連續貫穿 40 週的溫暖石磚小徑
-          ctx.fillStyle = '#DEC49A';
-          ctx.fillRect(20, 214, WORLD_WIDTH - 40, 52);
-          ctx.fillStyle = '#F5E3C3';
-          ctx.fillRect(20, 220, WORLD_WIDTH - 40, 40);
+          // 溫暖石磚小徑
+          ctx.fillStyle = '#DEC49A'; ctx.fillRect(20, 212, WORLD_WIDTH - 40, 52);
+          ctx.fillStyle = '#F5E3C3'; ctx.fillRect(20, 218, WORLD_WIDTH - 40, 40);
 
-          // 花叢
-          flowers.forEach((f) => {
-            if (f.x > camX - 30 && f.x < camX + 790) drawFlower(ctx, f.x, f.y, f.c, t);
-          });
+          flowers.forEach((f) => { if (f.x > camX - 30 && f.x < camX + 790) drawFlower(ctx, f.x, f.y, f.c, t); });
 
-          // 點擊波紋與小草塵
           if (clickRipple && clickRipple.alpha > 0) {
-            ctx.strokeStyle = `rgba(255, 224, 102, ${clickRipple.alpha})`;
-            ctx.lineWidth = 3;
+            ctx.strokeStyle = `rgba(255, 224, 102, ${clickRipple.alpha})`; ctx.lineWidth = 3;
             ctx.beginPath(); ctx.arc(clickRipple.x, clickRipple.y, clickRipple.r, 0, Math.PI * 2); ctx.stroke();
             clickRipple.r += 1.4; clickRipple.alpha -= 0.04;
           }
           for (let i = dust.length - 1; i >= 0; i--) {
             const p = dust[i];
-            ctx.fillStyle = `rgba(255, 250, 235, ${p.alpha})`;
-            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = `rgba(255, 250, 235, ${p.alpha})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
             p.y -= 0.35; p.r += 0.1; p.alpha -= 0.04;
             if (p.alpha <= 0) dust.splice(i, 1);
           }
 
-          // Y 軸景深排序：果樹、事件建築與 NPC、準爸媽
+          // Y 軸排序繪製
           const queue = [];
-          trees.forEach((tr) => {
-            if (tr.x > camX - 60 && tr.x < camX + 820) queue.push({ y: tr.y, fn: () => drawTree(ctx, tr.x, tr.y, t) });
-          });
+          trees.forEach((tr) => { if (tr.x > camX - 60 && tr.x < camX + 820) queue.push({ y: tr.y, fn: () => drawTree(ctx, tr.x, tr.y, t) }); });
 
           EVENTS.forEach((ev, idx) => {
             if (ev.trailX < camX - 100 || ev.trailX > camX + 860) return;
             const isDone = state.unlockedDex.includes(ev.id);
             const isNext = idx === state.eventIndex && !state.completed;
-
             queue.push({
               y: 185,
               fn: () => {
-                // 地面發光觸發圓環
                 if (isNext) {
                   const pr = 26 + Math.sin(t * 0.006) * 4;
                   ctx.fillStyle = ev.category === 'emergency' ? 'rgba(228, 118, 118, 0.36)' : 'rgba(255, 224, 102, 0.42)';
-                  ctx.beginPath(); ctx.ellipse(ev.trailX - 42, 242, pr, pr * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+                  ctx.beginPath(); ctx.ellipse(ev.trailX - 42, 240, pr, pr * 0.42, 0, 0, Math.PI * 2); ctx.fill();
                 }
-
-                drawProp(ctx, ev.trailX, 174, ev.prop);
-
-                // 事件 NPC 站在旁邊等待互動
-                const showNpc = ev.npcRole && !(ev.npcRole === 'dad' && mode === 'walk');
-                if (showNpc && ev.npcRole !== 'dad') {
-                  const em = npcEmotes[ev.id] || (isNext ? 'alert' : null);
-                  drawChibi(ctx, ev.trailX + 26, 198, { role: ev.npcRole, facing: -1, emote: em, t, trimester: ev.chapter });
+                drawProp(ctx, ev.trailX, 172, ev.prop);
+                if (ev.npcRole && ev.npcRole !== 'dad') {
+                  drawChibi(ctx, ev.trailX + 26, 196, { role: ev.npcRole, facing: -1, emote: npcEmotes[ev.id] || (isNext ? 'alert' : null), t, trimester: ev.chapter });
                 }
-
-                // 週數路牌膠囊
                 const tag = `${isDone ? '✅ ' : ev.category === 'emergency' ? '⚡ ' : ev.category === 'checkup' ? '📅 ' : '💬 '}${ev.weekLabel}`;
                 ctx.font = '800 11px "Microsoft JhengHei", sans-serif';
                 const tw = ctx.measureText(tag).width + 16;
                 ctx.fillStyle = isDone ? 'rgba(233,247,236,0.95)' : 'rgba(255,253,245,0.95)';
-                roundRectPath(ctx, ev.trailX - tw / 2, 114, tw, 20, 10); ctx.fill();
+                roundRectPath(ctx, ev.trailX - tw / 2, 112, tw, 20, 10); ctx.fill();
                 ctx.strokeStyle = isNext ? '#F2B93B' : '#DECBA8'; ctx.lineWidth = isNext ? 2 : 1.3; ctx.stroke();
                 ctx.fillStyle = isDone ? '#266535' : '#4A3B32'; ctx.textAlign = 'center';
-                ctx.fillText(tag, ev.trailX, 128);
+                ctx.fillText(tag, ev.trailX, 126);
               }
             });
           });
 
-          queue.push({ y: dad.y, fn: () => drawChibi(ctx, dad.x, dad.y, { role: 'dad', walkPhase: dad.walkPhase, facing: dad.facing, emote: dad.emote, t }) });
-          queue.push({ y: mom.y, fn: () => drawChibi(ctx, mom.x, mom.y, { role: 'mom', walkPhase: mom.walkPhase, facing: mom.facing, emote: mom.emote, t, trimester: curChapter }) });
-
+          queue.push({ y: dad.y, fn: () => drawChibi(ctx, dad.x, dad.y, { role: 'dad', walkPhase: dad.walkPhase, facing: dad.facing, emote: dad.emote, t, isLeader: state.role === 'dad' }) });
+          queue.push({ y: mom.y, fn: () => drawChibi(ctx, mom.x, mom.y, { role: 'mom', walkPhase: mom.walkPhase, facing: mom.facing, emote: mom.emote, t, trimester: curChapter, isLeader: state.role === 'mom' }) });
           queue.sort((a, b) => a.y - b.y);
           queue.forEach((q) => q.fn());
 
+          // 楓之谷經典 LEVEL UP 金光光柱！
+          if (levelUpFx) {
+            const elapsed = t - levelUpFx.startTime;
+            if (elapsed < 2200) {
+              const a = 1 - elapsed / 2200;
+              const gx = leader.x;
+              const grad = ctx.createLinearGradient(gx, 20, gx, 265);
+              grad.addColorStop(0, `rgba(255, 240, 130, 0)`);
+              grad.addColorStop(0.5, `rgba(255, 224, 96, ${a * 0.6})`);
+              grad.addColorStop(1, `rgba(255, 245, 180, ${a * 0.85})`);
+              ctx.fillStyle = grad;
+              ctx.fillRect(gx - 38, 20, 76, 240);
+              ctx.font = '900 18px "Microsoft JhengHei", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = `rgba(255, 255, 255, ${a})`;
+              ctx.strokeStyle = `rgba(196, 122, 16, ${a})`;
+              ctx.lineWidth = 4;
+              const ty = 155 - elapsed * 0.025;
+              ctx.strokeText(levelUpFx.text, gx, ty);
+              ctx.fillText(levelUpFx.text, gx, ty);
+            } else {
+              levelUpFx = null;
+            }
+          }
+
+          // 場上飄字（如 +15 MP）
+          for (let i = floatTexts.length - 1; i >= 0; i--) {
+            const ft = floatTexts[i];
+            ctx.font = '900 13px "Microsoft JhengHei", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = ft.color;
+            ctx.globalAlpha = ft.alpha;
+            ctx.fillText(ft.text, ft.x, ft.y);
+            ctx.globalAlpha = 1;
+            ft.y -= 0.7;
+            ft.alpha -= 0.015;
+            if (ft.alpha <= 0) floatTexts.splice(i, 1);
+          }
+
           ctx.restore();
 
-          // 3. 事件情境濾鏡（半夜抽筋星夜🌙 / 夕陽長椅🌇 / 破水黎明🚨）
+          // 事件天色濾鏡
           if (activeMood === 'night') {
-            ctx.fillStyle = 'rgba(26, 38, 74, 0.42)';
-            ctx.fillRect(0, 0, 760, WORLD_HEIGHT);
+            ctx.fillStyle = 'rgba(26, 38, 74, 0.42)'; ctx.fillRect(0, 0, 760, WORLD_HEIGHT);
             ctx.fillStyle = '#FFF5B8';
             [[90, 38], [210, 26], [380, 44], [540, 30], [670, 52]].forEach(([sx, sy]) => {
               ctx.beginPath(); ctx.arc(sx, sy, 2.2 + Math.sin(t * 0.005 + sx) * 0.8, 0, Math.PI * 2); ctx.fill();
@@ -2639,42 +2781,33 @@
             ctx.beginPath(); ctx.arc(690, 46, 16, 0, Math.PI * 2); ctx.fill();
           } else if (activeMood === 'sunset') {
             const g = ctx.createLinearGradient(0, 0, 0, WORLD_HEIGHT);
-            g.addColorStop(0, 'rgba(255, 148, 82, 0.28)');
-            g.addColorStop(1, 'rgba(255, 206, 120, 0.12)');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, 760, WORLD_HEIGHT);
+            g.addColorStop(0, 'rgba(255, 148, 82, 0.28)'); g.addColorStop(1, 'rgba(255, 206, 120, 0.12)');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 760, WORLD_HEIGHT);
           } else if (activeMood === 'dawnAlert' || activeMood === 'springAlert') {
-            const pulseAlpha = 0.08 + Math.abs(Math.sin(t * 0.005)) * 0.12;
-            ctx.fillStyle = `rgba(228, 100, 100, ${pulseAlpha})`;
+            ctx.fillStyle = `rgba(228, 100, 100, ${0.08 + Math.abs(Math.sin(t * 0.005)) * 0.12})`;
             ctx.fillRect(0, 0, 760, WORLD_HEIGHT);
           }
 
-          // 飄落花瓣／季節落葉
-          const ptCol = getZoneTheme(mom.x).petal;
+          const ptCol = getZoneTheme(leader.x).petal;
           petals.forEach((p) => {
             p.x += p.vx; p.y += p.vy; p.rot += 0.03;
             if (p.x > 770) p.x = -10;
             if (p.y > WORLD_HEIGHT + 10) p.y = -10;
             ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-            ctx.fillStyle = ptCol;
-            ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = ptCol; ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2); ctx.fill();
             ctx.restore();
           });
 
           activeRafId = requestAnimationFrame(tick);
         }
 
-        // 啟動：若從結算單重溫單一關卡則直接進入該事件，否則開啟散步推進模式
-        if (immediateEventIdx !== null && EVENTS[immediateEventIdx]) {
-          triggerEvent(EVENTS[immediateEventIdx]);
-        } else {
-          showWalkBar();
-        }
+        if (immediateEventIdx !== null && EVENTS[immediateEventIdx]) triggerEvent(EVENTS[immediateEventIdx]);
+        else showWalkBar();
         activeRafId = requestAnimationFrame(tick);
       }
 
       /* ============================================================
-         9. 結算報告：通關診斷書（含 SVG 三角雷達圖＆錯題重溫）
+         11. 結算報告：通關診斷書（SVG 三角雷達圖＆錯題重溫）
          ============================================================ */
       function buildRadarSvg(baby, mom, partner) {
         const cx = 110, cy = 108, maxR = 70;
@@ -2688,16 +2821,7 @@
           const r = Math.max(0.12, v) * maxR;
           return `<circle cx="${(cx + r * Math.cos(angles[i])).toFixed(1)}" cy="${(cy + r * Math.sin(angles[i])).toFixed(1)}" r="4.5" fill="#458E54" stroke="#FFF" stroke-width="2"/>`;
         }).join('');
-        return `
-          <svg viewBox="0 0 220 205" width="206" height="192" aria-label="新手爸媽三維戰力雷達圖">
-            ${rings}${axes}
-            <polygon points="${dataPts}" fill="rgba(104, 184, 120, 0.34)" stroke="#458E54" stroke-width="2.5" stroke-linejoin="round"/>
-            ${dots}
-            <text x="110" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#458E54">🍼 胎兒安全 ${baby}</text>
-            <text x="180" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C96B4D">🌷 媽媽能量 ${mom}</text>
-            <text x="42" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4D80AB">🤝 隊友默契 ${partner}</text>
-          </svg>
-        `;
+        return `<svg viewBox="0 0 220 205" width="206" height="192">${rings}${axes}<polygon points="${dataPts}" fill="rgba(104,184,120,0.34)" stroke="#458E54" stroke-width="2.5" stroke-linejoin="round"/>${dots}<text x="110" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#D94545">❤️ 胎兒安全 ${baby}</text><text x="180" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#3B8ED4">💙 媽媽精力 ${mom}</text><text x="42" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8D55C4">💜 隊友默契 ${partner}</text></svg>`;
       }
 
       function renderReport() {
@@ -2706,10 +2830,10 @@
         const mistakeList = Object.values(state.mistakes);
 
         let rankTitle = '潛力無限實習爸媽';
-        let rankComment = '已經走完 40 週守護之旅！重溫下方標記的關鍵關卡，實戰更有底氣！';
+        let rankComment = '已經完成 LV.40 週守護旅程！點開下方需要複習的關卡再走一遍，實戰更有底氣！';
         if (avg >= 85 && baby >= 80 && partner >= 75) {
           rankTitle = '🏆 婦產科認證金牌神隊友';
-          rankComment = '太棒了！臨床判斷精準又懂得彼此同理與分工，寶寶在你們的守護下超幸福！';
+          rankComment = '太厲害了！不只臨床判斷精準，更懂得換位同理與分工護航，寶寶在你們的守護下一定超級幸福！';
         } else if (avg >= 70) {
           rankTitle = '🌟 冷靜應變安心爸媽';
           rankComment = '面對產檢與突發狀況都能穩住陣腳！再複習幾個紅燈細節就滿分囉！';
@@ -2730,16 +2854,16 @@
         mainEl.innerHTML = `
           <section class="stage-card">
             <div class="report-hero">
-              <div style="font-size:0.84rem;font-weight:800;color:var(--ink-sub);">🎉 40 週守護之旅通關診斷書</div>
+              <div style="font-size:0.84rem;font-weight:800;color:var(--ink-sub);">🎉 LV.40 週畢業｜通關診斷書（以 ${state.role === 'mom' ? '🌷 準媽媽' : '🤝 準爸爸'} 視角完成）</div>
               <div class="report-rank-badge">${rankTitle}</div>
               <p style="margin:6px auto 0;font-size:0.89rem;color:var(--ink-sub);max-width:480px;">${rankComment}</p>
               <div class="radar-wrap">
                 ${buildRadarSvg(baby, mom, partner)}
                 <div class="report-stat-list">
-                  <div class="report-stat-item"><div class="stat-header"><span>🍼 胎兒安全值</span><strong>${baby}/100</strong></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${baby}%;background:var(--ac-leaf);"></div></div></div>
-                  <div class="report-stat-item"><div class="stat-header"><span>🌷 媽媽能量值</span><strong>${mom}/100</strong></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${mom}%;background:var(--ac-peach);"></div></div></div>
-                  <div class="report-stat-item"><div class="stat-header"><span>🤝 神隊友默契</span><strong>${partner}/100</strong></div><div class="stat-bar-track"><div class="stat-bar-fill" style="width:${partner}%;background:var(--ac-sky);"></div></div></div>
-                  <div style="font-size:0.8rem;color:var(--ink-sub);text-align:center;">綜合評分：<strong>${avg} 分</strong> ｜ 圖鑑：<strong>${state.unlockedDex.length}/10</strong></div>
+                  <div class="report-stat-item"><div class="m-bar-head"><span>❤️ HP 胎兒安全</span><strong>${baby}/100</strong></div><div class="glossy-track"><div class="glossy-fill fill-hp" style="width:${baby}%"></div></div></div>
+                  <div class="report-stat-item"><div class="m-bar-head"><span>💙 MP 媽媽精力</span><strong>${mom}/100</strong></div><div class="glossy-track"><div class="glossy-fill fill-mp" style="width:${mom}%"></div></div></div>
+                  <div class="report-stat-item"><div class="m-bar-head"><span>💜 SP 隊友默契</span><strong>${partner}/100</strong></div><div class="glossy-track"><div class="glossy-fill fill-sp" style="width:${partner}%"></div></div></div>
+                  <div style="font-size:0.8rem;color:var(--ink-sub);text-align:center;">綜合評分：<strong>${avg} 分</strong> ｜ 關鍵紀念物：<strong>${state.keyItems.length}/${KEY_ITEMS.length}</strong></div>
                 </div>
               </div>
             </div>
@@ -2747,60 +2871,38 @@
             <div style="margin-bottom:14px;">${reviewHtml}</div>
             <div style="display:flex;flex-direction:column;gap:9px;">
               <button type="button" class="rpg-next-btn sage" id="btn-rep-book">📖 打開《孕期實戰手冊》總複習</button>
-              <button type="button" class="btn-secondary" id="btn-rep-walk">🏝️ 回到 40 週小島自由散步</button>
-              <button type="button" class="btn-secondary" id="btn-rep-restart">🔄 重新開始 40 週冒險</button>
+              <button type="button" class="btn-secondary" id="btn-rep-bag">🎒 回味背包裡的 40 週紀念道具</button>
+              <button type="button" class="btn-secondary" id="btn-rep-restart">🧪 換另一半視角重新挑戰 40 週！</button>
             </div>
           </section>
         `;
 
-        document.querySelectorAll('.mini-retry-btn').forEach((b) => {
-          b.addEventListener('click', () => {
-            playTone('click');
-            const idx = EVENTS.findIndex((e) => e.id === b.getAttribute('data-rid'));
-            if (idx >= 0) {
-              state.screen = 'play';
-              cleanupLoops();
-              updateHUD();
-              renderPlayWorld(idx, true);
-            }
-          });
-        });
-
+        document.querySelectorAll('.mini-retry-btn').forEach((b) => b.addEventListener('click', () => {
+          playTone('click');
+          const idx = EVENTS.findIndex((e) => e.id === b.getAttribute('data-rid'));
+          if (idx >= 0) { state.screen = 'play'; cleanupLoops(); updateHUD(); renderPlayWorld(idx, true); }
+        }));
         document.getElementById('btn-rep-book').addEventListener('click', () => { playTone('click'); openHandbook('sheets'); });
-        document.getElementById('btn-rep-walk').addEventListener('click', () => { playTone('click'); state.screen = 'play'; render(); });
+        document.getElementById('btn-rep-bag').addEventListener('click', () => { playTone('click'); openBag('key'); });
         document.getElementById('btn-rep-restart').addEventListener('click', () => {
-          playTone('fanfare');
-          SafeStorage.remove(STORAGE_KEY);
-          state = DEFAULT_STATE();
-          state.screen = 'play';
-          saveProgress();
-          render();
+          playTone('talk'); SafeStorage.remove(STORAGE_KEY); state = DEFAULT_STATE(); state.screen = 'prologue'; render();
         });
       }
 
       /* ============================================================
-         10. 「孕期實戰手冊」抽屜
+         12. 抽屜：孕期實戰手冊 ＋ 🎒 隨身背包
          ============================================================ */
       const handbookModal = document.getElementById('handbook-modal');
       const handbookBody = document.getElementById('handbook-body');
-      let currentTab = 'sheets';
+      let currentHTab = 'sheets';
 
       function openHandbook(tab) {
-        currentTab = tab || currentTab;
-        const dexIds = state.screen === 'cover'
-          ? ((loadSavedProgress() || {}).unlockedDex || state.unlockedDex)
-          : state.unlockedDex;
+        currentHTab = tab || currentHTab;
+        const dexIds = state.screen === 'cover' ? ((loadSavedProgress() || {}).unlockedDex || state.unlockedDex) : state.unlockedDex;
         document.getElementById('dex-tab-count').textContent = `${dexIds.length}/${EVENTS.length}`;
         handbookModal.classList.add('open');
-        document.querySelectorAll('.drawer-tab-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === currentTab));
-        renderHandbookBody(dexIds);
-      }
-
-      function closeHandbook() { handbookModal.classList.remove('open'); }
-
-      function renderHandbookBody(unlockedIds) {
-        const activeUnlocked = unlockedIds || state.unlockedDex;
-        if (currentTab === 'sheets') {
+        document.querySelectorAll('[data-htab]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-htab') === currentHTab));
+        if (currentHTab === 'sheets') {
           handbookBody.innerHTML = `
             <div class="cheat-card">
               <h4>🥗 速查表 1｜三階段營養素對照表</h4>
@@ -2837,19 +2939,78 @@
           `;
         } else {
           handbookBody.innerHTML = EVENTS.map((ev) => {
-            if (!activeUnlocked.includes(ev.id)) {
-              return `<div class="dex-card locked"><strong>🔒 關卡 ${ev.id}｜${ev.title}（${ev.weekLabel}）</strong><div style="font-size:0.82rem;margin-top:3px;">走過本週劇情後自動收錄林醫師筆記。</div></div>`;
-            }
+            if (!dexIds.includes(ev.id)) return `<div class="dex-card locked"><strong>🔒 關卡 ${ev.id}｜${ev.title}（${ev.weekLabel}）</strong><div style="font-size:0.82rem;margin-top:3px;">走過本週劇情後自動收錄林醫師筆記。</div></div>`;
             return `<div class="dex-card"><strong style="color:#235E2F;">👨‍⚕️ 關卡 ${ev.id}｜${ev.doctorTitle}（${ev.weekLabel}）</strong><div style="font-size:0.83rem;margin-top:4px;">${ev.doctorSpeech}</div></div>`;
           }).join('');
         }
       }
 
+      const bagModal = document.getElementById('bag-modal');
+      const bagBody = document.getElementById('bag-body');
+      let currentBTab = 'usable';
+
+      function openBag(tab) {
+        currentBTab = tab || currentBTab;
+        bagModal.classList.add('open');
+        document.querySelectorAll('[data-btab]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-btab') === currentBTab));
+        renderBagBody();
+      }
+
+      function renderBagBody() {
+        if (currentBTab === 'usable') {
+          bagBody.innerHTML = USABLE_ITEMS.map((it) => {
+            const qty = state.inventory[it.id] || 0;
+            return `
+              <div class="bag-item-card ${qty <= 0 ? 'locked' : ''}">
+                <div class="bag-item-left">
+                  <div class="bag-item-icon">${it.icon}</div>
+                  <div>
+                    <strong style="font-size:0.92rem;">${it.name}（持有 x${qty}）</strong>
+                    <div style="font-size:0.78rem;color:var(--ink-sub);">${it.desc}</div>
+                    <div style="font-size:0.76rem;font-weight:900;color:var(--ac-leaf-dark);margin-top:2px;">效果：${it.effectLabel}</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-use-item" data-use-id="${it.id}" ${qty <= 0 ? 'disabled' : ''}>${qty > 0 ? '立即使用' : '未持有'}</button>
+              </div>
+            `;
+          }).join('');
+          bagBody.querySelectorAll('[data-use-id]').forEach((b) => b.addEventListener('click', () => useBagItem(b.getAttribute('data-use-id'))));
+        } else {
+          bagBody.innerHTML = KEY_ITEMS.map((k) => {
+            const owned = state.keyItems.includes(k.id);
+            return `
+              <div class="bag-item-card ${owned ? '' : 'locked'}">
+                <div class="bag-item-left">
+                  <div class="bag-item-icon">${owned ? k.icon : '🔒'}</div>
+                  <div>
+                    <strong style="font-size:0.92rem;">${owned ? k.name : '尚未獲得的關鍵道具'}</strong>
+                    <div style="font-size:0.79rem;color:var(--ink-sub);">${owned ? k.desc : '解鎖條件：' + k.unlockHint}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      /* 全域按鈕綁定 */
       document.getElementById('btn-open-handbook').addEventListener('click', () => { playTone('click'); openHandbook('sheets'); });
-      document.getElementById('btn-close-handbook').addEventListener('click', () => { playTone('click'); closeHandbook(); });
-      handbookModal.addEventListener('click', (e) => { if (e.target === handbookModal) closeHandbook(); });
-      document.querySelectorAll('.drawer-tab-btn').forEach((b) => {
-        b.addEventListener('click', () => { playTone('click'); openHandbook(b.getAttribute('data-tab')); });
+      document.getElementById('btn-close-handbook').addEventListener('click', () => { playTone('click'); handbookModal.classList.remove('open'); });
+      handbookModal.addEventListener('click', (e) => { if (e.target === handbookModal) handbookModal.classList.remove('open'); });
+      document.querySelectorAll('[data-htab]').forEach((b) => b.addEventListener('click', () => { playTone('click'); openHandbook(b.getAttribute('data-htab')); }));
+
+      document.getElementById('btn-open-bag').addEventListener('click', () => { playTone('click'); openBag('usable'); });
+      document.getElementById('btn-close-bag').addEventListener('click', () => { playTone('click'); bagModal.classList.remove('open'); });
+      bagModal.addEventListener('click', (e) => { if (e.target === bagModal) bagModal.classList.remove('open'); });
+      document.querySelectorAll('[data-btab]').forEach((b) => b.addEventListener('click', () => { playTone('click'); openBag(b.getAttribute('data-btab')); }));
+
+      document.getElementById('btn-switch-role').addEventListener('click', () => {
+        playTone('talk');
+        state.role = state.role === 'mom' ? 'dad' : 'mom';
+        saveProgress();
+        updateHUD();
+        showToast(state.role === 'mom' ? '🌷 已切換為【準媽媽視角】領路！' : '🤝 已切換為【準爸爸神隊友視角】護航！');
+        if (canvasEffectHook) canvasEffectHook('roleSwitched');
       });
 
       const soundBtn = document.getElementById('btn-sound-toggle');
