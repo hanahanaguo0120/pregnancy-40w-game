@@ -1,0 +1,3504 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>孕期實戰錄：新手爸媽的 40 週守護戰</title>
+  <style>
+    /* ============================================================
+       手繪繪本風設計系統 (Warm Storybook Palette & Mobile-first RWD)
+       ============================================================ */
+    :root {
+      --bg-paper: #FFFDF7;
+      --bg-warm: #FAF3E6;
+      --bg-card: #FFFFFF;
+      --ink-main: #4A3B32;
+      --ink-sub: #7A675B;
+      --ink-muted: #A39286;
+      --border-soft: #E9DEC9;
+      --border-dashed: #D8C5A8;
+
+      --accent-peach: #F29B7E;
+      --accent-peach-dark: #D97A5C;
+      --accent-peach-soft: #FFF0EA;
+
+      --accent-sage: #6FAF8F;
+      --accent-sage-dark: #4E8C6D;
+      --accent-sage-soft: #EBF6F0;
+
+      --accent-butter: #EBB852;
+      --accent-butter-dark: #C48E27;
+      --accent-butter-soft: #FFF8E6;
+
+      --accent-rose: #E07A7A;
+      --accent-rose-dark: #C25858;
+      --accent-rose-soft: #FDEEEE;
+
+      --accent-sky: #7BAAD1;
+      --accent-sky-soft: #EEF5FB;
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 6px 20px rgba(96, 71, 51, 0.08), 0 2px 6px rgba(96, 71, 51, 0.04);
+      --shadow-float: 0 10px 28px rgba(96, 71, 51, 0.14);
+      --font-sans: "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      color: var(--ink-main);
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(232, 206, 173, 0.28) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(242, 155, 126, 0.14) 1.2px, var(--bg-paper) 1.2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    /* 主容器：流暢彈性高度，避免 Google Sites iframe 雙層捲軸 */
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px 36px;
+      position: relative;
+    }
+
+    /* ============================================================
+       頂部工具列與三維度動態儀表板 (HUD)
+       ============================================================ */
+    .hud-wrapper {
+      position: sticky;
+      top: 6px;
+      z-index: 40;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .hud-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-dashed);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 2px 5px rgba(96, 71, 51, 0.06);
+      color: var(--ink-main);
+    }
+
+    .icon-pill-btn:hover {
+      background: var(--accent-butter-soft);
+      border-color: var(--accent-butter);
+    }
+
+    .icon-pill-btn.handbook-btn {
+      background: var(--accent-peach-soft);
+      border-color: var(--accent-peach);
+      color: #8C442E;
+    }
+
+    .badge-count {
+      background: var(--accent-peach-dark);
+      color: #FFF;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .pulse-ring {
+      animation: pulseBadge 0.75s ease 2;
+    }
+
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgba(242, 155, 126, 0.25); }
+    }
+
+    /* 三維度數值條 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 6px 8px;
+      position: relative;
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 4px;
+      gap: 3px;
+    }
+
+    .stat-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-val {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-bar-track {
+      height: 7px;
+      background: #EFE7DA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stat-baby .stat-bar-fill { background: linear-gradient(90deg, #86C5A4, #599E7B); }
+    .stat-mom .stat-bar-fill { background: linear-gradient(90deg, #F5B095, #E47F5F); }
+    .stat-partner .stat-bar-fill { background: linear-gradient(90deg, #8ABCE2, #5F96C4); }
+
+    .stat-delta-float {
+      position: absolute;
+      top: -10px;
+      right: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      pointer-events: none;
+      animation: floatUpFade 1.4s ease forwards;
+      z-index: 10;
+    }
+
+    .stat-delta-float.pos {
+      background: var(--accent-sage);
+      color: #fff;
+    }
+
+    .stat-delta-float.neg {
+      background: var(--accent-rose);
+      color: #fff;
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+      20% { opacity: 1; transform: translateY(-2px) scale(1.05); }
+      80% { opacity: 1; transform: translateY(-10px) scale(1); }
+      100% { opacity: 0; transform: translateY(-18px) scale(0.95); }
+    }
+
+    /* 關卡總進度細條 */
+    .stage-progress-track {
+      margin-top: 8px;
+      height: 5px;
+      background: #EFE7DA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stage-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-peach), var(--accent-butter), var(--accent-sage));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    /* ============================================================
+       主舞台卡片與共用 UI 元件
+       ============================================================ */
+    .stage-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      animation: cardEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .tag-module-a { background: var(--accent-sage-soft); color: var(--accent-sage-dark); border: 1px solid #C8E4D5; }
+    .tag-module-b { background: var(--accent-peach-soft); color: #A65237; border: 1px solid #F7CFC0; }
+    .tag-module-c { background: var(--accent-rose-soft); color: var(--accent-rose-dark); border: 1px solid #F4C8C8; }
+    .tag-module-d { background: var(--accent-sky-soft); color: #3D6E96; border: 1px solid #C6DDF0; }
+    .tag-week { background: var(--bg-warm); color: var(--ink-sub); border: 1px solid var(--border-soft); }
+    .tag-boss { background: linear-gradient(135deg, #D95B5B, #E68A5C); color: #FFF; }
+
+    .stage-title {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      line-height: 1.35;
+      color: var(--ink-main);
+      font-weight: 900;
+    }
+
+    .stage-subtitle {
+      margin: 0 0 16px;
+      font-size: 0.94rem;
+      color: var(--ink-sub);
+    }
+
+    /* 主行動按鈕 */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, var(--accent-peach), var(--accent-peach-dark));
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 #BA6044, 0 6px 14px rgba(217, 122, 92, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #BA6044;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-warm);
+      border: 2px solid var(--border-dashed);
+      color: var(--ink-main);
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #F4E9D6;
+    }
+
+    .btn-sage {
+      background: linear-gradient(180deg, var(--accent-sage), var(--accent-sage-dark));
+      color: #fff;
+      box-shadow: 0 4px 0 #3C7257, 0 6px 14px rgba(78, 140, 109, 0.22);
+    }
+
+    /* ============================================================
+       開場封面畫面
+       ============================================================ */
+    .cover-card {
+      text-align: center;
+      padding: 26px 20px 24px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9EE 100%);
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--accent-butter-soft);
+      border: 1.5px dashed var(--accent-butter);
+      color: #8E6313;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .cover-art {
+      width: 180px;
+      height: 146px;
+      margin: 4px auto 10px;
+      display: block;
+    }
+
+    .cover-title {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      line-height: 1.3;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+
+    .cover-title span {
+      color: var(--accent-peach-dark);
+    }
+
+    .cover-desc {
+      font-size: 0.93rem;
+      color: var(--ink-sub);
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+
+    .feature-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .feature-pill {
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      color: var(--ink-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .feature-pill strong {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 1px;
+    }
+
+    .feature-pill span {
+      font-size: 0.76rem;
+      color: var(--ink-sub);
+      line-height: 1.4;
+    }
+
+    .cover-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .storage-note {
+      margin-top: 12px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       章節過場卡片
+       ============================================================ */
+    .chapter-intro-card {
+      text-align: center;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF1E2 100%);
+    }
+
+    .chapter-emblem {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #FFF;
+      border: 3px dashed var(--accent-peach);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chapter-kicker {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent-peach-dark);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .chapter-heading {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+
+    .chapter-milestone {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+    }
+
+    .chapter-brief {
+      font-size: 0.93rem;
+      color: var(--ink-sub);
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    /* ============================================================
+       模組 A：生活紅綠燈 & 產檢行事曆配對
+       ============================================================ */
+    .card-deck-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+    }
+
+    .dot-steps {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot-step {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #E8DEC9;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .dot-step.current { background: var(--accent-peach); transform: scale(1.25); }
+    .dot-step.ok { background: var(--accent-sage); }
+    .dot-step.wrong { background: var(--accent-rose); }
+
+    .flash-item-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E6 100%);
+      border: 2px dashed var(--border-dashed);
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      animation: popCard 0.3s ease;
+    }
+
+    @keyframes popCard {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .flash-emoji {
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .flash-name {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .flash-hint {
+      font-size: 0.84rem;
+      color: var(--ink-sub);
+    }
+
+    .traffic-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .traffic-btn {
+      padding: 13px 8px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .traffic-btn .t-icon { font-size: 1.35rem; }
+    .traffic-btn.green { background: var(--accent-sage-soft); border-color: #9ED0B6; color: #2D6B4D; }
+    .traffic-btn.yellow { background: var(--accent-butter-soft); border-color: #E7C26B; color: #8A5D10; }
+    .traffic-btn.red { background: var(--accent-rose-soft); border-color: #E7A4A4; color: #9F3838; }
+
+    .traffic-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(0.98);
+    }
+
+    /* 產檢配對區 */
+    .match-board {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .match-section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-sub);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .match-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .match-item-btn.selected {
+      border-color: var(--accent-peach-dark);
+      background: var(--accent-peach-soft);
+      box-shadow: 0 0 0 3px rgba(242, 155, 126, 0.22);
+    }
+
+    .match-item-btn.matched {
+      border-color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      color: #2B6247;
+    }
+
+    .match-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .week-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .week-slot-btn {
+      padding: 13px 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-warm);
+      border: 2px dashed var(--border-dashed);
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--ink-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .week-slot-btn:hover:not(:disabled) {
+      border-color: var(--accent-peach);
+      background: var(--accent-peach-soft);
+    }
+
+    .week-slot-btn.filled {
+      border-style: solid;
+      border-color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      color: #2D6B4D;
+    }
+
+    .week-slot-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.25;
+    }
+
+    /* ============================================================
+       模組 B：迷思攻防戰（RPG 對話分支）
+       ============================================================ */
+    .rpg-scene {
+      background: linear-gradient(180deg, #FFF8EC 0%, #FDF2E4 100%);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .rpg-dialogue-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .rpg-avatar {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #FFF;
+      border: 2px solid var(--border-dashed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 3px 8px rgba(96, 71, 51, 0.08);
+    }
+
+    .rpg-bubble {
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      border-radius: 4px 16px 16px 16px;
+      padding: 11px 14px;
+      position: relative;
+      flex: 1;
+    }
+
+    .rpg-speaker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-peach-dark);
+      margin-bottom: 3px;
+    }
+
+    .rpg-text {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink-main);
+      box-shadow: 0 2px 0 rgba(96, 71, 51, 0.05);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent-peach);
+      background: #FFF9F6;
+      transform: translateY(-1px);
+    }
+
+    .choice-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-dashed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--ink-sub);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .choice-btn.is-correct {
+      border-color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+    }
+    .choice-btn.is-correct .choice-letter {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #FFF;
+    }
+
+    .choice-btn.is-wrong {
+      border-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+    }
+    .choice-btn.is-wrong .choice-letter {
+      background: var(--accent-rose);
+      border-color: var(--accent-rose);
+      color: #FFF;
+    }
+
+    /* ============================================================
+       模組 C：臨床決策樹（多步驟急診判斷）
+       ============================================================ */
+    .tree-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--bg-warm);
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .tree-step-pill {
+      flex: 1;
+      text-align: center;
+      padding: 5px 8px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .tree-step-pill.active {
+      background: var(--accent-peach);
+      color: #FFF;
+      box-shadow: 0 2px 6px rgba(217, 122, 92, 0.25);
+    }
+
+    .tree-step-pill.done {
+      background: var(--accent-sage-soft);
+      color: var(--accent-sage-dark);
+      border: 1px solid #B8DEC9;
+    }
+
+    .clinical-box {
+      background: #FFF9F8;
+      border: 2px solid #F4D2D2;
+      border-left: 6px solid var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+      color: var(--ink-main);
+    }
+
+    .clinical-box.boss-alert {
+      background: linear-gradient(135deg, #FFF3F2 0%, #FFEAE6 100%);
+      border-color: var(--accent-rose);
+      animation: softAlert 1.8s ease-in-out infinite;
+    }
+
+    @keyframes softAlert {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(224, 122, 122, 0.25); }
+      50% { box-shadow: 0 0 0 6px rgba(224, 122, 122, 0.08); }
+    }
+
+    .step-question-title {
+      font-size: 1rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+      color: var(--ink-main);
+    }
+
+    /* ============================================================
+       模組 D：實戰模擬器（真假宮縮 & 待產包 10 秒收納）
+       ============================================================ */
+    .monitor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 580px) {
+      .monitor-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .monitor-card {
+      text-align: left;
+      background: #FFFDF9;
+      border: 2.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .monitor-card:hover:not(:disabled) {
+      border-color: var(--accent-sky);
+      background: var(--accent-sky-soft);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .monitor-card.is-correct {
+      border-color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+    }
+
+    .monitor-card.is-wrong {
+      border-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+    }
+
+    .monitor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .monitor-wave {
+      background: #2C3A47;
+      border-radius: 10px;
+      padding: 10px 8px 6px;
+      overflow: hidden;
+    }
+
+    .monitor-log-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--ink-main);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .monitor-log-list li {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .monitor-note {
+      font-size: 0.82rem;
+      color: var(--ink-sub);
+      background: var(--bg-warm);
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .red-warning-callout {
+      background: var(--accent-rose-soft);
+      border: 2px dashed var(--accent-rose);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      color: #8F2F2F;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    /* 待產包 10 秒收納挑戰 */
+    .pack-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-warm);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--accent-peach-dark);
+      background: #FFF;
+      border: 2px solid var(--accent-peach);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.urgent {
+      color: #FFF;
+      background: var(--accent-rose);
+      border-color: var(--accent-rose-dark);
+      animation: pulseBadge 0.6s infinite;
+    }
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .pack-item-btn {
+      background: #FFF;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 10px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      position: relative;
+    }
+
+    .pack-item-btn:hover:not(:disabled) {
+      border-color: var(--accent-peach);
+      background: #FFF9F5;
+    }
+
+    .pack-item-btn .pack-icon {
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+
+    .pack-item-btn.packed-ok {
+      border-color: var(--accent-sage);
+      background: var(--accent-sage-soft);
+      color: #275E43;
+    }
+
+    .pack-item-btn.packed-bad {
+      border-color: var(--accent-rose);
+      background: var(--accent-rose-soft);
+      color: #9A3333;
+      animation: shakeX 0.35s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* ============================================================
+       即時微回饋條 & 👨‍⚕️ 婦產科醫師診療室卡片
+       ============================================================ */
+    .feedback-banner {
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      animation: cardEnter 0.25s ease;
+    }
+
+    .feedback-banner.ok {
+      background: var(--accent-sage-soft);
+      border: 1.5px solid #A3D4BA;
+      color: #255D41;
+    }
+
+    .feedback-banner.warn {
+      background: var(--accent-butter-soft);
+      border: 1.5px solid #E8C773;
+      color: #7D540B;
+    }
+
+    .feedback-banner.bad {
+      background: var(--accent-rose-soft);
+      border: 1.5px solid #EAA9A9;
+      color: #913030;
+    }
+
+    .doctor-card {
+      margin-top: 16px;
+      background: linear-gradient(180deg, #F5FBF8 0%, #EBF6F0 100%);
+      border: 2px solid #A7D5BC;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      animation: cardEnter 0.35s ease;
+    }
+
+    .doctor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .doctor-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #255E42;
+    }
+
+    .collected-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #FFF;
+      color: var(--accent-sage-dark);
+      border: 1px solid #A7D5BC;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .doctor-body {
+      font-size: 0.91rem;
+      color: #344D40;
+      margin: 0 0 14px;
+      line-height: 1.65;
+    }
+
+    .doctor-body strong {
+      color: #1F4E37;
+    }
+
+    /* ============================================================
+       結算報告：通關診斷書
+       ============================================================ */
+    .report-hero {
+      text-align: center;
+      background: linear-gradient(180deg, #FFFDF8 0%, #FFF3E0 100%);
+      border: 2.5px dashed var(--accent-butter);
+      border-radius: var(--radius-lg);
+      padding: 20px 16px;
+      margin-bottom: 16px;
+    }
+
+    .report-rank-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #F29B7E, #EBB852);
+      color: #FFF;
+      font-size: 1.15rem;
+      font-weight: 900;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin: 8px 0;
+      box-shadow: 0 4px 12px rgba(242, 155, 126, 0.3);
+    }
+
+    .radar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 540px) {
+      .radar-wrap {
+        flex-direction: row;
+        justify-content: center;
+        gap: 22px;
+      }
+    }
+
+    .report-stat-list {
+      width: 100%;
+      max-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: left;
+    }
+
+    .report-stat-item {
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+
+    .review-section {
+      margin-top: 16px;
+      margin-bottom: 18px;
+    }
+
+    .review-card {
+      background: #FFF9F5;
+      border: 1.5px solid #F3CFC0;
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      margin-bottom: 9px;
+    }
+
+    .review-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .review-stage-name {
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: #8E3F29;
+    }
+
+    .mini-retry-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FFF;
+      border: 1.5px solid var(--accent-peach);
+      color: var(--accent-peach-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .mini-retry-btn:hover {
+      background: var(--accent-peach);
+      color: #FFF;
+    }
+
+    /* ============================================================
+       「孕期實戰手冊」抽屜 (Drawer Modal)
+       ============================================================ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 42, 31, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+      animation: fadeInBg 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .drawer-backdrop {
+        align-items: center;
+      }
+    }
+
+    @keyframes fadeInBg {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 660px;
+      max-height: 86vh;
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUpPanel 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUpPanel {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .drawer-header {
+      padding: 14px 16px;
+      background: var(--bg-warm);
+      border-bottom: 1.5px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .drawer-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFF;
+      border: 1.5px solid var(--border-soft);
+      font-size: 1.1rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px 14px 0;
+      background: var(--bg-paper);
+    }
+
+    .drawer-tab-btn {
+      padding: 9px 10px;
+      border-radius: 12px 12px 0 0;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink-sub);
+      background: #F3ECDF;
+      border: 1.5px solid var(--border-soft);
+      border-bottom: none;
+    }
+
+    .drawer-tab-btn.active {
+      background: #FFF;
+      color: var(--accent-peach-dark);
+      border-color: var(--border-dashed);
+    }
+
+    .drawer-body {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      background: #FFF;
+      border-top: 1.5px solid var(--border-soft);
+      flex: 1;
+    }
+
+    .cheat-sheet-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 13px;
+    }
+
+    .cheat-sheet-card h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--ink-main);
+    }
+
+    .cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .cheat-table th,
+    .cheat-table td {
+      border: 1px solid var(--border-soft);
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .cheat-table th {
+      background: var(--bg-warm);
+      font-weight: 800;
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .red-flag-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-main);
+    }
+
+    .red-flag-list li {
+      margin-bottom: 5px;
+    }
+
+    .dex-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      background: #F6FBF8;
+    }
+
+    .dex-card.locked {
+      background: #F7F4EE;
+      border-style: dashed;
+      color: var(--ink-muted);
+    }
+
+    .dex-title {
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: #255E42;
+    }
+
+    .dex-card.locked .dex-title {
+      color: var(--ink-muted);
+    }
+
+    .dex-text {
+      font-size: 0.84rem;
+      color: var(--ink-main);
+      margin: 0;
+    }
+
+    /* 小螢幕微調 */
+    @media (max-width: 420px) {
+      .app-shell { padding: 8px 10px 28px; }
+      .stage-card { padding: 16px 14px; }
+      .feature-pills { grid-template-columns: 1fr; }
+      .pack-grid { grid-template-columns: 1fr; }
+      .stat-header { font-size: 0.7rem; }
+      .stage-title { font-size: 1.18rem; }
+      .cover-title { font-size: 1.38rem; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部三維度動態儀表板 (HUD) -->
+    <header id="hud" class="hud-wrapper hidden" aria-label="孕期狀態儀表板">
+      <div class="hud-top-row">
+        <div class="hud-chapter-pill" id="hud-chapter-label">🌱 第一章｜第一孕期 (0~12週)</div>
+        <div class="hud-actions">
+          <button type="button" class="icon-pill-btn" id="btn-sound-toggle" title="切換音效">🔊 音效</button>
+          <button type="button" class="icon-pill-btn handbook-btn" id="btn-open-handbook">
+            📖 實戰手冊 <span class="badge-count" id="handbook-count">0/10</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box stat-baby" id="stat-box-baby">
+          <div class="stat-header">
+            <span class="stat-label">🍼 胎兒安全</span>
+            <span class="stat-val" id="val-baby">80</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-baby" style="width:80%"></div></div>
+        </div>
+        <div class="stat-box stat-mom" id="stat-box-mom">
+          <div class="stat-header">
+            <span class="stat-label">🌷 媽媽能量</span>
+            <span class="stat-val" id="val-mom">80</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-mom" style="width:80%"></div></div>
+        </div>
+        <div class="stat-box stat-partner" id="stat-box-partner">
+          <div class="stat-header">
+            <span class="stat-label">🤝 神隊友默契</span>
+            <span class="stat-val" id="val-partner">60</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill" id="bar-partner" style="width:60%"></div></div>
+        </div>
+      </div>
+
+      <div class="stage-progress-track" aria-label="關卡進度">
+        <div class="stage-progress-fill" id="stage-progress-fill" style="width:0%"></div>
+      </div>
+    </header>
+
+    <!-- 主互動舞台 -->
+    <main id="main-stage"></main>
+  </div>
+
+  <!-- 「孕期實戰手冊」抽屜 -->
+  <div id="handbook-modal" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="handbook-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 class="drawer-title" id="handbook-title">📖 孕期實戰手冊（速查表＆診療室圖鑑）</h3>
+        <button type="button" class="drawer-close-btn" id="btn-close-handbook" aria-label="關閉手冊">✕</button>
+      </div>
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab-btn active" data-tab="sheets">📋 三大臨床速查表</button>
+        <button type="button" class="drawer-tab-btn" data-tab="dex">👨‍⚕️ 診療室圖鑑 (<span id="dex-tab-count">0/10</span>)</button>
+      </div>
+      <div class="drawer-body" id="handbook-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. 安全存檔系統 (Google Sites iframe 沙盒保護 + 記憶體降級)
+         ============================================================ */
+      const STORAGE_KEY = 'pregnancy_40w_guard_v1';
+      const memoryFallback = {};
+      let usingMemoryOnly = false;
+
+      const SafeStorage = {
+        get(key) {
+          try {
+            if (window.localStorage) {
+              return window.localStorage.getItem(key);
+            }
+          } catch (err) {
+            usingMemoryOnly = true;
+          }
+          return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+        },
+        set(key, value) {
+          memoryFallback[key] = value;
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(key, value);
+              return true;
+            }
+          } catch (err) {
+            usingMemoryOnly = true;
+          }
+          return false;
+        },
+        remove(key) {
+          delete memoryFallback[key];
+          try {
+            if (window.localStorage) {
+              window.localStorage.removeItem(key);
+            }
+          } catch (err) {
+            usingMemoryOnly = true;
+          }
+        }
+      };
+
+      /* ============================================================
+         2. 溫和手繪風 Web Audio 合成音效 (無需外部音檔)
+         ============================================================ */
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function playTone(type) {
+        if (!soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          if (type === 'ok') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.26);
+          } else if (type === 'bad') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(280, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.18);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          } else if (type === 'fanfare') {
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, idx) => {
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = 'sine';
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              const t = now + idx * 0.08;
+              o.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.07, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+              o.start(t);
+              o.stop(t + 0.3);
+            });
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(440, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          }
+        } catch (e) {
+          // 忽略瀏覽器音效限制
+        }
+      }
+
+      /* ============================================================
+         3. 溫馨繪本風內嵌 SVG 插畫資源
+         ============================================================ */
+      const SVG_ART = {
+        cover: `
+          <svg class="cover-art" viewBox="0 0 220 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="110" cy="154" rx="84" ry="14" fill="#F4E7D3"/>
+            <circle cx="110" cy="82" r="64" fill="#FFF2E2" stroke="#F2C8A9" stroke-width="3" stroke-dasharray="6 5"/>
+            <!-- 暖陽與小星星 -->
+            <circle cx="176" cy="34" r="14" fill="#F6CE73"/>
+            <path d="M40 44L43 37L46 44L53 47L46 50L43 57L40 50L33 47L40 44Z" fill="#F29B7E"/>
+            <path d="M180 112L182 107L184 112L189 114L184 116L182 121L180 116L175 114L180 112Z" fill="#7FB69B"/>
+            <!-- 準爸爸 -->
+            <circle cx="78" cy="70" r="21" fill="#FCE1CE" stroke="#4A3B32" stroke-width="2.6"/>
+            <path d="M58 67C59 50 72 45 84 47C94 49 99 57 98 67C91 61 73 59 58 67Z" fill="#5D473B"/>
+            <circle cx="72" cy="71" r="2.2" fill="#4A3B32"/>
+            <circle cx="85" cy="71" r="2.2" fill="#4A3B32"/>
+            <path d="M74 79C77 82 81 82 84 79" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M54 146C55 114 66 96 79 96C92 96 102 114 103 146H54Z" fill="#7BAAD1" stroke="#4A3B32" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- 準媽媽 -->
+            <circle cx="136" cy="73" r="20" fill="#FCE1CE" stroke="#4A3B32" stroke-width="2.6"/>
+            <path d="M115 74C115 54 128 47 141 49C153 51 159 63 157 86C153 84 150 77 149 71C141 64 126 63 115 74Z" fill="#6E4E3E"/>
+            <circle cx="130" cy="74" r="2.2" fill="#4A3B32"/>
+            <circle cx="142" cy="74" r="2.2" fill="#4A3B32"/>
+            <circle cx="126" cy="79" r="3" fill="#F5A8A0" opacity="0.7"/>
+            <circle cx="146" cy="79" r="3" fill="#F5A8A0" opacity="0.7"/>
+            <path d="M132 81C135 84 138 84 141 81" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- 孕肚與愛心 -->
+            <path d="M112 146C110 118 119 98 136 98C153 98 164 117 161 146H112Z" fill="#F29B7E" stroke="#4A3B32" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="126" cy="127" r="16" fill="#F8B69F" stroke="#4A3B32" stroke-width="2.4"/>
+            <path d="M108 118C108 112 115 110 118 115C121 110 128 112 128 118C128 124 118 130 118 130C118 130 108 124 108 118Z" fill="#E06D6D" stroke="#FFF" stroke-width="1.8"/>
+          </svg>
+        `,
+        grandma: `
+          <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#FDF0E2"/>
+            <circle cx="32" cy="14" r="9" fill="#9E9792"/>
+            <circle cx="32" cy="35" r="16" fill="#FDE0CB" stroke="#4A3B32" stroke-width="2.2"/>
+            <path d="M16 32C17 20 26 17 32 17C38 17 47 20 48 32C42 26 22 26 16 32Z" fill="#B2ABA5"/>
+            <circle cx="26" cy="35" r="2.2" fill="#4A3B32"/>
+            <circle cx="38" cy="35" r="2.2" fill="#4A3B32"/>
+            <circle cx="26" cy="35" r="5" fill="none" stroke="#8C6E58" stroke-width="1.6"/>
+            <circle cx="38" cy="35" r="5" fill="none" stroke="#8C6E58" stroke-width="1.6"/>
+            <line x1="31" y1="35" x2="33" y2="35" stroke="#8C6E58" stroke-width="1.6"/>
+            <path d="M28 43C30 41 34 41 36 43" stroke="#4A3B32" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `,
+        momSad: `
+          <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#FDEEE8"/>
+            <circle cx="32" cy="35" r="16" fill="#FDE0CB" stroke="#4A3B32" stroke-width="2.2"/>
+            <path d="M15 36C15 21 24 15 33 16C43 17 50 24 49 41C45 36 44 29 42 27C35 24 22 25 15 36Z" fill="#6E4E3E"/>
+            <path d="M23 33L28 35" stroke="#4A3B32" stroke-width="2" stroke-linecap="round"/>
+            <path d="M41 33L36 35" stroke="#4A3B32" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="26" cy="37" r="2" fill="#4A3B32"/>
+            <circle cx="38" cy="37" r="2" fill="#4A3B32"/>
+            <path d="M28 45C31 42 33 42 36 45" stroke="#4A3B32" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `,
+        ch1: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#EBF6F0"/><path d="M40 58V34" stroke="#4E8C6D" stroke-width="4" stroke-linecap="round"/><path d="M40 42C28 42 22 33 24 24C34 24 40 31 40 42Z" fill="#7FB69B" stroke="#4A3B32" stroke-width="2.2"/><path d="M40 36C52 36 58 27 56 18C46 18 40 25 40 36Z" fill="#9FD0B6" stroke="#4A3B32" stroke-width="2.2"/></svg>`,
+        ch2: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#FFF6E0"/><circle cx="40" cy="42" r="20" fill="#F5C76B" stroke="#4A3B32" stroke-width="2.4"/><path d="M32 39C34 36 37 36 39 39" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/><path d="M42 39C44 36 47 36 49 39" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/><path d="M35 47C38 51 43 51 46 47" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/><path d="M40 22C42 16 48 14 52 17" stroke="#6FAF8F" stroke-width="3" stroke-linecap="round"/></svg>`,
+        ch3: `<svg viewBox="0 0 80 80" width="68" height="68" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#FDEEE8"/><path d="M22 48C22 32 32 22 40 22C48 22 58 32 58 48C58 55 50 60 40 60C30 60 22 55 22 48Z" fill="#F29B7E" stroke="#4A3B32" stroke-width="2.4"/><circle cx="40" cy="43" r="11" fill="#FCE1CE" stroke="#4A3B32" stroke-width="2"/><circle cx="36" cy="42" r="1.7" fill="#4A3B32"/><circle cx="44" cy="42" r="1.7" fill="#4A3B32"/><path d="M37 47C39 49 41 49 43 47" stroke="#4A3B32" stroke-width="1.8" stroke-linecap="round"/></svg>`
+      };
+
+      /* ============================================================
+         4. 完整 40 週關卡與婦產科知識資料庫（3 大篇章、10 關）
+         ============================================================ */
+      const CHAPTERS = {
+        1: {
+          id: 1,
+          shortLabel: '🌱 第一章｜第一孕期 (0～12 週)',
+          kicker: 'CHAPTER 1 · 0～12 週',
+          title: '穩固基地與迷思大考驗',
+          milestone: '🍋 寶寶成長里程碑：從一顆小種子長到檸檬大小',
+          brief: '懷孕初期是胎兒器官分化的黃金關鍵期，也是孕吐、情緒起伏與各種「傳統禁忌」蜂擁而至的時候。一起用科學知識守護最初的防線！',
+          art: SVG_ART.ch1
+        },
+        2: {
+          id: 2,
+          shortLabel: '🌼 第二章｜第二孕期 (13～28 週)',
+          kicker: 'CHAPTER 2 · 13～28 週',
+          title: '體能變化與產檢大魔王',
+          milestone: '🥭 寶寶成長里程碑：長到芒果～大茄子大小，開始感覺到胎動',
+          brief: '孕吐稍微緩解，但肚子逐漸隆起帶來腰痠、抽筋與身材焦慮，同時迎來高層次超音波與「喝糖水」等關鍵產檢。神隊友的支持將成為最大後盾！',
+          art: SVG_ART.ch2
+        },
+        3: {
+          id: 3,
+          shortLabel: '🎀 第三章｜第三孕期 (29～40 週)',
+          kicker: 'CHAPTER 3 · 29～40 週',
+          title: '衝刺期與產兆實戰',
+          milestone: '🍉 寶寶成長里程碑：長到小西瓜大小，隨時準備與爸媽見面',
+          brief: '進入倒數衝刺！學會數胎動、分辨真假宮縮、秒收待產包，並在關鍵時刻冷靜處置三大產兆，安全迎接新生命誕生！',
+          art: SVG_ART.ch3
+        }
+      };
+
+      const STAGES = [
+        /* ---------------- 第一章：0～12 週 ---------------- */
+        {
+          id: '1-1',
+          chapter: 1,
+          week: '懷孕 6 週',
+          module: 'A',
+          moduleLabel: '模組 A｜生活紅綠燈',
+          title: '孕早期「餐桌紅綠燈」',
+          subtitle: '依序出現 6 張日常飲食與用藥卡片，請快速分類為「安心綠燈」、「限量黃燈」或「危險紅燈」！',
+          type: 'traffic',
+          items: [
+            {
+              emoji: '🥬🍲',
+              name: '深綠色蔬菜＋豬肝湯（適量）',
+              hint: '孕早期餐桌常見補氣血組合',
+              answer: 'green',
+              explain: '富含葉酸與鐵質！葉酸能有效預防胎兒神經管缺陷（豬肝維生素A較高，適量攝取最安全）。'
+            },
+            {
+              emoji: '🍣🍳',
+              name: '生魚片與生蛋黃拌飯',
+              hint: '滑嫩可口的日式生食料理',
+              answer: 'red',
+              explain: '生食藏有李斯特菌、沙門氏菌與寄生蟲感染風險，孕期務必吃「全熟」食物！'
+            },
+            {
+              emoji: '☕🥛',
+              name: '拿鐵咖啡（一天 1 杯中杯）',
+              hint: '上班族媽媽提神的小確幸',
+              answer: 'yellow',
+              explain: '孕期並非完全不能碰咖啡，但每日咖啡因應控制在 200mg 以下（約 1 杯中杯拿鐵）。'
+            },
+            {
+              emoji: '💊🤧',
+              name: '藥局買的綜合感冒成藥',
+              hint: '流鼻水喉嚨痛，隨手買的成藥',
+              answer: 'red',
+              explain: '第一孕期是胎兒器官分化關鍵期，任何成藥或中藥都必須先經婦產科醫師評估再服用。'
+            },
+            {
+              emoji: '🍘💧',
+              name: '蘇打餅乾＋溫開水',
+              hint: '早上起床反胃時的小點心',
+              answer: 'green',
+              explain: '空腹容易讓胃酸逆流、孕吐惡化！少量多餐搭配乾糧能穩定血糖、舒緩不適。'
+            },
+            {
+              emoji: '🍲🍶',
+              name: '含酒精料理（如全酒燒酒雞）',
+              hint: '長輩說「煮沸酒精就揮發了」的進補湯',
+              answer: 'red',
+              explain: '酒精會直接通過胎盤影響胎兒腦部發育，且烹煮難以完全揮發，孕期酒精「沒有安全劑量」！'
+            }
+          ],
+          doctorTitle: '孕早期飲食與用藥安全原則',
+          doctorNote: '懷孕前 12 週是胚胎神經管與重要器官成形的關鍵期。記得掌握<strong>「補葉酸、避生食、零酒精、控咖啡因（&lt;200mg/天）、不自行服藥」</strong>五大原則；若孕吐嚴重，以「吃得下、少量多餐、避免空腹」為首要目標，不用勉強進補。'
+        },
+        {
+          id: '1-2',
+          chapter: 1,
+          week: '懷孕 8 週',
+          module: 'B',
+          moduleLabel: '模組 B｜迷思攻防戰',
+          title: '婆婆的「房間禁忌」',
+          subtitle: '面對長輩出於關心的傳統禁忌，你們會如何化解焦慮與家庭摩擦？',
+          type: 'rpg',
+          speaker: '關心的婆婆',
+          avatar: SVG_ART.grandma,
+          dialogue: '「哎呀！懷孕怎麼可以在房間拿剪刀剪毛線啦！老一輩說這樣會傷到『胎神』，家具也都不能動喔，快放下！」',
+          options: [
+            {
+              letter: 'A',
+              text: '直接回嘴：「媽，這都什麼年代了，根本沒科學根據，不要再迷信了！」',
+              isBest: false,
+              delta: { baby: 0, mom: -5, partner: -10 },
+              tone: 'bad',
+              outcome: '婆婆覺得好心被潑冷水，客廳氣氛瞬間降到冰點，媽媽心情也跟著煩躁起來。'
+            },
+            {
+              letter: 'B',
+              text: '準爸爸立刻微笑打圓場：「媽，謝謝您提醒我們要注意安全！其實產檢醫師說只要不搬重物、小心別剪到手，保持好心情最重要，剪刀這類工作以後就交給我來做吧！」',
+              isBest: true,
+              delta: { baby: 5, mom: 10, partner: 15 },
+              tone: 'ok',
+              outcome: '神隊友完美接球！既肯定長輩的關心、溫和傳遞醫囑，又主動承擔家務，婆婆放心笑開懷，媽媽覺得超有安全感！'
+            },
+            {
+              letter: 'C',
+              text: '媽媽默默放下剪刀乖乖照做，從此在房間什麼都不敢碰，每天緊張兮兮怕動到胎神。',
+              isBest: false,
+              delta: { baby: 0, mom: -15, partner: -5 },
+              tone: 'warn',
+              outcome: '雖然暫時沒有衝突，但媽媽陷入長期過度焦慮與壓抑，反而讓壓力荷爾蒙升高、睡不好覺。'
+            }
+          ],
+          doctorTitle: '破解「胎神禁忌」與早期流產迷思',
+          doctorNote: '懷孕早期的出血或自然流產，<strong>絕大多數源自胚胎本身的染色體異常（自然淘汰機制）</strong>，並不是拿剪刀、釘釘子或吃了一口不該吃的東西造成的。生活中只要<strong>避免搬提重物、避免過度勞累與外傷</strong>，保持心情放鬆才是最好的安胎藥！'
+        },
+        {
+          id: '1-3',
+          chapter: 1,
+          week: '懷孕 9 週',
+          module: 'C',
+          moduleLabel: '模組 C｜臨床決策樹',
+          title: '衛生紙上的咖啡色分泌物',
+          subtitle: '媽媽上完廁所突然發現衛生紙上有少量咖啡色分泌物，但目前沒有腹痛。請連續完成兩步臨床判斷！',
+          type: 'tree',
+          scenario: '📋 臨床情境：懷孕 9 週，如廁擦拭發現少量「咖啡色」分泌物，腹部無明顯疼痛，精神尚可。',
+          steps: [
+            {
+              label: '步驟 1｜第一時間觀察處置',
+              question: '此時最正確的第一步做法是什麼？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '立刻去公園快走運動，促進骨盆血液循環把舊血排乾淨。',
+                  isCorrect: false,
+                  delta: { baby: -15, mom: -10, partner: 0 },
+                  feedback: '危險！孕早期出血時劇烈走動會增加腹壓與子宮收縮風險，反而加重出血。'
+                },
+                {
+                  letter: 'B',
+                  text: '停止活動、臥床或坐下休息，先觀察血量是否變多或轉為鮮紅色，並記錄頻率。',
+                  isCorrect: true,
+                  delta: { baby: 5, mom: 5, partner: 5 },
+                  feedback: '正確！咖啡色多屬氧化後的微量舊血（如著床性出血），先停止勞動、靜臥觀察變化，並提早預約婦產科門診確認。'
+                },
+                {
+                  letter: 'C',
+                  text: '先自己吃一顆止痛藥預防肚子痛，什麼都不用管。',
+                  isCorrect: false,
+                  delta: { baby: -15, mom: -5, partner: 0 },
+                  feedback: '不可自行服用止痛藥！除了藥物安全問題，止痛藥也可能掩蓋子宮外孕等嚴重腹痛警訊。'
+                }
+              ]
+            },
+            {
+              label: '步驟 2｜急診紅燈分流判斷',
+              question: '休息觀察期間，若出現以下哪種情況，必須「立刻衝急診」而非等隔天門診？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '單側下腹劇烈疼痛、出血轉為大量鮮紅色（甚至有血塊），或伴隨嚴重頭暈、冒冷汗。',
+                  isCorrect: true,
+                  delta: { baby: 10, mom: 5, partner: 5 },
+                  feedback: '完全正確！這是「子宮外孕破裂」或「先兆性流產」的高危警訊，務必立刻前往急診！'
+                },
+                {
+                  letter: 'B',
+                  text: '分泌物逐漸減少，只是有點想睡覺、胃口不太好。',
+                  isCorrect: false,
+                  delta: { baby: -10, mom: -5, partner: 0 },
+                  feedback: '嗜睡與胃口改變多為正常早孕反應；真正需要立刻衝急診的是「單側劇痛、大量鮮血、頭暈冒冷汗」。'
+                },
+                {
+                  letter: 'C',
+                  text: '完全沒有再出血，但突然很想吃酸梅。',
+                  isCorrect: false,
+                  delta: { baby: -10, mom: 0, partner: 0 },
+                  feedback: '想吃酸梅只是口味變化喔！請務必牢記急診紅燈指標：大量鮮紅出血、單側劇烈腹痛與休克症狀（頭暈冷汗）。'
+                }
+              ]
+            }
+          ],
+          doctorTitle: '孕早期出血分級與急診紅燈',
+          doctorNote: '少量咖啡色分泌物多為陳舊血跡，先<strong>停止活動、多休息並安排門診超音波</strong>確認胚胎著床位置。但若出現<strong>「大量鮮紅色出血、伴隨血塊、單側下腹劇烈撕裂痛、頭暈發冷汗」</strong>，須高度警覺子宮外孕破裂或先兆性流產，應立即直衝急診！'
+        },
+
+        /* ---------------- 第二章：13～28 週 ---------------- */
+        {
+          id: '2-1',
+          chapter: 2,
+          week: '懷孕 22 週',
+          module: 'C',
+          moduleLabel: '模組 C｜臨床決策樹',
+          title: '半夜小腿抽筋＋營養補充',
+          subtitle: '凌晨三點，媽媽小腿突然劇烈抽筋痛醒！神隊友急救＋隔天營養補強兩步驟考驗。',
+          type: 'tree',
+          scenario: '📋 臨床情境：懷孕 22 週半夜，媽媽小腿肚像石頭一樣僵硬劇痛，痛到動彈不得！',
+          steps: [
+            {
+              label: '步驟 1｜床邊急救拉伸動作',
+              question: '準爸爸第一時間該怎麼幫媽媽正確拉伸舒緩？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '把媽媽的腳尖用力往下壓（繃直腳背），然後大力搥打小腿肚。',
+                  isCorrect: false,
+                  delta: { baby: 0, mom: -12, partner: -5 },
+                  feedback: '哎唷更痛了！繃直腳背會讓腓腸肌收縮更緊，大力搥打也可能造成肌肉拉傷。'
+                },
+                {
+                  letter: 'B',
+                  text: '讓腿伸直，溫柔地將腳板往「身體（膝蓋）方向勾起」拉長小腿肌，舒緩後再熱敷輕按。',
+                  isCorrect: true,
+                  delta: { baby: 0, mom: 10, partner: 10 },
+                  feedback: '神隊友滿分動作！腳板往身體方向勾起（背屈）能立即反向伸展痙攣的小腿肌，搭配熱敷可大幅舒緩。'
+                },
+                {
+                  letter: 'C',
+                  text: '拿冰塊直接敷在抽筋的小腿上，叫媽媽忍一下就好。',
+                  isCorrect: false,
+                  delta: { baby: 0, mom: -10, partner: -8 },
+                  feedback: '冰敷會讓血管與肌肉更收縮喔！抽筋時應以溫和伸展＋熱敷保暖為主。'
+                }
+              ]
+            },
+            {
+              label: '步驟 2｜鈣與鐵的正確補充法',
+              question: '隔天兩人想同時買「高劑量鈣片」跟「鐵劑」來補身體，怎麼吃吸收效果最好？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '早餐後把高劑量鈣片跟鐵劑一把吞，省事又不會忘記。',
+                  isCorrect: false,
+                  delta: { baby: -5, mom: -5, partner: 0 },
+                  feedback: '這樣會浪費營養喔！高劑量鈣與鐵在腸道會互相競爭吸收通道，同時吃會大幅降低鐵的吸收率。'
+                },
+                {
+                  letter: 'B',
+                  text: '鈣與鐵「錯開時間」補充（例如鐵劑飯後搭配維生素C吃、鈣片睡前吃幫助放鬆），且每日鈣建議約 1000mg。',
+                  isCorrect: true,
+                  delta: { baby: 5, mom: 8, partner: 5 },
+                  feedback: '太專業了！鈣鐵錯開至少 2 小時以上，睡前補鈣還能穩定神經、減少半夜抽筋！'
+                },
+                {
+                  letter: 'C',
+                  text: '為了怕抽筋，一天吃 3000mg 超高劑量鈣片，鐵質等生完再說。',
+                  isCorrect: false,
+                  delta: { baby: -5, mom: -8, partner: 0 },
+                  feedback: '過量補鈣反而會造成便祕或腎結石風險（每日建議約 1000mg 即可），且中後期胎兒血量需求大，鐵質也很重要。'
+                }
+              ]
+            }
+          ],
+          doctorTitle: '孕期小腿抽筋原理與鈣鐵黃金吃法',
+          doctorNote: '第二孕期後因胎兒骨骼發育需求增高、加上子宮壓迫下肢靜脈循環，容易發生夜間抽筋。急救口訣是<strong>「腿伸直、勾腳板、再熱敷」</strong>。日常每日建議攝取<strong>鈣約 1000mg</strong>，若同時補充<strong>鐵劑</strong>，務必與高劑量鈣片<strong>錯開時間</strong>，避免在腸道競爭同一吸收通道。'
+        },
+        {
+          id: '2-2',
+          chapter: 2,
+          week: '懷孕 16～28 週',
+          module: 'A',
+          moduleLabel: '模組 A｜產檢行事曆配對',
+          title: '產檢行事曆配對挑戰',
+          subtitle: '第二孕期有三大關鍵產檢！請先點選一個「產檢項目」，再點選對應的「最佳檢查週數區間」。',
+          type: 'match',
+          pairs: [
+            {
+              id: 'amnio',
+              name: '🧬 羊膜穿刺',
+              desc: '染色體檢查（依醫療需求或高齡建議）',
+              week: '16～18 週'
+            },
+            {
+              id: 'level2',
+              name: '🖥️ 高層次超音波',
+              desc: '從頭到腳細看胎兒器官結構發育',
+              week: '20～24 週'
+            },
+            {
+              id: 'gdm',
+              name: '🥤 妊娠糖尿病篩檢',
+              desc: '喝 75g 糖水抽血檢測血糖代謝',
+              week: '24～28 週'
+            }
+          ],
+          weekSlots: ['16～18 週', '20～24 週', '24～28 週'],
+          doctorTitle: '第二孕期三大產檢與喝糖水攻略',
+          doctorNote: '每一項產檢都有黃金時間窗：<strong>16～18 週</strong>羊水充足適合羊膜穿刺；<strong>20～24 週</strong>胎兒器官夠大且空間適中，最適合做高層次超音波；<strong>24～28 週</strong>胎盤抗胰島素荷爾蒙上升，需做妊娠糖尿病篩檢。提醒喝 75g 糖水前需<strong>空腹 8 小時</strong>，且<strong>前三日保持正常飲食</strong>即可，千萬不要前一天刻意節食或暴飲含糖飲料，以免影響診斷準確度！'
+        },
+        {
+          id: '2-3',
+          chapter: 2,
+          week: '懷孕 26 週',
+          module: 'B',
+          moduleLabel: '模組 B｜迷思攻防戰',
+          title: '伴侶的情緒雷區',
+          subtitle: '體重增加、腰痠背痛讓媽媽心情低落。準爸爸的一句話，決定今天是甜蜜升溫還是冷戰開打！',
+          type: 'rpg',
+          speaker: '懷孕 26 週的媽媽',
+          avatar: SVG_ART.momSad,
+          dialogue: '「唉…最近腰好痠、晚上都翻來覆去睡不好，剛剛照鏡子發現手臂跟臉都圓了一圈，覺得自己好醜喔…」',
+          options: [
+            {
+              letter: 'A',
+              text: '「孕婦本來就會變胖啊，不要想太多，每個媽媽都是這樣過來的啦！」',
+              isBest: false,
+              delta: { baby: 0, mom: -15, partner: -10 },
+              tone: 'bad',
+              outcome: '踩中大雷區！把不適講成「大家都這樣」會讓媽媽覺得自己的辛苦與脆弱被否定，默默轉身不說話了。'
+            },
+            {
+              letter: 'B',
+              text: '「我看妳最近腰真的很痠，承受兩個人的重量一定很辛苦！今天開始睡覺我幫妳把孕婦枕喬好、睡前幫妳按一下小腿，在我眼裡妳正在孕育我們的寶貝，超美的！」',
+              isBest: true,
+              delta: { baby: 5, mom: 15, partner: 20 },
+              tone: 'ok',
+              outcome: '滿分神隊友！「情緒同理＋具體行動」雙管齊下，媽媽的焦慮瞬間融化，夫妻默契值大幅飆升！'
+            },
+            {
+              letter: 'C',
+              text: '「那我們明天去買一台電子體重機天天量，只要胖超過標準就晚餐少吃一點！」',
+              isBest: false,
+              delta: { baby: -5, mom: -10, partner: -8 },
+              tone: 'warn',
+              outcome: '這反而大大加重了身材焦慮！孕期體重應依孕前 BMI 穩定增加，盲目節食會讓母嬰營養不足。'
+            }
+          ],
+          doctorTitle: '中後期身心照護：營養、睡姿與伴侶同理',
+          doctorNote: '孕期荷爾蒙波動加上身體負重，容易引發情緒低落與身材焦慮，伴侶的<strong>具體分工與情緒接住</strong>是最有效的解藥。營養上第二孕期起可補充<strong>鐵質與 DHA</strong>（助胎兒腦部與視網膜發育）；睡眠建議多採<strong>左側睡姿</strong>並善用孕婦枕，有助於減輕子宮壓迫下腔靜脈、增加子宮胎盤血流！'
+        },
+
+        /* ---------------- 第三章：29～40 週 ---------------- */
+        {
+          id: '3-1',
+          chapter: 3,
+          week: '懷孕 33 週',
+          module: 'C',
+          moduleLabel: '模組 C｜臨床決策樹',
+          title: '寶寶突然安靜下來了！',
+          subtitle: '媽媽發現從中午到晚上都沒感覺到明顯胎動，心裡有點慌。請做出正確的胎動監測決策！',
+          type: 'tree',
+          scenario: '📋 臨床情境：懷孕 33 週，傍晚時媽媽突然回想：「咦？今天中午過後好像都沒感覺到寶寶踢我耶…」',
+          steps: [
+            {
+              label: '步驟 1｜溫和喚醒測試',
+              question: '這時候應該先做什麼喚醒測試來確認胎動？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '用力拍打肚皮、左右搖晃肚子，把睡著的寶寶搖醒。',
+                  isCorrect: false,
+                  delta: { baby: -15, mom: -5, partner: 0 },
+                  feedback: '千萬不行！用力拍打或劇烈搖晃肚皮可能刺激子宮收縮，甚至對胎兒與胎盤造成危險。'
+                },
+                {
+                  letter: 'B',
+                  text: '先吃一點溫熱小點心或喝杯溫牛奶，採取「左側躺」姿勢在安靜環境專心數胎動。',
+                  isCorrect: true,
+                  delta: { baby: 8, mom: 5, partner: 5 },
+                  feedback: '正確！補充一點碳水或溫飲能提升血糖喚醒寶寶，左側躺則能讓胎盤血流更順暢，幫助專心感受胎動。'
+                },
+                {
+                  letter: 'C',
+                  text: '寶寶後期空間變小本來就不太動，直接去睡覺明天再看看就好。',
+                  isCorrect: false,
+                  delta: { baby: -20, mom: 0, partner: 0 },
+                  feedback: '危險迷思！後期寶寶活動幅度雖變小，但「胎動頻率不該明顯減少」，放著不管可能錯過胎兒窘迫黃金時間！'
+                }
+              ]
+            },
+            {
+              label: '步驟 2｜胎動就醫標準線',
+              question: '專心數胎動後，若出現哪種結果就必須立刻前往醫院裝胎心音監測器？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '2 小時內胎動少於 10 次（或感覺胎動比平常減少一半以上）。',
+                  isCorrect: true,
+                  delta: { baby: 10, mom: 5, partner: 5 },
+                  feedback: '精準判斷！2 小時內未滿 10 次或胎動驟減一半，不要猶豫，立刻到產房或急診測胎心音最安心！'
+                },
+                {
+                  letter: 'B',
+                  text: '等滿 24 小時完全沒動再去掛門診就好。',
+                  isCorrect: false,
+                  delta: { baby: -25, mom: -5, partner: 0 },
+                  feedback: '太晚了！胎動減少是胎兒發出的求救訊號，絕不能拖到 24 小時，2 小時不足 10 次就該立即就醫。'
+                },
+                {
+                  letter: 'C',
+                  text: '每 10 分鐘動 3 次，踢得很有節奏。',
+                  isCorrect: false,
+                  delta: { baby: -5, mom: 0, partner: 0 },
+                  feedback: '這代表寶寶活力滿滿喔！真正要立刻就醫的是「2 小時內少於 10 次」或比平常減少一半以上。'
+                }
+              ]
+            }
+          ],
+          doctorTitle: '孕晚期數胎動黃金法則',
+          doctorNote: '胎動是寶寶在肚子裡最直接的「報平安訊息」。建議 28 週後養成每天固定時段（如飯後）數胎動的習慣：<strong>進食後左側躺，2 小時內應至少有 10 次明顯胎動</strong>。若未達標準或感覺胎動比平常少了一半以上，切勿等待，應立即赴院接受胎心音監測（NST）評估！'
+        },
+        {
+          id: '3-2',
+          chapter: 3,
+          week: '懷孕 37 週',
+          module: 'D',
+          moduleLabel: '模組 D｜實戰模擬器',
+          title: '真陣痛 vs. 假性宮縮判讀器',
+          subtitle: '晚上 9 點起肚子一陣一陣發緊！請仔細判讀下方兩組宮縮紀錄，點選出「現在必須出發去醫院的真陣痛紀錄」！',
+          type: 'contraction',
+          records: [
+            {
+              id: 'A',
+              title: '紀錄 A',
+              badge: '模擬紀錄組 #1',
+              isTrueLabor: false,
+              waveSvg: `<svg viewBox="0 0 240 54" width="100%" height="54" aria-hidden="true">
+                <line x1="0" y1="44" x2="240" y2="44" stroke="#475D70" stroke-width="1" stroke-dasharray="3 3"/>
+                <path d="M0 44 L20 44 Q28 24 36 44 L105 44 Q112 30 119 44 L200 44 Q206 34 212 44 L240 44" fill="none" stroke="#F4CE74" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>`,
+              logs: [
+                { time: '21:00', detail: '微硬 20 秒（間隔不定）' },
+                { time: '21:25', detail: '微硬 15 秒（間隔 25 分）' },
+                { time: '22:10', detail: '微硬 15 秒（間隔 45 分）' }
+              ],
+              note: '💧 狀態：喝杯溫水、換姿勢躺下休息後，肚子就不硬了。'
+            },
+            {
+              id: 'B',
+              title: '紀錄 B',
+              badge: '模擬紀錄組 #2',
+              isTrueLabor: true,
+              waveSvg: `<svg viewBox="0 0 240 54" width="100%" height="54" aria-hidden="true">
+                <line x1="0" y1="44" x2="240" y2="44" stroke="#475D70" stroke-width="1" stroke-dasharray="3 3"/>
+                <path d="M0 44 L12 44 Q24 14 36 44 L66 44 Q78 10 90 44 L120 44 Q132 8 144 44 L174 44 Q186 6 198 44 L240 44" fill="none" stroke="#FF8A80" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>`,
+              logs: [
+                { time: '21:00', detail: '宮縮 40 秒（強度 ★★☆）' },
+                { time: '21:05', detail: '宮縮 40 秒（間隔 5 分）' },
+                { time: '21:10', detail: '宮縮 42 秒（間隔 5 分 ★★★）' },
+                { time: '21:15', detail: '宮縮 45 秒（越來越痛）' }
+              ],
+              note: '⚡ 狀態：換姿勢、走動或臥床休息皆無法緩解，且強度逐漸增強！'
+            }
+          ],
+          redWarning: '🚨 紅燈加碼提醒：如果肚子不是一陣一陣痛，而是「持續像木板一樣硬＋劇烈疼痛＋伴隨陰道出血」，須高度懷疑「胎盤早期剝離」，請立刻衝急診！',
+          doctorTitle: '真假宮縮辨別與入院黃金時機',
+          doctorNote: '<strong>假性宮縮（紀錄 A）</strong>間隔不規則、強度不增、休息或補水後會緩解。<strong>真陣痛（紀錄 B）</strong>則是頻率越來越密、持續時間越來越長（約 40～60 秒）、痛感遞增且無法靠休息緩解。入院標準：<strong>初產婦每 5 分鐘一次規律陣痛、經產婦每 10 分鐘一次</strong>即可前往醫院待產！'
+        },
+        {
+          id: '3-3',
+          chapter: 3,
+          week: '懷孕 38 週',
+          module: 'D',
+          moduleLabel: '模組 D｜實戰模擬器',
+          title: '待產包 10 秒收納挑戰',
+          subtitle: '預產期逼近！請按下開始（或直接點選），在 10 秒內從 8 樣物品中精準挑出 5 個真正的待產包必備品！',
+          type: 'pack',
+          timeLimit: 10,
+          requiredCount: 5,
+          items: [
+            { id: 'docs', icon: '📘🪪', name: '媽媽手冊＋雙方身分證＋健保卡', required: true, reason: '入院辦理手續與核對產檢紀錄，最重要必帶！' },
+            { id: 'pads', icon: '🩹', name: '產褥墊／夜用型衛生棉', required: true, reason: '產後惡露量多，必備高吸收力產褥墊。' },
+            { id: 'beauty', icon: '💄✨', name: '全身美白保養禮盒', required: false, reason: '醫院待產以清潔與休養為主，繁複保養禮盒非必備，先留在家裡吧！' },
+            { id: 'sheet', icon: '🛏️', name: '看護墊（產墊）', required: true, reason: '墊在病床上防破水、內診或惡露沾濕床單，必備！' },
+            { id: 'corset', icon: '⏳', name: '緊身塑身衣', required: false, reason: '剛生產完子宮尚在收縮且可能有會陰/剖腹傷口，不適合立刻穿緊身塑身衣！' },
+            { id: 'undies', icon: '🩲', name: '免洗內褲（多件）', required: true, reason: '住院期間惡露頻繁更換，免洗內褲省去清洗煩惱。' },
+            { id: 'dryer', icon: '💇‍♀️', name: '吹風機與大堆化妝品', required: false, reason: '待產包以輕便好拿為主，多數醫院或家中可先簡化，不需要整套化妝箱。' },
+            { id: 'swaddle', icon: '👶🧣', name: '新生兒包巾與紗布衣', required: true, reason: '寶寶出院回家時保暖穿戴必備！' }
+          ],
+          doctorTitle: '聰明待產包準備心法（36 週前備妥）',
+          doctorNote: '建議在懷孕 <strong>36 週前</strong>就將待產包整理好並放在玄關明顯處，記得跟準爸爸一起核對擺放位置（不然進產房時爸爸會找不到東西！）。第一優先永遠是<strong>證件與媽媽手冊</strong>，再來是惡露衛生用品（看護墊、產褥墊、免洗內褲）與寶寶出院衣物。'
+        },
+        {
+          id: '3-4',
+          chapter: 3,
+          week: '懷孕 38 週半',
+          module: 'C',
+          moduleLabel: '終極 BOSS 關｜模組 C',
+          isBoss: true,
+          title: '三大產兆緊急處置！',
+          subtitle: '清晨醒來突然發生突發產兆！請冷靜運用 40 週所學，完成最後的兩步緊急實戰判斷！',
+          type: 'tree',
+          scenario: '🚨 緊急情境：38 週半，早上剛起床站起來，突然感覺一股溫熱、清澈的液體「不受控制地流出來」（不是尿尿，墊了衛生棉馬上就濕透）！',
+          steps: [
+            {
+              label: 'BOSS 步驟 1｜產兆精準辨識',
+              question: '這屬於哪一種產兆，緊急優先級為何？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '只是懷孕後期漏尿，換條褲子繼續在家等陣痛就好。',
+                  isCorrect: false,
+                  delta: { baby: -20, mom: -10, partner: 0 },
+                  feedback: '警訊誤判！無法控制且持續湧出的溫熱液體高度懷疑是破水，拖延會大幅增加子宮內感染與臍帶脫垂風險！'
+                },
+                {
+                  letter: 'B',
+                  text: '這是「高位／低位破水」，屬於最高優先級的產兆，無論有沒有陣痛都必須立刻就醫！',
+                  isCorrect: true,
+                  delta: { baby: 10, mom: 5, partner: 5 },
+                  feedback: '冷靜且精準！羊膜破裂後胎兒失去無菌保護屏障，無論是否開始陣痛都必須儘速就醫。'
+                },
+                {
+                  letter: 'C',
+                  text: '這是「落紅」，通常要再等 3 天才會生，先預約下週門診。',
+                  isCorrect: false,
+                  delta: { baby: -18, mom: -5, partner: 0 },
+                  feedback: '落紅是黏稠帶血絲的分泌物；不受控制的大量溫熱水狀液體是「破水」，屬於最高優先級急症！'
+                }
+              ]
+            },
+            {
+              label: 'BOSS 步驟 2｜黃金急救處置流程',
+              question: '確定疑似破水後，接下來哪一個連續處置流程才是 100% 正確的？',
+              options: [
+                {
+                  letter: 'A',
+                  text: '先去浴室洗個熱水澡洗頭（因為坐月子不能洗） → 慢慢吃完早餐 → 走路去醫院。',
+                  isCorrect: false,
+                  delta: { baby: -20, mom: -10, partner: -5 },
+                  feedback: '千萬不可洗澡或盆浴！破水後洗澡容易讓細菌逆行進入子宮引發嚴重感染，站立走動也會加速羊水流失。'
+                },
+                {
+                  letter: 'B',
+                  text: '立刻墊上乾淨衛生棉／看護墊 → 減少站立走動（平躺或側臥、微墊高臀部） → 不洗澡 → 帶齊證件與待產包直衝醫院！',
+                  isCorrect: true,
+                  delta: { baby: 15, mom: 10, partner: 15 },
+                  feedback: '完美通關！減少羊水持續流出、避免感染並第一時間由專業產科團隊接手，恭喜你們成功守護寶寶 40 週！'
+                },
+                {
+                  letter: 'C',
+                  text: '用衛生紙塞住陰道防止羊水流光，然後在家等到 5 分鐘陣痛一次再出發。',
+                  isCorrect: false,
+                  delta: { baby: -20, mom: -10, partner: 0 },
+                  feedback: '絕對禁止塞入任何異物（衛生紙或棉條），這會把細菌直接帶入產道，請墊乾淨衛生棉並立即就醫！'
+                }
+              ]
+            }
+          ],
+          doctorTitle: '三大產兆總結與子癲前症紅燈警訊',
+          doctorNote: '恭喜完成 40 週守護戰！最後總複習三大產兆：<br>1️⃣ <strong>破水</strong>（最高優先）：立刻墊衛生棉、平躺減少走動、不洗澡、立即就醫防感染。<br>2️⃣ <strong>規律陣痛</strong>：初產婦每 5 分鐘、經產婦每 10 分鐘規律收縮且漸強時入院。<br>3️⃣ <strong>落紅</strong>：微量黏液血絲可先觀察，若呈<strong>大量鮮紅出血</strong>立即急診。<br>⚠️ 同時牢記<strong>子癲前症紅燈</strong>：血壓飆高（&ge;140/90）、劇烈頭痛、視力模糊、右上腹痛，出現任何一項請即刻就醫！'
+        }
+      ];
+
+      /* ============================================================
+         5. 遊戲狀態管理
+         ============================================================ */
+      const DEFAULT_STATE = () => ({
+        screen: 'cover', // 'cover' | 'chapter' | 'stage' | 'report'
+        stageIndex: 0,
+        shownChapters: {},
+        stats: { baby: 80, mom: 80, partner: 60 },
+        unlockedDex: [], // stage IDs
+        mistakes: {}, // { stageId: { stageId, title, week, summary } }
+        completed: false,
+        retryFromReport: false
+      });
+
+      let state = DEFAULT_STATE();
+      let activeTimerId = null;
+
+      function clampStat(v) {
+        return Math.max(0, Math.min(100, Math.round(v)));
+      }
+
+      function saveProgress() {
+        const payload = {
+          stageIndex: state.stageIndex,
+          shownChapters: state.shownChapters,
+          stats: state.stats,
+          unlockedDex: state.unlockedDex,
+          mistakes: state.mistakes,
+          completed: state.completed
+        };
+        SafeStorage.set(STORAGE_KEY, JSON.stringify(payload));
+      }
+
+      function loadSavedProgress() {
+        const raw = SafeStorage.get(STORAGE_KEY);
+        if (!raw) return null;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.stageIndex === 'number' && parsed.stats) {
+            return parsed;
+          }
+        } catch (e) {
+          return null;
+        }
+        return null;
+      }
+
+      function clearClearTimer() {
+        if (activeTimerId !== null) {
+          clearInterval(activeTimerId);
+          activeTimerId = null;
+        }
+      }
+
+      function recordMistake(stage, detailNote) {
+        if (!state.mistakes[stage.id]) {
+          state.mistakes[stage.id] = {
+            stageId: stage.id,
+            title: stage.title,
+            week: stage.week,
+            notes: []
+          };
+        }
+        if (detailNote && !state.mistakes[stage.id].notes.includes(detailNote)) {
+          state.mistakes[stage.id].notes.push(detailNote);
+        }
+      }
+
+      function unlockDoctorNote(stageId) {
+        if (!state.unlockedDex.includes(stageId)) {
+          state.unlockedDex.push(stageId);
+          const btn = document.getElementById('btn-open-handbook');
+          if (btn) {
+            btn.classList.remove('pulse-ring');
+            void btn.offsetWidth;
+            btn.classList.add('pulse-ring');
+          }
+        }
+        updateHUD();
+        saveProgress();
+      }
+
+      function applyDelta(delta) {
+        if (!delta) return;
+        const keys = ['baby', 'mom', 'partner'];
+        keys.forEach((k) => {
+          const d = delta[k] || 0;
+          if (d !== 0) {
+            state.stats[k] = clampStat(state.stats[k] + d);
+            spawnStatFloat(k, d);
+          }
+        });
+        updateHUD();
+        saveProgress();
+      }
+
+      function spawnStatFloat(statKey, amount) {
+        const box = document.getElementById(`stat-box-${statKey}`);
+        if (!box) return;
+        const el = document.createElement('span');
+        el.className = `stat-delta-float ${amount > 0 ? 'pos' : 'neg'}`;
+        el.textContent = amount > 0 ? `+${amount}` : `${amount}`;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+
+      /* ============================================================
+         6. HUD 與畫面渲染引擎
+         ============================================================ */
+      const hudEl = document.getElementById('hud');
+      const mainEl = document.getElementById('main-stage');
+
+      function updateHUD() {
+        const showHud = state.screen !== 'cover';
+        hudEl.classList.toggle('hidden', !showHud);
+        if (!showHud) return;
+
+        const currentStage = STAGES[Math.min(state.stageIndex, STAGES.length - 1)];
+        const chapterInfo = CHAPTERS[currentStage.chapter];
+        const chapterLabel = document.getElementById('hud-chapter-label');
+        if (state.screen === 'report') {
+          chapterLabel.textContent = '🎉 40 週順利畢業｜新手爸媽診斷書';
+        } else {
+          chapterLabel.textContent = `${chapterInfo.shortLabel} · 第 ${state.stageIndex + 1}/10 關`;
+        }
+
+        ['baby', 'mom', 'partner'].forEach((k) => {
+          const v = state.stats[k];
+          document.getElementById(`val-${k}`).textContent = v;
+          document.getElementById(`bar-${k}`).style.width = `${v}%`;
+        });
+
+        const pct = state.screen === 'report' ? 100 : Math.round((state.stageIndex / STAGES.length) * 100);
+        document.getElementById('stage-progress-fill').style.width = `${pct}%`;
+
+        const dexCountStr = `${state.unlockedDex.length}/${STAGES.length}`;
+        document.getElementById('handbook-count').textContent = dexCountStr;
+        document.getElementById('dex-tab-count').textContent = dexCountStr;
+      }
+
+      function scrollToTopSmooth() {
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function render() {
+        clearClearTimer();
+        updateHUD();
+
+        if (state.screen === 'cover') {
+          renderCover();
+        } else if (state.screen === 'chapter') {
+          renderChapterIntro();
+        } else if (state.screen === 'stage') {
+          renderCurrentStage();
+        } else if (state.screen === 'report') {
+          renderReport();
+        }
+      }
+
+      /* ---------------- 畫面 A：開場封面 ---------------- */
+      function renderCover() {
+        const saved = loadSavedProgress();
+        const hasResume = saved && (saved.stageIndex > 0 || saved.unlockedDex.length > 0 || saved.completed);
+
+        mainEl.innerHTML = `
+          <section class="stage-card cover-card">
+            <div class="cover-badge">🩺 婦產科醫師 × 遊戲設計師共同規劃</div>
+            ${SVG_ART.cover}
+            <h1 class="cover-title">孕期實戰錄<br><span>新手爸媽的 40 週守護戰</span></h1>
+            <p class="cover-desc">
+              打破死背選擇題！從 0 到 40 週，透過四大互動實戰模組、三維度身心默契儀表板，陪你們用科學與溫柔迎接新生命。
+            </p>
+
+            <div class="feature-pills">
+              <div class="feature-pill">
+                <span>🚦</span>
+                <div><strong>生活紅綠燈＆產檢配對</strong><span>餐桌飲食安全、產檢週數一眼掌握</span></div>
+              </div>
+              <div class="feature-pill">
+                <span>💬</span>
+                <div><strong>迷思攻防戰 RPG</strong><span>高情商化解長輩禁忌與情緒雷區</span></div>
+              </div>
+              <div class="feature-pill">
+                <span>🏥</span>
+                <div><strong>臨床決策樹</strong><span>兩步驟練就出血、抽筋、胎動應變力</span></div>
+              </div>
+              <div class="feature-pill">
+                <span>⏱️</span>
+                <div><strong>產兆實戰模擬器</strong><span>真假宮縮判讀＋待產包 10 秒收納</span></div>
+              </div>
+            </div>
+
+            <div class="cover-btn-stack">
+              ${hasResume ? `
+                <button type="button" class="btn-primary btn-sage" id="btn-resume-game">
+                  ✨ 繼續上次的守護戰（已解鎖 ${saved.unlockedDex.length}/10 圖鑑）
+                </button>
+              ` : ''}
+              <button type="button" class="btn-primary" id="btn-start-new">
+                🚀 ${hasResume ? '重新開始 40 週新冒險' : '開始 40 週孕期守護戰'}
+              </button>
+              <button type="button" class="btn-secondary" id="btn-cover-handbook">
+                📖 先翻閱《孕期實戰手冊》速查表
+              </button>
+            </div>
+            <p class="storage-note">
+              ${usingMemoryOnly ? '目前於沙盒預覽模式執行（進度將暫存於本次分頁記憶體中）' : '進度與圖鑑將自動安全存檔，手機與電腦皆可順暢遊玩'}
+            </p>
+          </section>
+        `;
+
+        const resumeBtn = document.getElementById('btn-resume-game');
+        if (resumeBtn) {
+          resumeBtn.addEventListener('click', () => {
+            playTone('click');
+            state = Object.assign(DEFAULT_STATE(), saved);
+            state.retryFromReport = false;
+            state.screen = state.completed ? 'report' : 'stage';
+            render();
+            scrollToTopSmooth();
+          });
+        }
+
+        document.getElementById('btn-start-new').addEventListener('click', () => {
+          playTone('fanfare');
+          SafeStorage.remove(STORAGE_KEY);
+          state = DEFAULT_STATE();
+          state.screen = 'chapter';
+          saveProgress();
+          render();
+          scrollToTopSmooth();
+        });
+
+        document.getElementById('btn-cover-handbook').addEventListener('click', () => {
+          playTone('click');
+          openHandbook('sheets');
+        });
+      }
+
+      /* ---------------- 畫面 B：章節過場頁 ---------------- */
+      function renderChapterIntro() {
+        const stage = STAGES[state.stageIndex];
+        const ch = CHAPTERS[stage.chapter];
+        state.shownChapters[ch.id] = true;
+        saveProgress();
+
+        mainEl.innerHTML = `
+          <section class="stage-card chapter-intro-card">
+            <div class="chapter-emblem">${ch.art}</div>
+            <div class="chapter-kicker">${ch.kicker}</div>
+            <h2 class="chapter-heading">${ch.title}</h2>
+            <div class="chapter-milestone">${ch.milestone}</div>
+            <p class="chapter-brief">${ch.brief}</p>
+            <div style="max-width:340px;margin:0 auto;">
+              <button type="button" class="btn-primary" id="btn-enter-chapter">
+                🌟 進入本章第 1 關
+              </button>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('btn-enter-chapter').addEventListener('click', () => {
+          playTone('click');
+          state.screen = 'stage';
+          render();
+          scrollToTopSmooth();
+        });
+      }
+
+      /* ---------------- 畫面 C：分派至四大玩法模組 ---------------- */
+      function renderCurrentStage() {
+        const stage = STAGES[state.stageIndex];
+        const modClass = stage.isBoss
+          ? 'tag-boss'
+          : stage.module === 'A'
+            ? 'tag-module-a'
+            : stage.module === 'B'
+              ? 'tag-module-b'
+              : stage.module === 'C'
+                ? 'tag-module-c'
+                : 'tag-module-d';
+
+        mainEl.innerHTML = `
+          <section class="stage-card">
+            <div class="tag-row">
+              <span class="tag-pill ${modClass}">${stage.moduleLabel}</span>
+              <span class="tag-pill tag-week">📅 ${stage.week}</span>
+              <span class="tag-pill tag-week">關卡 ${stage.id}</span>
+            </div>
+            <h2 class="stage-title">${stage.title}</h2>
+            <p class="stage-subtitle">${stage.subtitle}</p>
+            <div id="stage-interactive-area"></div>
+            <div id="stage-doctor-slot"></div>
+          </section>
+        `;
+
+        const container = document.getElementById('stage-interactive-area');
+
+        if (stage.type === 'traffic') {
+          mountTrafficModule(stage, container);
+        } else if (stage.type === 'match') {
+          mountMatchModule(stage, container);
+        } else if (stage.type === 'rpg') {
+          mountRpgModule(stage, container);
+        } else if (stage.type === 'tree') {
+          mountTreeModule(stage, container);
+        } else if (stage.type === 'contraction') {
+          mountContractionModule(stage, container);
+        } else if (stage.type === 'pack') {
+          mountPackModule(stage, container);
+        }
+      }
+
+      /* 共用：顯示「👨‍⚕️ 婦產科醫師診療室」卡片與下一步按鈕 */
+      function showDoctorCard(stage) {
+        unlockDoctorNote(stage.id);
+        playTone('fanfare');
+        const slot = document.getElementById('stage-doctor-slot');
+        if (!slot) return;
+
+        const isLast = state.stageIndex === STAGES.length - 1;
+        const nextLabel = state.retryFromReport
+          ? '📋 回到結算診斷書'
+          : isLast
+            ? '🏆 查看 40 週通關診斷書'
+            : '➡️ 前往下一關';
+
+        slot.innerHTML = `
+          <div class="doctor-card">
+            <div class="doctor-header">
+              <div class="doctor-title">👨‍⚕️ 婦產科醫師診療室｜${stage.doctorTitle}</div>
+              <span class="collected-tag">✨ 已收錄至實戰手冊</span>
+            </div>
+            <p class="doctor-body">${stage.doctorNote}</p>
+            <button type="button" class="btn-primary btn-sage" id="btn-next-stage">${nextLabel}</button>
+          </div>
+        `;
+
+        document.getElementById('btn-next-stage').addEventListener('click', () => {
+          playTone('click');
+          if (state.retryFromReport) {
+            state.retryFromReport = false;
+            state.screen = 'report';
+            render();
+            scrollToTopSmooth();
+            return;
+          }
+
+          if (state.stageIndex < STAGES.length - 1) {
+            state.stageIndex += 1;
+            const nextStage = STAGES[state.stageIndex];
+            if (!state.shownChapters[nextStage.chapter]) {
+              state.screen = 'chapter';
+            } else {
+              state.screen = 'stage';
+            }
+          } else {
+            state.completed = true;
+            state.screen = 'report';
+          }
+          saveProgress();
+          render();
+          scrollToTopSmooth();
+        });
+      }
+
+      /* ============================================================
+         模組 A-1：生活紅綠燈（關卡 1-1）
+         ============================================================ */
+      function mountTrafficModule(stage, container) {
+        let idx = 0;
+        let locked = false;
+        const results = []; // 'ok' | 'wrong'
+
+        function drawCard() {
+          const item = stage.items[idx];
+          const dotsHtml = stage.items
+            .map((_, i) => {
+              const cls = results[i] ? results[i] : i === idx ? 'current' : '';
+              return `<span class="dot-step ${cls}"></span>`;
+            })
+            .join('');
+
+          container.innerHTML = `
+            <div class="card-deck-meta">
+              <span>第 ${idx + 1} / ${stage.items.length} 張卡片</span>
+              <div class="dot-steps">${dotsHtml}</div>
+            </div>
+            <div class="flash-item-card">
+              <div class="flash-emoji">${item.emoji}</div>
+              <div class="flash-name">${item.name}</div>
+              <div class="flash-hint">${item.hint}</div>
+            </div>
+            <div class="traffic-btns">
+              <button type="button" class="traffic-btn green" data-choice="green">
+                <span class="t-icon">🟢</span><span>安心綠燈</span>
+              </button>
+              <button type="button" class="traffic-btn yellow" data-choice="yellow">
+                <span class="t-icon">🟡</span><span>限量黃燈</span>
+              </button>
+              <button type="button" class="traffic-btn red" data-choice="red">
+                <span class="t-icon">🔴</span><span>危險紅燈</span>
+              </button>
+            </div>
+            <div id="traffic-feedback"></div>
+          `;
+
+          container.querySelectorAll('.traffic-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (locked) return;
+              locked = true;
+              const picked = btn.getAttribute('data-choice');
+              const isRight = picked === item.answer;
+              results[idx] = isRight ? 'ok' : 'wrong';
+
+              container.querySelectorAll('.traffic-btn').forEach((b) => (b.disabled = true));
+
+              const labelMap = { green: '🟢 安心綠燈', yellow: '🟡 限量黃燈', red: '🔴 危險紅燈' };
+              const fb = document.getElementById('traffic-feedback');
+
+              if (isRight) {
+                playTone('ok');
+                applyDelta({ baby: 2, mom: 2, partner: 1 });
+                fb.innerHTML = `<div class="feedback-banner ok">✅ 答對了！這屬於【${labelMap[item.answer]}】。<br>${item.explain}</div>`;
+              } else {
+                playTone('bad');
+                applyDelta({ baby: item.answer === 'red' ? -8 : -4, mom: -3, partner: 0 });
+                recordMistake(stage, `「${item.name}」應為 ${labelMap[item.answer]}：${item.explain}`);
+                fb.innerHTML = `<div class="feedback-banner bad">❌ 差一點！正確答案是【${labelMap[item.answer]}】。<br>${item.explain}</div>`;
+              }
+
+              const nextBtn = document.createElement('button');
+              nextBtn.type = 'button';
+              nextBtn.className = 'btn-secondary';
+              nextBtn.style.marginTop = '8px';
+              nextBtn.textContent = idx < stage.items.length - 1 ? '下一張卡片 ➡️' : '查看本關統計與醫師解析 👨‍⚕️';
+              fb.appendChild(nextBtn);
+
+              nextBtn.addEventListener('click', () => {
+                playTone('click');
+                locked = false;
+                if (idx < stage.items.length - 1) {
+                  idx += 1;
+                  drawCard();
+                } else {
+                  const rightCount = results.filter((r) => r === 'ok').length;
+                  container.innerHTML = `
+                    <div class="feedback-banner ${rightCount >= 5 ? 'ok' : 'warn'}">
+                      🍽️ 餐桌紅綠燈挑戰完成！你們答對了 <strong>${rightCount} / ${stage.items.length}</strong> 題。
+                    </div>
+                  `;
+                  showDoctorCard(stage);
+                }
+              });
+            });
+          });
+        }
+
+        drawCard();
+      }
+
+      /* ============================================================
+         模組 A-2：產檢行事曆配對（關卡 2-2）
+         ============================================================ */
+      function mountMatchModule(stage, container) {
+        let selectedItemId = stage.pairs[0].id;
+        const matched = {}; // week -> pair
+
+        function renderBoard(feedbackHtml = '') {
+          const allDone = Object.keys(matched).length === stage.pairs.length;
+
+          const itemsHtml = stage.pairs
+            .map((p) => {
+              const isMatched = Object.values(matched).some((m) => m.id === p.id);
+              const isSel = selectedItemId === p.id && !isMatched;
+              return `
+                <button type="button" class="match-item-btn ${isSel ? 'selected' : ''} ${isMatched ? 'matched' : ''}" data-pair-id="${p.id}" ${isMatched ? 'disabled' : ''}>
+                  <div>
+                    ${p.name}
+                    <span class="match-sub">${p.desc}</span>
+                  </div>
+                  <span>${isMatched ? '✅ ' + p.week : isSel ? '👉 已選取' : '點我選取'}</span>
+                </button>
+              `;
+            })
+            .join('');
+
+          const slotsHtml = stage.weekSlots
+            .map((wk) => {
+              const placed = matched[wk];
+              return `
+                <button type="button" class="week-slot-btn ${placed ? 'filled' : ''}" data-week="${wk}" ${placed ? 'disabled' : ''}>
+                  <span>📅 ${wk}</span>
+                  <span class="week-slot-tag">${placed ? placed.name : '點此配對'}</span>
+                </button>
+              `;
+            })
+            .join('');
+
+          container.innerHTML = `
+            <div class="match-board">
+              <div>
+                <div class="match-section-label">1️⃣ 選擇一個產檢項目：</div>
+                <div class="match-items-list">${itemsHtml}</div>
+              </div>
+              <div>
+                <div class="match-section-label">2️⃣ 點選對應的黃金檢查週數：</div>
+                <div class="week-slots-grid">${slotsHtml}</div>
+              </div>
+              <div id="match-feedback">${feedbackHtml}</div>
+            </div>
+          `;
+
+          if (allDone) {
+            showDoctorCard(stage);
+            return;
+          }
+
+          container.querySelectorAll('.match-item-btn:not(:disabled)').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              playTone('click');
+              selectedItemId = btn.getAttribute('data-pair-id');
+              renderBoard();
+            });
+          });
+
+          container.querySelectorAll('.week-slot-btn:not(:disabled)').forEach((slotBtn) => {
+            slotBtn.addEventListener('click', () => {
+              if (!selectedItemId) {
+                renderBoard('<div class="feedback-banner warn">請先點選上方的產檢項目喔！</div>');
+                return;
+              }
+              const targetWeek = slotBtn.getAttribute('data-week');
+              const pair = stage.pairs.find((p) => p.id === selectedItemId);
+
+              if (pair.week === targetWeek) {
+                playTone('ok');
+                matched[targetWeek] = pair;
+                applyDelta({ baby: 4, mom: 2, partner: 4 });
+                const nextUnmatched = stage.pairs.find((p) => !Object.values(matched).some((m) => m.id === p.id));
+                selectedItemId = nextUnmatched ? nextUnmatched.id : null;
+                renderBoard(`<div class="feedback-banner ok">✅ 配對成功！【${pair.name}】正是在 <strong>${targetWeek}</strong> 進行！</div>`);
+              } else {
+                playTone('bad');
+                applyDelta({ baby: -4, mom: -2, partner: 0 });
+                recordMistake(stage, `${pair.name} 的黃金檢查期應為「${pair.week}」。`);
+                renderBoard(`<div class="feedback-banner bad">❌ 週數不太對喔！想想看【${pair.name}】需要在胎兒發育到什麼階段檢查？再試一次！</div>`);
+              }
+            });
+          });
+        }
+
+        renderBoard();
+      }
+
+      /* ============================================================
+         模組 B：迷思攻防戰 RPG 對話分支（關卡 1-2、2-3）
+         ============================================================ */
+      function mountRpgModule(stage, container) {
+        let answered = false;
+
+        const optionsHtml = stage.options
+          .map(
+            (opt, i) => `
+            <button type="button" class="choice-btn" data-opt-idx="${i}">
+              <span class="choice-letter">${opt.letter}</span>
+              <span>${opt.text}</span>
+            </button>
+          `
+          )
+          .join('');
+
+        container.innerHTML = `
+          <div class="rpg-scene">
+            <div class="rpg-dialogue-row">
+              <div class="rpg-avatar">${stage.avatar}</div>
+              <div class="rpg-bubble">
+                <div class="rpg-speaker">${stage.speaker}</div>
+                <p class="rpg-text">${stage.dialogue}</p>
+              </div>
+            </div>
+          </div>
+          <div class="choice-list">${optionsHtml}</div>
+          <div id="rpg-feedback"></div>
+        `;
+
+        container.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const i = Number(btn.getAttribute('data-opt-idx'));
+            const chosen = stage.options[i];
+
+            container.querySelectorAll('.choice-btn').forEach((b, idx) => {
+              b.disabled = true;
+              if (stage.options[idx].isBest) b.classList.add('is-correct');
+              else if (idx === i) b.classList.add('is-wrong');
+            });
+
+            applyDelta(chosen.delta);
+            if (chosen.isBest) {
+              playTone('ok');
+            } else {
+              playTone('bad');
+              const bestOpt = stage.options.find((o) => o.isBest);
+              recordMistake(stage, `較佳溝通方式（選項 ${bestOpt.letter}）：透過同理與伴侶分工緩衝情緒，避免硬碰硬或過度焦慮。`);
+            }
+
+            const deltaBadges = ['baby', 'mom', 'partner']
+              .filter((k) => chosen.delta[k] !== 0)
+              .map((k) => {
+                const mapName = { baby: '胎兒安全', mom: '媽媽能量', partner: '神隊友默契' };
+                const sign = chosen.delta[k] > 0 ? '+' : '';
+                return `${mapName[k]} ${sign}${chosen.delta[k]}`;
+              })
+              .join(' ｜ ');
+
+            document.getElementById('rpg-feedback').innerHTML = `
+              <div class="feedback-banner ${chosen.tone}">
+                ${chosen.isBest ? '🌟 完美化解！' : '💬 互動結果：'}${chosen.outcome}
+                ${deltaBadges ? `<div style="margin-top:6px;font-size:0.82rem;opacity:0.9;">📊 數值變動：${deltaBadges}</div>` : ''}
+              </div>
+            `;
+
+            showDoctorCard(stage);
+          });
+        });
+      }
+
+      /* ============================================================
+         模組 C：臨床決策樹（關卡 1-3、2-1、3-1、3-4 BOSS）
+         ============================================================ */
+      function mountTreeModule(stage, container) {
+        let currentStep = 0;
+
+        function renderStep() {
+          const step = stage.steps[currentStep];
+          const stepperHtml = stage.steps
+            .map((s, idx) => {
+              const cls = idx < currentStep ? 'done' : idx === currentStep ? 'active' : '';
+              return `<div class="tree-step-pill ${cls}">${idx < currentStep ? '✅ ' : ''}${s.label}</div>`;
+            })
+            .join('');
+
+          const optionsHtml = step.options
+            .map(
+              (opt, idx) => `
+              <button type="button" class="choice-btn" data-step-opt="${idx}">
+                <span class="choice-letter">${opt.letter}</span>
+                <span>${opt.text}</span>
+              </button>
+            `
+            )
+            .join('');
+
+          container.innerHTML = `
+            <div class="tree-stepper">${stepperHtml}</div>
+            <div class="clinical-box ${stage.isBoss ? 'boss-alert' : ''}">${stage.scenario}</div>
+            <h3 class="step-question-title">${step.question}</h3>
+            <div class="choice-list">${optionsHtml}</div>
+            <div id="tree-feedback"></div>
+          `;
+
+          let stepLocked = false;
+          container.querySelectorAll('.choice-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (stepLocked) return;
+              stepLocked = true;
+              const optIdx = Number(btn.getAttribute('data-step-opt'));
+              const chosen = step.options[optIdx];
+
+              container.querySelectorAll('.choice-btn').forEach((b, idx) => {
+                b.disabled = true;
+                if (step.options[idx].isCorrect) b.classList.add('is-correct');
+                else if (idx === optIdx) b.classList.add('is-wrong');
+              });
+
+              applyDelta(chosen.delta);
+              if (chosen.isCorrect) {
+                playTone('ok');
+              } else {
+                playTone('bad');
+                const rightOpt = step.options.find((o) => o.isCorrect);
+                recordMistake(stage, `${step.label}：應選擇「${rightOpt.text}」`);
+              }
+
+              const fb = document.getElementById('tree-feedback');
+              fb.innerHTML = `
+                <div class="feedback-banner ${chosen.isCorrect ? 'ok' : 'bad'}">
+                  ${chosen.isCorrect ? '✅ 臨床判斷正確！' : '⚠️ 臨床警訊誤判：'}${chosen.feedback}
+                </div>
+              `;
+
+              if (currentStep < stage.steps.length - 1) {
+                const goNextStepBtn = document.createElement('button');
+                goNextStepBtn.type = 'button';
+                goNextStepBtn.className = 'btn-primary';
+                goNextStepBtn.textContent = '繼續下一步判斷 ➡️';
+                fb.appendChild(goNextStepBtn);
+                goNextStepBtn.addEventListener('click', () => {
+                  playTone('click');
+                  currentStep += 1;
+                  renderStep();
+                });
+              } else {
+                showDoctorCard(stage);
+              }
+            });
+          });
+        }
+
+        renderStep();
+      }
+
+      /* ============================================================
+         模組 D-1：真陣痛 vs. 假性宮縮判讀器（關卡 3-2）
+         ============================================================ */
+      function mountContractionModule(stage, container) {
+        let answered = false;
+
+        const cardsHtml = stage.records
+          .map(
+            (rec) => `
+            <button type="button" class="monitor-card" data-rec-id="${rec.id}">
+              <div class="monitor-header">
+                <span>📈 ${rec.title}</span>
+                <span class="tag-pill tag-week">${rec.badge}</span>
+              </div>
+              <div class="monitor-wave">${rec.waveSvg}</div>
+              <ul class="monitor-log-list">
+                ${rec.logs.map((l) => `<li><strong>${l.time}</strong><span>${l.detail}</span></li>`).join('')}
+              </ul>
+              <div class="monitor-note">${rec.note}</div>
+            </button>
+          `
+          )
+          .join('');
+
+        container.innerHTML = `
+          <div class="monitor-grid">${cardsHtml}</div>
+          <div id="contraction-feedback"></div>
+        `;
+
+        container.querySelectorAll('.monitor-card').forEach((cardBtn) => {
+          cardBtn.addEventListener('click', () => {
+            if (answered) return;
+            answered = true;
+            const pickedId = cardBtn.getAttribute('data-rec-id');
+            const rec = stage.records.find((r) => r.id === pickedId);
+
+            container.querySelectorAll('.monitor-card').forEach((b) => {
+              b.disabled = true;
+              const id = b.getAttribute('data-rec-id');
+              const rObj = stage.records.find((x) => x.id === id);
+              if (rObj.isTrueLabor) b.classList.add('is-correct');
+              else if (id === pickedId) b.classList.add('is-wrong');
+            });
+
+            const fb = document.getElementById('contraction-feedback');
+            if (rec.isTrueLabor) {
+              playTone('ok');
+              applyDelta({ baby: 10, mom: 5, partner: 10 });
+              fb.innerHTML = `
+                <div class="feedback-banner ok">
+                  ✅ 判讀完全正確！【紀錄 B】每 5 分鐘規律收縮、每次持續約 40 秒且越來越痛，休息也無法緩解，是標準的「真陣痛」！初產婦達每 5 分鐘一次（經產婦每 10 分鐘一次）即可出發至醫院！
+                </div>
+                <div class="red-warning-callout">${stage.redWarning}</div>
+              `;
+            } else {
+              playTone('bad');
+              applyDelta({ baby: -10, mom: -5, partner: 0 });
+              recordMistake(stage, '真陣痛為規律且漸密漸強（紀錄 B，每 5 分鐘一次、持續約 40 秒且休息不緩解）；紀錄 A 屬假性宮縮。');
+              fb.innerHTML = `
+                <div class="feedback-banner bad">
+                  ❌ 這組是「假性宮縮」喔！【紀錄 A】間隔不規律且喝水躺下就緩解；【紀錄 B】才是每 5 分鐘一次、持續 40 秒且越來越痛的真陣痛！
+                </div>
+                <div class="red-warning-callout">${stage.redWarning}</div>
+              `;
+            }
+
+            showDoctorCard(stage);
+          });
+        });
+      }
+
+      /* ============================================================
+         模組 D-2：待產包 10 秒收納挑戰（關卡 3-3）
+         ============================================================ */
+      function mountPackModule(stage, container) {
+        let timeLeft = stage.timeLimit;
+        let timerStarted = false;
+        let finished = false;
+        const pickedOk = new Set();
+        let wrongClicks = 0;
+
+        function startTimerIfNeeded() {
+          if (timerStarted || finished) return;
+          timerStarted = true;
+          const timerEl = document.getElementById('pack-timer');
+          const startBtn = document.getElementById('btn-start-pack-timer');
+          if (startBtn) startBtn.classList.add('hidden');
+
+          activeTimerId = setInterval(() => {
+            if (finished) {
+              clearClearTimer();
+              return;
+            }
+            timeLeft -= 1;
+            if (timerEl) {
+              timerEl.textContent = `⏱️ ${Math.max(0, timeLeft)} 秒`;
+              if (timeLeft <= 3) timerEl.classList.add('urgent');
+            }
+            if (timeLeft <= 0) {
+              clearClearTimer();
+              const fb = document.getElementById('pack-feedback');
+              if (fb && !finished) {
+                fb.innerHTML = `<div class="feedback-banner warn">⏰ 10 秒時間到！別緊張，請繼續把剩下的必備品收齊完成練習（這提醒我們 36 週前一定要先打包好喔！）。</div>`;
+              }
+            }
+          }, 1000);
+        }
+
+        const gridHtml = stage.items
+          .map(
+            (item) => `
+            <button type="button" class="pack-item-btn" data-item-id="${item.id}">
+              <span class="pack-icon">${item.icon}</span>
+              <span>${item.name}</span>
+            </button>
+          `
+          )
+          .join('');
+
+        container.innerHTML = `
+          <div class="pack-toolbar">
+            <div>
+              <strong>🎒 已收納必備品：</strong>
+              <span id="pack-count" style="font-weight:900;color:var(--accent-sage-dark);">0 / ${stage.requiredCount}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="timer-pill" id="pack-timer">⏱️ ${stage.timeLimit} 秒</span>
+              <button type="button" class="icon-pill-btn" id="btn-start-pack-timer">▶ 開始計時</button>
+            </div>
+          </div>
+          <div class="pack-grid">${gridHtml}</div>
+          <div id="pack-feedback"></div>
+        `;
+
+        document.getElementById('btn-start-pack-timer').addEventListener('click', () => {
+          playTone('click');
+          startTimerIfNeeded();
+        });
+
+        container.querySelectorAll('.pack-item-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (finished) return;
+            startTimerIfNeeded();
+
+            const itemId = btn.getAttribute('data-item-id');
+            const item = stage.items.find((x) => x.id === itemId);
+            const fb = document.getElementById('pack-feedback');
+
+            if (item.required) {
+              if (pickedOk.has(item.id)) return;
+              pickedOk.add(item.id);
+              btn.classList.add('packed-ok');
+              btn.disabled = true;
+              playTone('ok');
+
+              document.getElementById('pack-count').textContent = `${pickedOk.size} / ${stage.requiredCount}`;
+              fb.innerHTML = `<div class="feedback-banner ok">✅ 收納成功！【${item.name}】— ${item.reason}</div>`;
+
+              if (pickedOk.size === stage.requiredCount) {
+                finished = true;
+                clearClearTimer();
+                container.querySelectorAll('.pack-item-btn').forEach((b) => (b.disabled = true));
+                const speedBonus = timeLeft > 0;
+                applyDelta({
+                  baby: 5,
+                  mom: speedBonus ? 8 : 4,
+                  partner: speedBonus && wrongClicks === 0 ? 12 : 6
+                });
+                fb.innerHTML = `
+                  <div class="feedback-banner ok">
+                    🎉 待產包收納完成！${speedBonus ? `超神速，還剩 ${timeLeft} 秒！` : '已將 5 大核心必備品全數裝袋！'}
+                    ${wrongClicks === 0 ? '零失誤完美打包！' : `（過程排除了 ${wrongClicks} 件非必備雜物）`}
+                  </div>
+                `;
+                showDoctorCard(stage);
+              }
+            } else {
+              wrongClicks += 1;
+              playTone('bad');
+              btn.classList.remove('packed-bad');
+              void btn.offsetWidth;
+              btn.classList.add('packed-bad');
+              btn.disabled = true;
+              applyDelta({ baby: 0, mom: -3, partner: -2 });
+              recordMistake(stage, `「${item.name}」非待產必備品：${item.reason}`);
+              fb.innerHTML = `<div class="feedback-banner bad">❌ 這個先放回櫃子吧！【${item.name}】— ${item.reason}</div>`;
+            }
+          });
+        });
+      }
+
+      /* ============================================================
+         7. 結算報告：通關診斷書（含 SVG 三角雷達圖＆錯題複習）
+         ============================================================ */
+      function buildRadarSvg(baby, mom, partner) {
+        // 中心 (110, 108)，半徑 72；三個頂點角度：上(-90°)、右下(30°)、左下(150°)
+        const cx = 110;
+        const cy = 108;
+        const maxR = 70;
+        const angles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+        const vals = [baby / 100, mom / 100, partner / 100];
+
+        function pt(r, angle) {
+          return `${(cx + r * Math.cos(angle)).toFixed(1)},${(cy + r * Math.sin(angle)).toFixed(1)}`;
+        }
+
+        const rings = [0.33, 0.66, 1]
+          .map((scale) => {
+            const pts = angles.map((a) => pt(maxR * scale, a)).join(' ');
+            return `<polygon points="${pts}" fill="none" stroke="#E5D7C0" stroke-width="1.4" stroke-dasharray="${scale < 1 ? '3 3' : ''}"/>`;
+          })
+          .join('');
+
+        const axes = angles
+          .map((a) => `<line x1="${cx}" y1="${cy}" x2="${(cx + maxR * Math.cos(a)).toFixed(1)}" y2="${(cy + maxR * Math.sin(a)).toFixed(1)}" stroke="#E5D7C0" stroke-width="1.3"/>`)
+          .join('');
+
+        const dataPts = vals.map((v, i) => pt(Math.max(0.12, v) * maxR, angles[i])).join(' ');
+        const dots = vals
+          .map((v, i) => {
+            const r = Math.max(0.12, v) * maxR;
+            const x = (cx + r * Math.cos(angles[i])).toFixed(1);
+            const y = (cy + r * Math.sin(angles[i])).toFixed(1);
+            return `<circle cx="${x}" cy="${y}" r="4.5" fill="#D97A5C" stroke="#FFF" stroke-width="2"/>`;
+          })
+          .join('');
+
+        return `
+          <svg viewBox="0 0 220 205" width="210" height="196" aria-label="新手爸媽三維戰力雷達圖">
+            ${rings}
+            ${axes}
+            <polygon points="${dataPts}" fill="rgba(242, 155, 126, 0.34)" stroke="#D97A5C" stroke-width="2.5" stroke-linejoin="round"/>
+            ${dots}
+            <text x="110" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4E8C6D">🍼 胎兒安全 ${baby}</text>
+            <text x="180" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C96B4D">🌷 媽媽能量 ${mom}</text>
+            <text x="42" y="168" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4D80AB">🤝 隊友默契 ${partner}</text>
+          </svg>
+        `;
+      }
+
+      function renderReport() {
+        const { baby, mom, partner } = state.stats;
+        const avg = Math.round((baby + mom + partner) / 3);
+        const mistakeList = Object.values(state.mistakes);
+
+        let rankTitle = '潛力無限實習爸媽';
+        let rankComment = '已經掌握許多孕期關鍵觀念！把下方需要複習的紅燈警訊再重溫一次，實戰會更有底氣！';
+        if (avg >= 85 && baby >= 80 && partner >= 75) {
+          rankTitle = '🏆 婦產科認證金牌神隊友';
+          rankComment = '太厲害了！你們不只臨床判斷精準，更懂得在孕期互相接住情緒、分工合作，寶寶在這樣的家庭長大一定超幸福！';
+        } else if (avg >= 70) {
+          rankTitle = '🌟 冷靜應變安心爸媽';
+          rankComment = '面對孕期大小考驗都能保持理性與溫柔！只要再留意幾個細節與急診紅燈，就能滿分迎戰預產期！';
+        }
+
+        const reviewHtml =
+          mistakeList.length === 0
+            ? `<div class="feedback-banner ok">✨ 太神啦！全程 10 關零失誤通關，每一項孕期關鍵知識都牢牢掌握！</div>`
+            : mistakeList
+                .map(
+                  (m) => `
+                  <div class="review-card">
+                    <div class="review-card-top">
+                      <span class="review-stage-name">📌 關卡 ${m.stageId}｜${m.title}（${m.week}）</span>
+                      <button type="button" class="mini-retry-btn" data-retry-id="${m.stageId}">🔄 重溫此關</button>
+                    </div>
+                    <ul style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--ink-main);">
+                      ${m.notes.map((n) => `<li style="margin-bottom:3px;">${n}</li>`).join('')}
+                    </ul>
+                  </div>
+                `
+                )
+                .join('');
+
+        mainEl.innerHTML = `
+          <section class="stage-card">
+            <div class="report-hero">
+              <div style="font-size:0.84rem;font-weight:800;color:var(--ink-sub);">🎉 40 週守護戰通關診斷書</div>
+              <div class="report-rank-badge">${rankTitle}</div>
+              <p style="margin:6px auto 0;font-size:0.9rem;color:var(--ink-sub);max-width:480px;">${rankComment}</p>
+
+              <div class="radar-wrap">
+                ${buildRadarSvg(baby, mom, partner)}
+                <div class="report-stat-list">
+                  <div class="report-stat-item">
+                    <div class="stat-header"><span>🍼 胎兒安全值</span><strong>${baby} / 100</strong></div>
+                    <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${baby}%;background:var(--accent-sage);"></div></div>
+                  </div>
+                  <div class="report-stat-item">
+                    <div class="stat-header"><span>🌷 媽媽能量值</span><strong>${mom} / 100</strong></div>
+                    <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${mom}%;background:var(--accent-peach);"></div></div>
+                  </div>
+                  <div class="report-stat-item">
+                    <div class="stat-header"><span>🤝 神隊友默契</span><strong>${partner} / 100</strong></div>
+                    <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${partner}%;background:var(--accent-sky);"></div></div>
+                  </div>
+                  <div style="font-size:0.8rem;color:var(--ink-sub);text-align:center;">
+                    綜合戰力評分：<strong>${avg} 分</strong> ｜ 圖鑑收集：<strong>${state.unlockedDex.length}/${STAGES.length}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="review-section">
+              <h3 style="margin:0 0 10px;font-size:1.05rem;font-weight:900;">📝 你們最需要複習的關卡</h3>
+              ${reviewHtml}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button type="button" class="btn-primary btn-sage" id="btn-report-handbook">📖 打開《孕期實戰手冊》總複習</button>
+              <button type="button" class="btn-secondary" id="btn-restart-all">🔄 重新開始 40 週冒險</button>
+            </div>
+          </section>
+        `;
+
+        document.querySelectorAll('.mini-retry-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playTone('click');
+            const targetId = btn.getAttribute('data-retry-id');
+            const foundIdx = STAGES.findIndex((s) => s.id === targetId);
+            if (foundIdx >= 0) {
+              state.stageIndex = foundIdx;
+              state.retryFromReport = true;
+              state.screen = 'stage';
+              render();
+              scrollToTopSmooth();
+            }
+          });
+        });
+
+        document.getElementById('btn-report-handbook').addEventListener('click', () => {
+          playTone('click');
+          openHandbook('sheets');
+        });
+
+        document.getElementById('btn-restart-all').addEventListener('click', () => {
+          playTone('fanfare');
+          SafeStorage.remove(STORAGE_KEY);
+          state = DEFAULT_STATE();
+          state.screen = 'chapter';
+          saveProgress();
+          render();
+          scrollToTopSmooth();
+        });
+      }
+
+      /* ============================================================
+         8. 「孕期實戰手冊」抽屜（三大速查表 ＋ 10 關醫師圖鑑）
+         ============================================================ */
+      const handbookModal = document.getElementById('handbook-modal');
+      const handbookBody = document.getElementById('handbook-body');
+      let currentHandbookTab = 'sheets';
+
+      function openHandbook(tabName) {
+        currentHandbookTab = tabName || currentHandbookTab;
+        const dexIds = state.screen === 'cover'
+          ? ((loadSavedProgress() || {}).unlockedDex || state.unlockedDex)
+          : state.unlockedDex;
+        document.getElementById('dex-tab-count').textContent = `${dexIds.length}/${STAGES.length}`;
+        handbookModal.classList.add('open');
+        document.querySelectorAll('.drawer-tab-btn').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === currentHandbookTab);
+        });
+        renderHandbookContent(dexIds);
+      }
+
+      function closeHandbook() {
+        handbookModal.classList.remove('open');
+      }
+
+      function renderHandbookContent(unlockedIds) {
+        const activeUnlocked = unlockedIds || state.unlockedDex;
+        if (currentHandbookTab === 'sheets') {
+          handbookBody.innerHTML = `
+            <div class="cheat-sheet-card">
+              <h4>🥗 速查表 1｜三階段營養素對照表</h4>
+              <table class="cheat-table">
+                <thead>
+                  <tr><th>孕期階段</th><th>核心營養重點</th><th>實用提醒</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>第一孕期</strong><br>0～12 週</td>
+                    <td><strong>葉酸</strong>（深綠蔬菜、適量肝臟）、維生素 B6</td>
+                    <td>預防神經管缺陷；少量多餐抗孕吐；零酒精、避生食、咖啡因 &lt;200mg/日。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>第二孕期</strong><br>13～28 週</td>
+                    <td><strong>鈣（約 1000mg/日）、鐵質、DHA</strong></td>
+                    <td>高劑量鈣與鐵<strong>錯開時間</strong>補充；左側睡姿利胎盤血流。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>第三孕期</strong><br>29～40 週</td>
+                    <td><strong>均衡蛋白質、膳食纖維、控糖防過重</strong></td>
+                    <td>依孕前 BMI 控制體重增幅，減少水腫與妊娠糖尿病風險，維持規律胎動觀察。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="cheat-sheet-card" style="background:#FFF8F8;border-color:#F3CACA;">
+              <h4 style="color:#963232;">🚨 速查表 2｜就醫紅燈警訊總整理（出現請立即急診！）</h4>
+              <ul class="red-flag-list">
+                <li><strong>大量鮮紅出血／單側下腹劇痛／頭暈冷汗</strong>：警覺子宮外孕破裂或先兆性流產。</li>
+                <li><strong>胎動明顯減少</strong>：進食左側躺後，<strong>2 小時內胎動少於 10 次</strong>或比平常減少一半以上。</li>
+                <li><strong>腹部持續像木板一樣硬＋劇痛＋出血</strong>：高度懷疑<strong>胎盤早期剝離</strong>，秒衝急診！</li>
+                <li><strong>疑似破水</strong>：不受控溫熱液體流出，墊衛生棉、平躺減少走動、不洗澡立即就醫。</li>
+                <li><strong>子癲前症紅燈</strong>：血壓飆高（&ge;140/90）、劇烈頭痛、視力模糊、右上腹痛、全身急劇水腫。</li>
+              </ul>
+            </div>
+
+            <div class="cheat-sheet-card">
+              <h4>🏥 速查表 3｜三大產兆速判表</h4>
+              <table class="cheat-table">
+                <thead>
+                  <tr><th>產兆</th><th>特徵辨識</th><th>正確處置</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>💧 破水</strong><br>（最高優先）</td>
+                    <td>無色清澈溫熱液體不受控制流出，墊衛生棉易濕透。</td>
+                    <td><strong>立刻就醫</strong>！墊衛生棉、平躺/側臥微墊高臀部、不洗澡、防感染。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>⚡ 規律陣痛</strong></td>
+                    <td>頻率固定、越來越密且痛感增強，換姿勢休息無法緩解。</td>
+                    <td><strong>初產婦每 5 分鐘</strong>一次、<strong>經產婦每 10 分鐘</strong>一次即攜待產包入院。</td>
+                  </tr>
+                  <tr>
+                    <td><strong>🩸 落紅</strong></td>
+                    <td>咖啡色或粉紅色帶黏液血絲（子宮頸黏液栓脫落）。</td>
+                    <td>微量可先在家觀察待產兆；若轉為<strong>大量鮮紅出血</strong>請立即急診。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          const cards = STAGES.map((s) => {
+            const unlocked = activeUnlocked.includes(s.id);
+            if (!unlocked) {
+              return `
+                <div class="dex-card locked">
+                  <div class="dex-title">🔒 關卡 ${s.id}｜${s.title}（${s.week}）</div>
+                  <p class="dex-text">完成此關卡後，將自動收錄婦產科醫師診療室筆記。</p>
+                </div>
+              `;
+            }
+            return `
+              <div class="dex-card">
+                <div class="dex-title">👨‍⚕️ 關卡 ${s.id}｜${s.doctorTitle}（${s.week}）</div>
+                <p class="dex-text">${s.doctorNote}</p>
+              </div>
+            `;
+          }).join('');
+          handbookBody.innerHTML = cards;
+        }
+      }
+
+      /* ============================================================
+         9. 全域事件綁定與初始化
+         ============================================================ */
+      document.getElementById('btn-open-handbook').addEventListener('click', () => {
+        playTone('click');
+        openHandbook('sheets');
+      });
+
+      document.getElementById('btn-close-handbook').addEventListener('click', () => {
+        playTone('click');
+        closeHandbook();
+      });
+
+      handbookModal.addEventListener('click', (e) => {
+        if (e.target === handbookModal) closeHandbook();
+      });
+
+      document.querySelectorAll('.drawer-tab-btn').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          playTone('click');
+          openHandbook(tabBtn.getAttribute('data-tab'));
+        });
+      });
+
+      const soundBtn = document.getElementById('btn-sound-toggle');
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? '🔊 音效' : '🔇 靜音';
+        if (soundEnabled) playTone('click');
+      });
+
+      // 初始化
+      render();
+    })();
+  </script>
+</body>
+</html>
